@@ -1,0 +1,1034 @@
+[
+  {
+    "file": "arcade.webp",
+    "status": 200,
+    "match": true,
+    "size": 1236624
+  },
+  {
+    "file": "bay0.webp",
+    "status": 200,
+    "match": true,
+    "size": 78296
+  },
+  {
+    "file": "bay1.webp",
+    "status": 200,
+    "match": true,
+    "size": 519872
+  },
+  {
+    "file": "index.html",
+    "status": 200,
+    "match": true,
+    "size": 884
+  },
+  {
+    "file": "LICENSES.txt",
+    "status": 200,
+    "match": true,
+    "size": 27176
+  },
+  {
+    "file": "assets/black-han-sans-korean-400-normal-BRSjNtUw.woff2",
+    "status": 200,
+    "match": true,
+    "size": 190420
+  },
+  {
+    "file": "assets/black-han-sans-korean-400-normal-B_VfM2lb.woff",
+    "status": 200,
+    "match": true,
+    "size": 287056
+  },
+  {
+    "file": "assets/index-CItKO2Pq.css",
+    "status": 200,
+    "match": true,
+    "size": 83624
+  },
+  {
+    "file": "assets/index-d2QRWgja.js",
+    "status": 200,
+    "match": true,
+    "size": 690157
+  },
+  {
+    "file": "assets/noto-sans-kr-0-wght-normal-zaHw9jyX.woff2",
+    "status": 200,
+    "match": true,
+    "size": 34708
+  },
+  {
+    "file": "assets/noto-sans-kr-1-wght-normal-D1_j0Bh2.woff2",
+    "status": 200,
+    "match": true,
+    "size": 56020
+  },
+  {
+    "file": "assets/noto-sans-kr-10-wght-normal-DnSbnx9q.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20280
+  },
+  {
+    "file": "assets/noto-sans-kr-100-wght-normal-CtbSFYSJ.woff2",
+    "status": 200,
+    "match": true,
+    "size": 26300
+  },
+  {
+    "file": "assets/noto-sans-kr-101-wght-normal-isMBH3B1.woff2",
+    "status": 200,
+    "match": true,
+    "size": 26060
+  },
+  {
+    "file": "assets/noto-sans-kr-102-wght-normal-CI-ZAedL.woff2",
+    "status": 200,
+    "match": true,
+    "size": 26336
+  },
+  {
+    "file": "assets/noto-sans-kr-103-wght-normal-Qv2qVnZD.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24540
+  },
+  {
+    "file": "assets/noto-sans-kr-104-wght-normal-Y6IjIzMt.woff2",
+    "status": 200,
+    "match": true,
+    "size": 29096
+  },
+  {
+    "file": "assets/noto-sans-kr-105-wght-normal-BmnGghwR.woff2",
+    "status": 200,
+    "match": true,
+    "size": 25312
+  },
+  {
+    "file": "assets/noto-sans-kr-106-wght-normal-BmR0DBYv.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24736
+  },
+  {
+    "file": "assets/noto-sans-kr-107-wght-normal-VE3OiHzf.woff2",
+    "status": 200,
+    "match": true,
+    "size": 18392
+  },
+  {
+    "file": "assets/noto-sans-kr-108-wght-normal-BVjpkeA2.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19700
+  },
+  {
+    "file": "assets/noto-sans-kr-109-wght-normal-D6YMW89j.woff2",
+    "status": 200,
+    "match": true,
+    "size": 17912
+  },
+  {
+    "file": "assets/noto-sans-kr-11-wght-normal-Bip46oK9.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19992
+  },
+  {
+    "file": "assets/noto-sans-kr-110-wght-normal-BatyA0y1.woff2",
+    "status": 200,
+    "match": true,
+    "size": 17464
+  },
+  {
+    "file": "assets/noto-sans-kr-111-wght-normal-CG1HTgcy.woff2",
+    "status": 200,
+    "match": true,
+    "size": 17392
+  },
+  {
+    "file": "assets/noto-sans-kr-112-wght-normal-RTI2uVq-.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16360
+  },
+  {
+    "file": "assets/noto-sans-kr-113-wght-normal-DhCHf0Kh.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16380
+  },
+  {
+    "file": "assets/noto-sans-kr-114-wght-normal-BY06UsNu.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16096
+  },
+  {
+    "file": "assets/noto-sans-kr-115-wght-normal-H0Z-Rvr3.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16204
+  },
+  {
+    "file": "assets/noto-sans-kr-116-wght-normal-EurSqPfX.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16116
+  },
+  {
+    "file": "assets/noto-sans-kr-117-wght-normal-CcgSePNz.woff2",
+    "status": 200,
+    "match": true,
+    "size": 14296
+  },
+  {
+    "file": "assets/noto-sans-kr-118-wght-normal-Brd0-IeA.woff2",
+    "status": 200,
+    "match": true,
+    "size": 14564
+  },
+  {
+    "file": "assets/noto-sans-kr-119-wght-normal-SS-AArfl.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16568
+  },
+  {
+    "file": "assets/noto-sans-kr-12-wght-normal-CErRafd0.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22572
+  },
+  {
+    "file": "assets/noto-sans-kr-13-wght-normal-BYdFtgfs.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22452
+  },
+  {
+    "file": "assets/noto-sans-kr-14-wght-normal-DbXp8KMa.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21932
+  },
+  {
+    "file": "assets/noto-sans-kr-15-wght-normal-CbQwhwro.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22596
+  },
+  {
+    "file": "assets/noto-sans-kr-16-wght-normal-DWwv3BSv.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21420
+  },
+  {
+    "file": "assets/noto-sans-kr-17-wght-normal-DomMDOp2.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23408
+  },
+  {
+    "file": "assets/noto-sans-kr-18-wght-normal-MxwhREGh.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21564
+  },
+  {
+    "file": "assets/noto-sans-kr-19-wght-normal-DNg-zKaR.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24932
+  },
+  {
+    "file": "assets/noto-sans-kr-2-wght-normal-DxOS5JPD.woff2",
+    "status": 200,
+    "match": true,
+    "size": 35768
+  },
+  {
+    "file": "assets/noto-sans-kr-20-wght-normal--50uxkOV.woff2",
+    "status": 200,
+    "match": true,
+    "size": 25772
+  },
+  {
+    "file": "assets/noto-sans-kr-21-wght-normal-C1AMeM2W.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22004
+  },
+  {
+    "file": "assets/noto-sans-kr-22-wght-normal-D252vkiT.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23380
+  },
+  {
+    "file": "assets/noto-sans-kr-23-wght-normal-BVoffVA1.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23920
+  },
+  {
+    "file": "assets/noto-sans-kr-24-wght-normal-CaVVHqgE.woff2",
+    "status": 200,
+    "match": true,
+    "size": 25372
+  },
+  {
+    "file": "assets/noto-sans-kr-25-wght-normal-DOVnizVV.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19672
+  },
+  {
+    "file": "assets/noto-sans-kr-26-wght-normal-CHugetyX.woff2",
+    "status": 200,
+    "match": true,
+    "size": 25412
+  },
+  {
+    "file": "assets/noto-sans-kr-27-wght-normal-5ZT_54Uj.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24308
+  },
+  {
+    "file": "assets/noto-sans-kr-28-wght-normal-DcCroREu.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21788
+  },
+  {
+    "file": "assets/noto-sans-kr-29-wght-normal-CUGYo1xf.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22992
+  },
+  {
+    "file": "assets/noto-sans-kr-3-wght-normal-BVlve0P-.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24668
+  },
+  {
+    "file": "assets/noto-sans-kr-30-wght-normal-t9kcDFez.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23356
+  },
+  {
+    "file": "assets/noto-sans-kr-31-wght-normal-BXRWHdWh.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23436
+  },
+  {
+    "file": "assets/noto-sans-kr-32-wght-normal-B-HBh90M.woff2",
+    "status": 200,
+    "match": true,
+    "size": 26184
+  },
+  {
+    "file": "assets/noto-sans-kr-33-wght-normal-BVxi-hrJ.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24960
+  },
+  {
+    "file": "assets/noto-sans-kr-34-wght-normal-Cl-ZLQRl.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21384
+  },
+  {
+    "file": "assets/noto-sans-kr-35-wght-normal-CGtgbL9c.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21224
+  },
+  {
+    "file": "assets/noto-sans-kr-36-wght-normal-wKu6p2q4.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21164
+  },
+  {
+    "file": "assets/noto-sans-kr-37-wght-normal-CXQ97mbX.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21100
+  },
+  {
+    "file": "assets/noto-sans-kr-38-wght-normal-CIO7Ajb9.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16496
+  },
+  {
+    "file": "assets/noto-sans-kr-39-wght-normal-Cmpqjku6.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21192
+  },
+  {
+    "file": "assets/noto-sans-kr-4-wght-normal-BP5Jetp3.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23104
+  },
+  {
+    "file": "assets/noto-sans-kr-40-wght-normal-DfCGp2Pg.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20768
+  },
+  {
+    "file": "assets/noto-sans-kr-41-wght-normal-DI3uk8to.woff2",
+    "status": 200,
+    "match": true,
+    "size": 17984
+  },
+  {
+    "file": "assets/noto-sans-kr-42-wght-normal-CZz_Gaix.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20020
+  },
+  {
+    "file": "assets/noto-sans-kr-43-wght-normal-D1uxM7e3.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21292
+  },
+  {
+    "file": "assets/noto-sans-kr-44-wght-normal-DP8XZ_6q.woff2",
+    "status": 200,
+    "match": true,
+    "size": 18300
+  },
+  {
+    "file": "assets/noto-sans-kr-45-wght-normal-CdYTZB55.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19472
+  },
+  {
+    "file": "assets/noto-sans-kr-46-wght-normal-BF9P_hSd.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20792
+  },
+  {
+    "file": "assets/noto-sans-kr-47-wght-normal-BlMAGQzJ.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22004
+  },
+  {
+    "file": "assets/noto-sans-kr-48-wght-normal-DQwyr8Mf.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21248
+  },
+  {
+    "file": "assets/noto-sans-kr-49-wght-normal-Dn_MFUJy.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22752
+  },
+  {
+    "file": "assets/noto-sans-kr-5-wght-normal-BCoNANxM.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20664
+  },
+  {
+    "file": "assets/noto-sans-kr-50-wght-normal-B7Y0SJzf.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21316
+  },
+  {
+    "file": "assets/noto-sans-kr-51-wght-normal-BGaSlRPV.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19576
+  },
+  {
+    "file": "assets/noto-sans-kr-52-wght-normal-DZ1uOqNv.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22072
+  },
+  {
+    "file": "assets/noto-sans-kr-53-wght-normal-CbHi00ft.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20984
+  },
+  {
+    "file": "assets/noto-sans-kr-54-wght-normal-CY70I1a2.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20876
+  },
+  {
+    "file": "assets/noto-sans-kr-55-wght-normal-DN_ssI7k.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20504
+  },
+  {
+    "file": "assets/noto-sans-kr-56-wght-normal-zEUZiIy5.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21252
+  },
+  {
+    "file": "assets/noto-sans-kr-57-wght-normal-jFSIxbeX.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21116
+  },
+  {
+    "file": "assets/noto-sans-kr-58-wght-normal-D7_dyMQg.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21904
+  },
+  {
+    "file": "assets/noto-sans-kr-59-wght-normal-Uawovh2f.woff2",
+    "status": 200,
+    "match": true,
+    "size": 25076
+  },
+  {
+    "file": "assets/noto-sans-kr-6-wght-normal-CP244j7o.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20420
+  },
+  {
+    "file": "assets/noto-sans-kr-60-wght-normal-DyuOE1TA.woff2",
+    "status": 200,
+    "match": true,
+    "size": 24340
+  },
+  {
+    "file": "assets/noto-sans-kr-61-wght-normal-3ZYZ8Uxo.woff2",
+    "status": 200,
+    "match": true,
+    "size": 23672
+  },
+  {
+    "file": "assets/noto-sans-kr-62-wght-normal-CLuMkOOE.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21788
+  },
+  {
+    "file": "assets/noto-sans-kr-63-wght-normal-DqT35a0V.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20896
+  },
+  {
+    "file": "assets/noto-sans-kr-64-wght-normal-DgnopY3m.woff2",
+    "status": 200,
+    "match": true,
+    "size": 18384
+  },
+  {
+    "file": "assets/noto-sans-kr-65-wght-normal-DedPR-9-.woff2",
+    "status": 200,
+    "match": true,
+    "size": 64796
+  },
+  {
+    "file": "assets/noto-sans-kr-66-wght-normal-BgOsF-yo.woff2",
+    "status": 200,
+    "match": true,
+    "size": 55880
+  },
+  {
+    "file": "assets/noto-sans-kr-67-wght-normal-B8xPdB-U.woff2",
+    "status": 200,
+    "match": true,
+    "size": 48192
+  },
+  {
+    "file": "assets/noto-sans-kr-68-wght-normal-BjYYMBAG.woff2",
+    "status": 200,
+    "match": true,
+    "size": 51696
+  },
+  {
+    "file": "assets/noto-sans-kr-69-wght-normal-CAm3baYO.woff2",
+    "status": 200,
+    "match": true,
+    "size": 48236
+  },
+  {
+    "file": "assets/noto-sans-kr-7-wght-normal-RwJr92rV.woff2",
+    "status": 200,
+    "match": true,
+    "size": 20856
+  },
+  {
+    "file": "assets/noto-sans-kr-70-wght-normal-Dyhbe45t.woff2",
+    "status": 200,
+    "match": true,
+    "size": 47984
+  },
+  {
+    "file": "assets/noto-sans-kr-71-wght-normal-0qqFInD2.woff2",
+    "status": 200,
+    "match": true,
+    "size": 57164
+  },
+  {
+    "file": "assets/noto-sans-kr-72-wght-normal-C7aZRwjN.woff2",
+    "status": 200,
+    "match": true,
+    "size": 45580
+  },
+  {
+    "file": "assets/noto-sans-kr-73-wght-normal-C6JL4DH3.woff2",
+    "status": 200,
+    "match": true,
+    "size": 50272
+  },
+  {
+    "file": "assets/noto-sans-kr-74-wght-normal-DGpwAc6A.woff2",
+    "status": 200,
+    "match": true,
+    "size": 54260
+  },
+  {
+    "file": "assets/noto-sans-kr-75-wght-normal-BZT3XUgl.woff2",
+    "status": 200,
+    "match": true,
+    "size": 56660
+  },
+  {
+    "file": "assets/noto-sans-kr-76-wght-normal-B9ZqIqRR.woff2",
+    "status": 200,
+    "match": true,
+    "size": 48420
+  },
+  {
+    "file": "assets/noto-sans-kr-77-wght-normal-KEknztta.woff2",
+    "status": 200,
+    "match": true,
+    "size": 52860
+  },
+  {
+    "file": "assets/noto-sans-kr-78-wght-normal-C4cjYkKs.woff2",
+    "status": 200,
+    "match": true,
+    "size": 48300
+  },
+  {
+    "file": "assets/noto-sans-kr-79-wght-normal-BtUrsbL9.woff2",
+    "status": 200,
+    "match": true,
+    "size": 60660
+  },
+  {
+    "file": "assets/noto-sans-kr-8-wght-normal-LWdroa_n.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19580
+  },
+  {
+    "file": "assets/noto-sans-kr-80-wght-normal-B3FzMZlC.woff2",
+    "status": 200,
+    "match": true,
+    "size": 50796
+  },
+  {
+    "file": "assets/noto-sans-kr-81-wght-normal-BYJI4q97.woff2",
+    "status": 200,
+    "match": true,
+    "size": 47888
+  },
+  {
+    "file": "assets/noto-sans-kr-82-wght-normal-C-2T_B2r.woff2",
+    "status": 200,
+    "match": true,
+    "size": 50768
+  },
+  {
+    "file": "assets/noto-sans-kr-83-wght-normal-DFoZOqov.woff2",
+    "status": 200,
+    "match": true,
+    "size": 41500
+  },
+  {
+    "file": "assets/noto-sans-kr-84-wght-normal-Dt8nAu1X.woff2",
+    "status": 200,
+    "match": true,
+    "size": 54324
+  },
+  {
+    "file": "assets/noto-sans-kr-85-wght-normal-CpsMLvOA.woff2",
+    "status": 200,
+    "match": true,
+    "size": 52412
+  },
+  {
+    "file": "assets/noto-sans-kr-86-wght-normal-D1zN7fS_.woff2",
+    "status": 200,
+    "match": true,
+    "size": 51472
+  },
+  {
+    "file": "assets/noto-sans-kr-87-wght-normal-DlbzzNVQ.woff2",
+    "status": 200,
+    "match": true,
+    "size": 44752
+  },
+  {
+    "file": "assets/noto-sans-kr-88-wght-normal-D17p4U1Y.woff2",
+    "status": 200,
+    "match": true,
+    "size": 46292
+  },
+  {
+    "file": "assets/noto-sans-kr-89-wght-normal-CiqdQ0q7.woff2",
+    "status": 200,
+    "match": true,
+    "size": 45320
+  },
+  {
+    "file": "assets/noto-sans-kr-9-wght-normal-4TmOXBOD.woff2",
+    "status": 200,
+    "match": true,
+    "size": 22196
+  },
+  {
+    "file": "assets/noto-sans-kr-90-wght-normal-BChIdNY1.woff2",
+    "status": 200,
+    "match": true,
+    "size": 41768
+  },
+  {
+    "file": "assets/noto-sans-kr-91-wght-normal-D3QRWgaU.woff2",
+    "status": 200,
+    "match": true,
+    "size": 45240
+  },
+  {
+    "file": "assets/noto-sans-kr-92-wght-normal-m6YUxGqY.woff2",
+    "status": 200,
+    "match": true,
+    "size": 42492
+  },
+  {
+    "file": "assets/noto-sans-kr-93-wght-normal-CAXIvGmI.woff2",
+    "status": 200,
+    "match": true,
+    "size": 28936
+  },
+  {
+    "file": "assets/noto-sans-kr-94-wght-normal-Dva_SxH3.woff2",
+    "status": 200,
+    "match": true,
+    "size": 19256
+  },
+  {
+    "file": "assets/noto-sans-kr-95-wght-normal-DLsl9Ie_.woff2",
+    "status": 200,
+    "match": true,
+    "size": 53704
+  },
+  {
+    "file": "assets/noto-sans-kr-96-wght-normal-DwqLWOxK.woff2",
+    "status": 200,
+    "match": true,
+    "size": 21124
+  },
+  {
+    "file": "assets/noto-sans-kr-97-wght-normal-ixaCo9ts.woff2",
+    "status": 200,
+    "match": true,
+    "size": 14032
+  },
+  {
+    "file": "assets/noto-sans-kr-98-wght-normal-DMGuWyzz.woff2",
+    "status": 200,
+    "match": true,
+    "size": 12196
+  },
+  {
+    "file": "assets/noto-sans-kr-99-wght-normal-BfjgbdzG.woff2",
+    "status": 200,
+    "match": true,
+    "size": 16924
+  },
+  {
+    "file": "assets/noto-sans-kr-cyrillic-wght-normal-XdVVljAv.woff2",
+    "status": 200,
+    "match": true,
+    "size": 9896
+  },
+  {
+    "file": "assets/noto-sans-kr-latin-ext-wght-normal-6Gjy9XF2.woff2",
+    "status": 200,
+    "match": true,
+    "size": 8308
+  },
+  {
+    "file": "assets/noto-sans-kr-latin-wght-normal-CniUieP-.woff2",
+    "status": 200,
+    "match": true,
+    "size": 25880
+  },
+  {
+    "file": "assets/noto-sans-kr-vietnamese-wght-normal-Bus4V15W.woff2",
+    "status": 200,
+    "match": true,
+    "size": 9040
+  },
+  {
+    "file": "assets/press-start-2p-latin-400-normal-KLytu4cr.woff",
+    "status": 200,
+    "match": true,
+    "size": 6328
+  },
+  {
+    "file": "assets/press-start-2p-latin-400-normal-_wFEWmAB.woff2",
+    "status": 200,
+    "match": true,
+    "size": 12512
+  },
+  {
+    "file": "models/chatjip.glb",
+    "status": 200,
+    "match": true,
+    "size": 1790056
+  },
+  {
+    "file": "models/claude.glb",
+    "status": 200,
+    "match": true,
+    "size": 1949096
+  },
+  {
+    "file": "models/gemhwang.glb",
+    "status": 200,
+    "match": true,
+    "size": 1879412
+  },
+  {
+    "file": "voice/chatjip-breath.ogg",
+    "status": 200,
+    "match": true,
+    "size": 18529
+  },
+  {
+    "file": "voice/chatjip-effort.ogg",
+    "status": 200,
+    "match": true,
+    "size": 7376
+  },
+  {
+    "file": "voice/chatjip-lose.ogg",
+    "status": 200,
+    "match": true,
+    "size": 21032
+  },
+  {
+    "file": "voice/chatjip-match.ogg",
+    "status": 200,
+    "match": true,
+    "size": 14500
+  },
+  {
+    "file": "voice/chatjip-rally.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11205
+  },
+  {
+    "file": "voice/chatjip-serve.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11344
+  },
+  {
+    "file": "voice/chatjip-start.ogg",
+    "status": 200,
+    "match": true,
+    "size": 23160
+  },
+  {
+    "file": "voice/chatjip-taunt.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11761
+  },
+  {
+    "file": "voice/chatjip-win.ogg",
+    "status": 200,
+    "match": true,
+    "size": 17981
+  },
+  {
+    "file": "voice/chatjip-wow.ogg",
+    "status": 200,
+    "match": true,
+    "size": 14465
+  },
+  {
+    "file": "voice/chatjip.json",
+    "status": 200,
+    "match": true,
+    "size": 328
+  },
+  {
+    "file": "voice/claude-breath.ogg",
+    "status": 200,
+    "match": true,
+    "size": 19603
+  },
+  {
+    "file": "voice/claude-effort.ogg",
+    "status": 200,
+    "match": true,
+    "size": 6691
+  },
+  {
+    "file": "voice/claude-lose.ogg",
+    "status": 200,
+    "match": true,
+    "size": 17397
+  },
+  {
+    "file": "voice/claude-match.ogg",
+    "status": 200,
+    "match": true,
+    "size": 15079
+  },
+  {
+    "file": "voice/claude-rally.ogg",
+    "status": 200,
+    "match": true,
+    "size": 14889
+  },
+  {
+    "file": "voice/claude-smash.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11109
+  },
+  {
+    "file": "voice/claude-start.ogg",
+    "status": 200,
+    "match": true,
+    "size": 16095
+  },
+  {
+    "file": "voice/claude-taunt.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13200
+  },
+  {
+    "file": "voice/claude-wow.ogg",
+    "status": 200,
+    "match": true,
+    "size": 18565
+  },
+  {
+    "file": "voice/claude-wow2.ogg",
+    "status": 200,
+    "match": true,
+    "size": 18604
+  },
+  {
+    "file": "voice/claude-wow3.ogg",
+    "status": 200,
+    "match": true,
+    "size": 17725
+  },
+  {
+    "file": "voice/claude.json",
+    "status": 200,
+    "match": true,
+    "size": 383
+  },
+  {
+    "file": "voice/gemhwang-breath.ogg",
+    "status": 200,
+    "match": true,
+    "size": 23292
+  },
+  {
+    "file": "voice/gemhwang-effort.ogg",
+    "status": 200,
+    "match": true,
+    "size": 6715
+  },
+  {
+    "file": "voice/gemhwang-lose.ogg",
+    "status": 200,
+    "match": true,
+    "size": 20241
+  },
+  {
+    "file": "voice/gemhwang-match.ogg",
+    "status": 200,
+    "match": true,
+    "size": 23770
+  },
+  {
+    "file": "voice/gemhwang-serve.ogg",
+    "status": 200,
+    "match": true,
+    "size": 15886
+  },
+  {
+    "file": "voice/gemhwang-smash.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9045
+  },
+  {
+    "file": "voice/gemhwang-start.ogg",
+    "status": 200,
+    "match": true,
+    "size": 21820
+  },
+  {
+    "file": "voice/gemhwang-taunt.ogg",
+    "status": 200,
+    "match": true,
+    "size": 18446
+  },
+  {
+    "file": "voice/gemhwang-win.ogg",
+    "status": 200,
+    "match": true,
+    "size": 17488
+  },
+  {
+    "file": "voice/gemhwang-wow.ogg",
+    "status": 200,
+    "match": true,
+    "size": 14257
+  },
+  {
+    "file": "voice/gemhwang.json",
+    "status": 200,
+    "match": true,
+    "size": 356
+  }
+]

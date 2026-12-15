@@ -1,0 +1,7 @@
+/*
+  Permissions-Policy: xr-spatial-tracking=(self)
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

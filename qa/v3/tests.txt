@@ -1,0 +1,24 @@
+
+> test
+> node --test tests/*.test.js
+
+✔ same ball, three contact depths and recoveries (19.3812ms)
+✔ side shuffle accelerates, brakes and recovers with at least one locked foot (16.4284ms)
+✔ arcade impact recovery delays the rival without holding ball flight (1.9157ms)
+✔ two serves, deuce, win by two (2.2702ms)
+✔ serve path on both sides across the skill range (32.8921ms)
+✔ Magnus curvature and friction from underspin change bounce (0.3318ms)
+✔ both blade faces, fast contact sweep, rubber dependent spin (0.8549ms)
+✔ racket freeze and 6-axis alignment for both hands (1.528ms)
+✔ let, miss, service fault, pause between points and adaptation (0.9194ms)
+✔ a complete guided set follows physical contacts, reaches summary and restarts (83.7863ms)
+✔ each player reaches the annotated strike from both sides, with a continuous elbow pole (7.804ms)
+✔ Korean voice cues close in silence and blend the five source vowel shapes (1.7026ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 339.8897

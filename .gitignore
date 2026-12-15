@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+art-source/
+qa/
+*.log
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.dev.vars*
+*.pem
+*.key
+*.pfx
+*.local.json
+outputs/*.zip

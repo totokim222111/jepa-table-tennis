@@ -1,0 +1,162 @@
+{
+  "rates": [
+    {
+      "rate": 15,
+      "count": 6000,
+      "depthMAE": 0.2344,
+      "timeMAE": 0.1046,
+      "ageMs": 40.5093,
+      "mae": 0.2401,
+      "feints": 1062,
+      "feintMAE": 0.386,
+      "wide": 4293,
+      "signAccuracy": 0.9059,
+      "incomingBallSign": 0.4796
+    },
+    {
+      "rate": 24,
+      "count": 6000,
+      "depthMAE": 0.2328,
+      "timeMAE": 0.1039,
+      "ageMs": 27.7778,
+      "mae": 0.2147,
+      "feints": 1062,
+      "feintMAE": 0.2484,
+      "wide": 4293,
+      "signAccuracy": 0.9362,
+      "incomingBallSign": 0.481
+    },
+    {
+      "rate": 36,
+      "count": 6000,
+      "depthMAE": 0.2324,
+      "timeMAE": 0.1033,
+      "ageMs": 20.8333,
+      "mae": 0.2109,
+      "feints": 1062,
+      "feintMAE": 0.2316,
+      "wide": 4293,
+      "signAccuracy": 0.9418,
+      "incomingBallSign": 0.4817
+    },
+    {
+      "rate": 72,
+      "count": 6000,
+      "depthMAE": 0.2324,
+      "timeMAE": 0.1044,
+      "ageMs": 13.8889,
+      "mae": 0.2103,
+      "feints": 1062,
+      "feintMAE": 0.2313,
+      "wide": 4293,
+      "signAccuracy": 0.9404,
+      "incomingBallSign": 0.4826
+    }
+  ],
+  "games": [
+    {
+      "player": 0,
+      "mode": "master",
+      "read": false,
+      "attempt": 6000,
+      "hits": 5862,
+      "reads": 0,
+      "steps": 0,
+      "preMm": 0,
+      "wrong": 0,
+      "fast": 1702,
+      "fastHits": 1653
+    },
+    {
+      "player": 0,
+      "mode": "master",
+      "read": true,
+      "attempt": 6000,
+      "hits": 5909,
+      "reads": 5999,
+      "steps": 5883,
+      "preMm": 56.5869,
+      "wrong": 477,
+      "fast": 1702,
+      "fastHits": 1700
+    },
+    {
+      "player": 1,
+      "mode": "master",
+      "read": false,
+      "attempt": 6000,
+      "hits": 5882,
+      "reads": 0,
+      "steps": 0,
+      "preMm": 0,
+      "wrong": 0,
+      "fast": 1702,
+      "fastHits": 1673
+    },
+    {
+      "player": 1,
+      "mode": "master",
+      "read": true,
+      "attempt": 6000,
+      "hits": 5911,
+      "reads": 5999,
+      "steps": 5732,
+      "preMm": 68.9674,
+      "wrong": 503,
+      "fast": 1702,
+      "fastHits": 1702
+    },
+    {
+      "player": 2,
+      "mode": "master",
+      "read": false,
+      "attempt": 6000,
+      "hits": 5886,
+      "reads": 0,
+      "steps": 0,
+      "preMm": 0,
+      "wrong": 0,
+      "fast": 1702,
+      "fastHits": 1677
+    },
+    {
+      "player": 2,
+      "mode": "master",
+      "read": true,
+      "attempt": 6000,
+      "hits": 5911,
+      "reads": 5999,
+      "steps": 5932,
+      "preMm": 45.1468,
+      "wrong": 432,
+      "fast": 1702,
+      "fastHits": 1702
+    },
+    {
+      "player": 0,
+      "mode": "adaptive",
+      "read": true,
+      "attempt": 6000,
+      "hits": 5709,
+      "reads": 5975,
+      "steps": 5028,
+      "preMm": 19.8585,
+      "wrong": 252,
+      "fast": 1702,
+      "fastHits": 1511
+    },
+    {
+      "player": 0,
+      "mode": "beginner",
+      "read": true,
+      "attempt": 6000,
+      "hits": 5569,
+      "reads": 5991,
+      "steps": 3033,
+      "preMm": 8.8497,
+      "wrong": 12,
+      "fast": 1702,
+      "fastHits": 1411
+    }
+  ]
+}

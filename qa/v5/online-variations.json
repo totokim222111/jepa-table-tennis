@@ -1,0 +1,62 @@
+[
+  {
+    "i": 0,
+    "test": "drop",
+    "speed": 16.093388845671882,
+    "variation": "drop",
+    "kind": "touch",
+    "bounces": 1,
+    "net": false,
+    "depth": 0.34425855998856564
+  },
+  {
+    "i": 0,
+    "test": "burst",
+    "speed": 39.21160915851295,
+    "variation": "burst",
+    "kind": "drive",
+    "bounces": 1,
+    "net": false,
+    "depth": 1.1929223795614847
+  },
+  {
+    "i": 1,
+    "test": "drop",
+    "speed": 14.458018091403243,
+    "variation": "drop",
+    "kind": "touch",
+    "bounces": 1,
+    "net": false,
+    "depth": 0.3308444332052295
+  },
+  {
+    "i": 1,
+    "test": "burst",
+    "speed": 41.73056720685323,
+    "variation": "burst",
+    "kind": "drive",
+    "bounces": 1,
+    "net": false,
+    "depth": 1.2321737075867925
+  },
+  {
+    "i": 2,
+    "test": "drop",
+    "speed": 18.2793691003047,
+    "variation": "drop",
+    "kind": "touch",
+    "bounces": 1,
+    "net": false,
+    "depth": 0.3453014697422112
+  },
+  {
+    "i": 2,
+    "test": "burst",
+    "speed": 38.974575666670766,
+    "variation": "burst",
+    "kind": "drive",
+    "bounces": 1,
+    "net": false,
+    "depth": 1.2096427773925051
+  }
+]

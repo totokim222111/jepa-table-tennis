@@ -1,0 +1,35 @@
+{
+  "target": 8,
+  "results": {
+    "old": {
+      "candidate": "cand-A",
+      "scores": {
+        "c1": 0.5,
+        "c2": 0.5,
+        "c3": 1,
+        "c4": 1.5,
+        "c5": 1.5
+      },
+      "total": 5,
+      "judge_totals": [5.5, 5],
+      "main_fault": "타구 후 세 캐릭터 모두 어깨가 움푹 꺾인다. 특히 3행은 위팔이 조끼 안으로 사라져 어깨와 팔꿈치가 끊겨 보인다.",
+      "pass": false,
+      "status": "short"
+    },
+    "new": {
+      "candidate": "cand-B",
+      "scores": {
+        "c1": 1.5,
+        "c2": 1.5,
+        "c3": 1.5,
+        "c4": 1.5,
+        "c5": 2
+      },
+      "total": 8,
+      "judge_totals": [8, 8],
+      "main_fault": "셋째 행의 타구와 후속 동작에서 조끼의 겨드랑이 가장자리가 각지게 끌려 올라가 흰 소매 안쪽으로 파고든다.",
+      "pass": true,
+      "status": "pass"
+    }
+  }
+}

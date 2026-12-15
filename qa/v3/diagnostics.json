@@ -1,0 +1,318 @@
+{
+  "align": {
+    "xyz": [
+      -43,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "notice": "손과 라켓을 맞췄습니다."
+  },
+  "emulated": [
+    {
+      "calls": 64,
+      "triangles": 166710,
+      "activeMax": 125.1000000089407,
+      "activeAvg": 18.460606060470596,
+      "activeN": 66,
+      "peakDraw": 80,
+      "peakTri": 168206,
+      "avgMs": 16.691666666728754,
+      "maxFrame": 125.1000000089407,
+      "frames": 562,
+      "tex": 53,
+      "model": 0,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": -0.6064443135919071
+    },
+    {
+      "calls": 66,
+      "triangles": 163224,
+      "activeMax": 19,
+      "activeAvg": 16.687692307738157,
+      "activeN": 65,
+      "peakDraw": 80,
+      "peakTri": 164716,
+      "avgMs": 16.722916666625274,
+      "maxFrame": 125.1000000089407,
+      "frames": 856,
+      "tex": 53,
+      "model": 1,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": 0.04973364324701614
+    },
+    {
+      "calls": 74,
+      "triangles": 199540,
+      "activeMax": 19.5,
+      "activeAvg": 16.68000000004585,
+      "activeN": 65,
+      "peakDraw": 88,
+      "peakTri": 201032,
+      "avgMs": 16.67916666664597,
+      "maxFrame": 125.1000000089407,
+      "frames": 1151,
+      "tex": 53,
+      "model": 2,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": -0.6654357791268216
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "draw",
+      "start": 5102.5999999940395,
+      "elapsed": 6.9000000059604645,
+      "phase": "idle",
+      "model": 0,
+      "menu": "fit"
+    },
+    {
+      "name": "render",
+      "start": 5546.29999999702,
+      "elapsed": 6.4000000059604645,
+      "phase": "idle",
+      "model": 0,
+      "menu": "fit"
+    },
+    {
+      "name": "draw",
+      "start": 6757.29999999702,
+      "elapsed": 14.599999994039536,
+      "phase": "idle",
+      "model": 0,
+      "menu": "grab"
+    },
+    {
+      "name": "render",
+      "start": 7726.70000000298,
+      "elapsed": 7.0999999940395355,
+      "phase": "idle",
+      "model": 0,
+      "menu": "grab"
+    },
+    {
+      "name": "draw",
+      "start": 8012.5,
+      "elapsed": 14.5,
+      "phase": "idle",
+      "model": 0,
+      "menu": "rules"
+    },
+    {
+      "name": "render",
+      "start": 8951.20000000298,
+      "elapsed": 6.899999991059303,
+      "phase": "ready",
+      "t": 0.910500000000001,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "render",
+      "start": 10688.79999999702,
+      "elapsed": 20.799999997019768,
+      "phase": "aiToss",
+      "t": 0.1555999999990066,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "render",
+      "start": 10721.70000000298,
+      "elapsed": 6.899999991059303,
+      "phase": "aiToss",
+      "t": 0.18669999999304626,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "long frame",
+      "start": 10660.20000000298,
+      "elapsed": 50.79999999701977,
+      "phase": "aiToss",
+      "t": 0.22809999999900674,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "FrameRequestCallback",
+      "start": 10673.39999999106,
+      "elapsed": 36.6000000089407,
+      "phase": "aiToss",
+      "t": 0.22809999999900674,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "long task",
+      "start": 11025.20000000298,
+      "elapsed": 110,
+      "phase": "play",
+      "t": 0.05407142856504237,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "long task",
+      "start": 11157,
+      "elapsed": 57,
+      "phase": "play",
+      "t": 0.12067142855908193,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "long frame",
+      "start": 11013.89999999106,
+      "elapsed": 122,
+      "phase": "play",
+      "t": 0.12537142856206215,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "FrameRequestCallback",
+      "start": 11025.29999999702,
+      "elapsed": 110.40000000596046,
+      "phase": "play",
+      "t": 0.12537142856206215,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "long frame",
+      "start": 11143.5,
+      "elapsed": 70.5,
+      "phase": "play",
+      "t": 0.15217142855908183,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "FrameRequestCallback",
+      "start": 11157.20000000298,
+      "elapsed": 56.69999998807907,
+      "phase": "play",
+      "t": 0.15217142855908183,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "render",
+      "start": 13795.79999999702,
+      "elapsed": 6.9000000059604645,
+      "phase": "break",
+      "t": 1.5768000000044786,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "render",
+      "start": 14490.29999999702,
+      "elapsed": 9,
+      "phase": "ready",
+      "t": 0.19989999999105942,
+      "model": 1,
+      "menu": ""
+    },
+    {
+      "name": "long frame",
+      "start": 14448,
+      "elapsed": 51.8999999910593,
+      "phase": "ready",
+      "t": 0.26499999999999996,
+      "model": 1,
+      "menu": ""
+    },
+    {
+      "name": "FrameRequestCallback",
+      "start": 14460.89999999106,
+      "elapsed": 38.5,
+      "phase": "ready",
+      "t": 0.26499999999999996,
+      "model": 1,
+      "menu": ""
+    },
+    {
+      "name": "render",
+      "start": 18887.79999999702,
+      "elapsed": 7.799999997019768,
+      "phase": "break",
+      "t": 1.88286666667461,
+      "model": 1,
+      "menu": ""
+    }
+  ],
+  "desktop": [
+    {
+      "calls": 37,
+      "triangles": 84007,
+      "activeMax": 16.799999999999272,
+      "activeAvg": 16.67999999999999,
+      "activeN": 30,
+      "peakDraw": 40,
+      "peakTri": 84103,
+      "avgMs": 16.677777777777777,
+      "maxFrame": 17.09999999999991,
+      "frames": 294,
+      "tex": 53,
+      "model": 0,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": -0.3492304721220641
+    },
+    {
+      "calls": 37,
+      "triangles": 82262,
+      "activeMax": 16.800000000000182,
+      "activeAvg": 16.67931034482758,
+      "activeN": 29,
+      "peakDraw": 40,
+      "peakTri": 82358,
+      "avgMs": 16.67986111111111,
+      "maxFrame": 17.100000000000364,
+      "frames": 422,
+      "tex": 53,
+      "model": 1,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": -0.24074195219302308
+    },
+    {
+      "calls": 41,
+      "triangles": 100420,
+      "activeMax": 16.80000000000109,
+      "activeAvg": 16.67666666666664,
+      "activeN": 30,
+      "peakDraw": 44,
+      "peakTri": 100516,
+      "avgMs": 16.67986111111111,
+      "maxFrame": 17.100000000000364,
+      "frames": 551,
+      "tex": 53,
+      "model": 2,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": -0.30566739997901626
+    }
+  ],
+  "errors": []
+}

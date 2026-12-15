@@ -1,0 +1,13 @@
+# Keep benchmark hashes reproducible across checkouts.
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+outputs/jepa-20261215/data/** -text whitespace=cr-at-eol
+*.f32 binary
+*.onnx binary
+*.glb binary
+*.mp4 binary
+*.ogg binary
+*.wav binary
+*.webp binary
+*.png binary
+*.xlsx binary

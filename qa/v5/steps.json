@@ -1,0 +1,203 @@
+{
+  "report": [
+    {
+      "xr": false,
+      "fixture": false,
+      "fixed": true,
+      "play": {
+        "time": 0.571108,
+        "duration": 26.5,
+        "stereo": false,
+        "placed": false,
+        "fullscreen": true,
+        "dim": [
+          1280,
+          720
+        ]
+      },
+      "exercises": [
+        {
+          "hit": {
+            "x": -0.004451794486766746,
+            "z": -0.04179838228653732,
+            "ready": true,
+            "guess": -0.3170663284076115,
+            "push": 0.06965405124500772,
+            "speed": 5.071753791614476,
+            "bounce": 0.6857876220943432,
+            "landed": -0.04671937008031086
+          },
+          "stage": 0,
+          "stats": {
+            "engine": "JS",
+            "completed": 7,
+            "stale": 0,
+            "skipped": 0,
+            "p95ms": 0.2,
+            "roundTrip95ms": 0.5,
+            "frame95ms": 0,
+            "over2": 0,
+            "frameCount": 0,
+            "slowFrames": 0,
+            "limit": 36,
+            "learned": 0
+          }
+        },
+        {
+          "hit": {
+            "x": -0.004304163631088588,
+            "z": -0.126566299286613,
+            "ready": true,
+            "guess": -0.4191424113778819,
+            "push": -0.08799746351089373,
+            "speed": 4.8644817344850475,
+            "bounce": 0.40267465571968336,
+            "landed": -0.0507190253235635
+          },
+          "stage": 1,
+          "stats": {
+            "engine": "JS",
+            "completed": 8,
+            "stale": 0,
+            "skipped": 0,
+            "p95ms": 0.2,
+            "roundTrip95ms": 0.4,
+            "frame95ms": 0,
+            "over2": 0,
+            "frameCount": 0,
+            "slowFrames": 0,
+            "limit": 36,
+            "learned": 0
+          }
+        },
+        {
+          "hit": {
+            "x": -0.07448896121912364,
+            "z": -0.11621854847879276,
+            "ready": true,
+            "guess": -0.7101872808121368,
+            "push": -0.12200539187763373,
+            "speed": 4.652320569787814,
+            "bounce": 0.37903535435971375,
+            "landed": 0.0842296147565296
+          },
+          "stage": 2,
+          "stats": {
+            "engine": "JS",
+            "completed": 8,
+            "stale": 0,
+            "skipped": 0,
+            "p95ms": 0.1,
+            "roundTrip95ms": 0.4,
+            "frame95ms": 0,
+            "over2": 0,
+            "frameCount": 0,
+            "slowFrames": 0,
+            "limit": 36,
+            "learned": 0
+          }
+        }
+      ]
+    },
+    {
+      "xr": true,
+      "fixture": false,
+      "fixed": true,
+      "play": {
+        "time": 0.556059,
+        "duration": 26.5,
+        "stereo": true,
+        "placed": true,
+        "fullscreen": false,
+        "dim": [
+          1280,
+          720
+        ]
+      },
+      "exercises": [
+        {
+          "hit": {
+            "x": -0.004451794486766746,
+            "z": -0.04179838228653732,
+            "ready": true,
+            "guess": -0.3170663284076115,
+            "push": 0.06965405124500772,
+            "speed": 5.071753791614476,
+            "bounce": 0.6857876220943432,
+            "landed": -0.04671937008031086
+          },
+          "stage": 0,
+          "stats": {
+            "engine": "JS",
+            "completed": 7,
+            "stale": 0,
+            "skipped": 0,
+            "p95ms": 0.4,
+            "roundTrip95ms": 3.4,
+            "frame95ms": 0,
+            "over2": 0,
+            "frameCount": 0,
+            "slowFrames": 0,
+            "limit": 36,
+            "learned": 0
+          }
+        },
+        {
+          "hit": {
+            "x": -0.004304163631088588,
+            "z": -0.126566299286613,
+            "ready": true,
+            "guess": -0.4191424113778819,
+            "push": -0.08799746351089373,
+            "speed": 4.8644817344850475,
+            "bounce": 0.40267465571968336,
+            "landed": -0.0507190253235635
+          },
+          "stage": 1,
+          "stats": {
+            "engine": "JS",
+            "completed": 8,
+            "stale": 0,
+            "skipped": 0,
+            "p95ms": 0.2,
+            "roundTrip95ms": 3,
+            "frame95ms": 0,
+            "over2": 0,
+            "frameCount": 0,
+            "slowFrames": 0,
+            "limit": 36,
+            "learned": 0
+          }
+        },
+        {
+          "hit": {
+            "x": -0.07448896121912364,
+            "z": -0.11621854847879276,
+            "ready": true,
+            "guess": -0.7101872808121368,
+            "push": -0.12200539187763373,
+            "speed": 4.652320569787814,
+            "bounce": 0.37903535435971375,
+            "landed": 0.0842296147565296
+          },
+          "stage": 2,
+          "stats": {
+            "engine": "JS",
+            "completed": 8,
+            "stale": 0,
+            "skipped": 0,
+            "p95ms": 0.2,
+            "roundTrip95ms": 0.7,
+            "frame95ms": 0,
+            "over2": 0,
+            "frameCount": 0,
+            "slowFrames": 0,
+            "limit": 36,
+            "learned": 0
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

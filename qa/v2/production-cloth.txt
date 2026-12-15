@@ -1,0 +1,164 @@
+{
+  page: 'fit',
+  xr: true,
+  track: true,
+  device: true,
+  msg: '',
+  stats: {
+    calls: 72,
+    triangles: 162982,
+    activeMax: 0,
+    activeAvg: NaN,
+    activeN: 0,
+    peakDraw: 0,
+    peakTri: 0,
+    avgMs: 16.95270270274298,
+    maxFrame: 44.30000000000018,
+    frames: 102,
+    tex: 53,
+    model: 0,
+    phase: 'idle'
+  },
+  pointers: [ [ 'left', -1, true ], [ 'right', -1, true ] ]
+}
+XR ray 4
+{ xyz: [ -43, 4, 4, -0, 0, 0 ], notice: '손과 라켓을 맞췄습니다.' }
+pause pause
+지피 {
+  calls: 64,
+  triangles: 162582,
+  activeMax: 22.399999991059303,
+  activeAvg: 16.680303030167565,
+  activeN: 66,
+  peakDraw: 80,
+  peakTri: 164078,
+  avgMs: 16.677083333333332,
+  maxFrame: 48.70000000298023,
+  frames: 569,
+  tex: 53,
+  model: 0,
+  phase: 'break',
+  hits: 1,
+  returns: 1,
+  eyes: 2,
+  x: 0.07669758376813743
+}
+젬 {
+  calls: 66,
+  triangles: 158642,
+  activeMax: 19.200000002980232,
+  activeAvg: 16.675384615247065,
+  activeN: 65,
+  peakDraw: 80,
+  peakTri: 160134,
+  avgMs: 16.67986111104902,
+  maxFrame: 48.70000000298023,
+  frames: 862,
+  tex: 53,
+  model: 1,
+  phase: 'break',
+  hits: 1,
+  returns: 1,
+  eyes: 2,
+  x: -0.7436628536582958
+}
+클로드 {
+  calls: 74,
+  triangles: 187640,
+  activeMax: 18.400000005960464,
+  activeAvg: 16.687654320840483,
+  activeN: 81,
+  peakDraw: 88,
+  peakTri: 189132,
+  avgMs: 16.699999999979305,
+  maxFrame: 48.70000000298023,
+  frames: 1152,
+  tex: 53,
+  model: 2,
+  phase: 'break',
+  hits: 1,
+  returns: 1,
+  eyes: 2,
+  x: -0.8856187198213675
+}
+{
+  page: 'fit',
+  xr: false,
+  track: false,
+  device: false,
+  msg: '',
+  stats: {
+    calls: 31,
+    triangles: 81289,
+    activeMax: 0,
+    activeAvg: NaN,
+    activeN: 0,
+    peakDraw: 0,
+    peakTri: 0,
+    avgMs: 16.678873239436623,
+    maxFrame: 16.90000000000009,
+    frames: 89,
+    tex: 53,
+    model: 0,
+    phase: 'idle'
+  },
+  pointers: [ [ undefined, -1, false ], [ undefined, -1, false ] ]
+}
+pause pause
+지피 {
+  calls: 37,
+  triangles: 81943,
+  activeMax: 17,
+  activeAvg: 16.67931034482758,
+  activeN: 29,
+  peakDraw: 40,
+  peakTri: 82039,
+  avgMs: 16.680555555555554,
+  maxFrame: 17,
+  frames: 286,
+  tex: 53,
+  model: 0,
+  phase: 'play',
+  hits: 0,
+  returns: 0,
+  eyes: 1,
+  x: 0.4151766946703824
+}
+젬 {
+  calls: 37,
+  triangles: 79971,
+  activeMax: 16.800000000000182,
+  activeAvg: 16.67931034482758,
+  activeN: 29,
+  peakDraw: 40,
+  peakTri: 80067,
+  avgMs: 16.680555555555557,
+  maxFrame: 17,
+  frames: 414,
+  tex: 53,
+  model: 1,
+  phase: 'play',
+  hits: 0,
+  returns: 0,
+  eyes: 1,
+  x: -0.3323741022636343
+}
+클로드 {
+  calls: 41,
+  triangles: 94470,
+  activeMax: 16.80000000000109,
+  activeAvg: 16.679310344827613,
+  activeN: 29,
+  peakDraw: 44,
+  peakTri: 94566,
+  avgMs: 16.680555555555557,
+  maxFrame: 17,
+  frames: 542,
+  tex: 53,
+  model: 2,
+  phase: 'play',
+  hits: 0,
+  returns: 0,
+  eyes: 1,
+  x: -0.11091748529348767
+}

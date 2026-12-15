@@ -1,0 +1,282 @@
+{
+  "chatjip-breath-123": [
+    246.67905305132467,
+    true
+  ],
+  "chatjip-effort-123": [
+    376.1185025113906,
+    false
+  ],
+  "chatjip-effort-372": [
+    221.4384013531457,
+    true
+  ],
+  "chatjip-effort-825": [
+    378.9060289376943,
+    false
+  ],
+  "chatjip-lose-123": [
+    246.73708571724947,
+    true
+  ],
+  "chatjip-match-123": [
+    284.95773663913826,
+    false
+  ],
+  "chatjip-match-333": [
+    227.26060443594892,
+    true
+  ],
+  "chatjip-rally-123": [
+    244.2442280247041,
+    true
+  ],
+  "chatjip-serve-123": [
+    240.39622264637455,
+    true
+  ],
+  "chatjip-smash-123": [
+    316.958986737744,
+    false
+  ],
+  "chatjip-smash-372": [
+    210.7108446883746,
+    false
+  ],
+  "chatjip-smash-825": [
+    341.52017603387725,
+    false
+  ],
+  "chatjip-start-123": [
+    269.1528606732364,
+    true
+  ],
+  "chatjip-taunt-123": [
+    256.32239170909344,
+    true
+  ],
+  "chatjip-win-123": [
+    276.3209854901843,
+    false
+  ],
+  "chatjip-win-333": [
+    236.7396039545846,
+    true
+  ],
+  "chatjip-wow-123": [
+    231.06824348002198,
+    true
+  ],
+  "claude-breath-123": [
+    244.65078867595696,
+    false
+  ],
+  "claude-breath-372": [
+    212.58340361523975,
+    false
+  ],
+  "claude-breath-496": [
+    196.04279971335558,
+    true
+  ],
+  "claude-breath-825": [
+    237.11914664184752,
+    false
+  ],
+  "claude-effort-123": [
+    347.44681973870803,
+    false
+  ],
+  "claude-effort-372": [
+    200.5989636880555,
+    true
+  ],
+  "claude-effort-825": [
+    280.5352295668353,
+    false
+  ],
+  "claude-lose-123": [
+    211.80205188671266,
+    false
+  ],
+  "claude-lose-825": [
+    200.12919622247452,
+    true
+  ],
+  "claude-match-123": [
+    236.7762692895874,
+    false
+  ],
+  "claude-match-372": [
+    222.37229097656012,
+    false
+  ],
+  "claude-match-496": [
+    193.8393024223211,
+    true
+  ],
+  "claude-match-825": [
+    213.7898288511234,
+    false
+  ],
+  "claude-rally-123": [
+    223.00242622469585,
+    false
+  ],
+  "claude-rally-372": [
+    192.17560056678835,
+    true
+  ],
+  "claude-rally-825": [
+    209.36929175122805,
+    false
+  ],
+  "claude-serve-123": [
+    224.5737372063624,
+    false
+  ],
+  "claude-serve-496": [
+    211.51562224923356,
+    false
+  ],
+  "claude-serve-825": [
+    225.94821630072278,
+    false
+  ],
+  "claude-smash-123": [
+    280.25618090275435,
+    false
+  ],
+  "claude-smash-372": [
+    225.32769768680495,
+    false
+  ],
+  "claude-smash-496": [
+    197.60878727082616,
+    true
+  ],
+  "claude-smash-825": [
+    215.6888089659085,
+    false
+  ],
+  "claude-start-123": [
+    208.5197320973563,
+    false
+  ],
+  "claude-start-372": [
+    204.29094331704675,
+    false
+  ],
+  "claude-start-496": [
+    189.05844432911186,
+    true
+  ],
+  "claude-start-825": [
+    207.09757199845828,
+    false
+  ],
+  "claude-taunt-123": [
+    202.3532349394922,
+    false
+  ],
+  "claude-taunt-372": [
+    220.44232069224623,
+    false
+  ],
+  "claude-taunt-496": [
+    200.81340902831124,
+    true
+  ],
+  "claude-taunt-825": [
+    201.08363830501034,
+    false
+  ],
+  "claude-win-123": [
+    239.3778172689401,
+    false
+  ],
+  "claude-win-372": [
+    217.28717162547693,
+    false
+  ],
+  "claude-win-496": [
+    249.87610895117916,
+    false
+  ],
+  "claude-win-825": [
+    228.19416561019213,
+    false
+  ],
+  "claude-wow-123": [
+    211.99894291002497,
+    false
+  ],
+  "claude-wow-372": [
+    196.46671131763893,
+    true
+  ],
+  "claude-wow-496": [
+    199.6132630171452,
+    true
+  ],
+  "claude-wow-825": [
+    186.44382032324756,
+    true
+  ],
+  "gemhwang-breath-123": [
+    287.64587080154786,
+    true
+  ],
+  "gemhwang-effort-123": [
+    294.13290513504046,
+    true
+  ],
+  "gemhwang-lose-123": [
+    315.62306163456526,
+    true
+  ],
+  "gemhwang-match-123": [
+    405.7931321036735,
+    false
+  ],
+  "gemhwang-match-333": [
+    296.1750246287466,
+    true
+  ],
+  "gemhwang-rally-123": [
+    407.1619860958384,
+    false
+  ],
+  "gemhwang-serve-123": [
+    367.0632106545898,
+    true
+  ],
+  "gemhwang-smash-123": [
+    286.24316401970725,
+    true
+  ],
+  "gemhwang-start-123": [
+    334.266770175503,
+    true
+  ],
+  "gemhwang-taunt-123": [
+    268.0066960554417,
+    false
+  ],
+  "gemhwang-taunt-825": [
+    295.4783701063202,
+    true
+  ],
+  "gemhwang-win-123": [
+    300.3926726290837,
+    true
+  ],
+  "gemhwang-wow-123": [
+    436.48560431424585,
+    false
+  ],
+  "gemhwang-wow-333": [
+    314.4864477320508,
+    true
+  ]
+}

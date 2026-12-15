@@ -1,0 +1,35 @@
+{
+  "target": 8,
+  "results": {
+    "final": {
+      "candidate": "cand-A",
+      "scores": {
+        "c1": 1.5,
+        "c2": 1.5,
+        "c3": 1.5,
+        "c4": 2,
+        "c5": 1.5
+      },
+      "total": 8,
+      "judge_totals": [8, 8],
+      "main_fault": "두 타점에서 어깨와 흉곽 회전 차이가 작다.",
+      "pass": true,
+      "status": "pass"
+    },
+    "base": {
+      "candidate": "cand-B",
+      "scores": {
+        "c1": 0.5,
+        "c2": 0.5,
+        "c3": 1.5,
+        "c4": 1.5,
+        "c5": 1.5
+      },
+      "total": 5.5,
+      "judge_totals": [5.5, 5.5],
+      "main_fault": "검지가 검정 면을 받치지 않고 양면의 구분이 없다.",
+      "pass": false,
+      "status": "short"
+    }
+  }
+}

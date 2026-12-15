@@ -1,0 +1,258 @@
+{
+  "align": {
+    "xyz": [
+      -43,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "notice": "손과 라켓을 맞췄습니다."
+  },
+  "emulated": [
+    {
+      "calls": 64,
+      "triangles": 166710,
+      "activeMax": 17.799999997019768,
+      "activeAvg": 16.681818181818183,
+      "activeN": 66,
+      "peakDraw": 80,
+      "peakTri": 168206,
+      "avgMs": 16.677083333333332,
+      "maxFrame": 35.80000001192093,
+      "frames": 559,
+      "tex": 53,
+      "model": 0,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": -0.0182632585352078
+    },
+    {
+      "calls": 66,
+      "triangles": 163224,
+      "activeMax": 20.200000002980232,
+      "activeAvg": 16.713636363546055,
+      "activeN": 66,
+      "peakDraw": 80,
+      "peakTri": 164716,
+      "avgMs": 16.678472222242917,
+      "maxFrame": 35.80000001192093,
+      "frames": 850,
+      "tex": 53,
+      "model": 1,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": 0.48279132482482706
+    },
+    {
+      "calls": 74,
+      "triangles": 199540,
+      "activeMax": 18.599999994039536,
+      "activeAvg": 16.680303030167565,
+      "activeN": 66,
+      "peakDraw": 88,
+      "peakTri": 201032,
+      "avgMs": 16.675000000020695,
+      "maxFrame": 35.80000001192093,
+      "frames": 1144,
+      "tex": 53,
+      "model": 2,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": 0.45750117696910036
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "long frame",
+      "start": 2350,
+      "elapsed": 1356.7000000029802,
+      "phase": "idle",
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "oe",
+      "start": 2351.4000000059605,
+      "elapsed": 1351.699999988079,
+      "phase": "idle",
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "getParameter",
+      "start": 3800.2000000029802,
+      "elapsed": 7.899999991059303,
+      "phase": "idle",
+      "model": 0,
+      "menu": "fit"
+    },
+    {
+      "name": "draw",
+      "start": 5386.0999999940395,
+      "elapsed": 10.5,
+      "phase": "idle",
+      "model": 0,
+      "menu": "grab"
+    },
+    {
+      "name": "getParameter",
+      "start": 5401.5999999940395,
+      "elapsed": 18.900000005960464,
+      "phase": "idle",
+      "model": 0,
+      "menu": "grab"
+    },
+    {
+      "name": "draw",
+      "start": 6595.20000000298,
+      "elapsed": 9.099999994039536,
+      "phase": "idle",
+      "model": 0,
+      "menu": "rules"
+    },
+    {
+      "name": "getParameter",
+      "start": 6619.29999999702,
+      "elapsed": 8.799999997019768,
+      "phase": "ready",
+      "t": 0,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "getParameter",
+      "start": 6636.29999999702,
+      "elapsed": 9.5,
+      "phase": "ready",
+      "t": 0.01929999999701977,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "draw",
+      "start": 7909.4000000059605,
+      "elapsed": 6.5,
+      "phase": "idle",
+      "t": 1.1121999999880812,
+      "model": 0,
+      "menu": "lobby"
+    },
+    {
+      "key": "begin",
+      "at": 7918.29999999702
+    },
+    {
+      "name": "getParameter",
+      "start": 7937.0999999940395,
+      "elapsed": 8.200000002980232,
+      "phase": "ready",
+      "t": 0,
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "getParameter",
+      "start": 12774.29999999702,
+      "elapsed": 12.600000008940697,
+      "phase": "ready",
+      "t": 0,
+      "model": 1,
+      "menu": ""
+    },
+    {
+      "name": "getParameter",
+      "start": 12795.20000000298,
+      "elapsed": 9.799999997019768,
+      "phase": "ready",
+      "t": 0.024899999991059307,
+      "model": 1,
+      "menu": ""
+    },
+    {
+      "name": "getParameter",
+      "start": 15526.59999999404,
+      "elapsed": 9.100000008940697,
+      "phase": "break",
+      "t": 0.005333333333333333,
+      "model": 1,
+      "menu": ""
+    },
+    {
+      "name": "getParameter",
+      "start": 17628.70000000298,
+      "elapsed": 15.899999991059303,
+      "phase": "idle",
+      "t": 2.072733333339294,
+      "model": 2,
+      "menu": "lobby"
+    }
+  ],
+  "desktop": [
+    {
+      "calls": 37,
+      "triangles": 84007,
+      "activeMax": 16.800000000000182,
+      "activeAvg": 16.68275862068966,
+      "activeN": 29,
+      "peakDraw": 40,
+      "peakTri": 84103,
+      "avgMs": 16.680555555555557,
+      "maxFrame": 16.90000000000009,
+      "frames": 287,
+      "tex": 53,
+      "model": 0,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": 0.3879552173964138
+    },
+    {
+      "calls": 37,
+      "triangles": 82262,
+      "activeMax": 17,
+      "activeAvg": 16.680000000000017,
+      "activeN": 30,
+      "peakDraw": 40,
+      "peakTri": 82358,
+      "avgMs": 16.680555555555557,
+      "maxFrame": 17.100000000000364,
+      "frames": 419,
+      "tex": 53,
+      "model": 1,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": -0.2899686666198984
+    },
+    {
+      "calls": 41,
+      "triangles": 100420,
+      "activeMax": 17.100000000000364,
+      "activeAvg": 16.686206896551713,
+      "activeN": 29,
+      "peakDraw": 44,
+      "peakTri": 100516,
+      "avgMs": 16.682638888888885,
+      "maxFrame": 17.100000000000364,
+      "frames": 548,
+      "tex": 53,
+      "model": 2,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": 0.22021559521107692
+    }
+  ],
+  "errors": []
+}

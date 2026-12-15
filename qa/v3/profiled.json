@@ -1,0 +1,188 @@
+{
+  "align": {
+    "xyz": [
+      -43,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "notice": "손과 라켓을 맞췄습니다."
+  },
+  "emulated": [
+    {
+      "calls": 64,
+      "triangles": 166710,
+      "activeMax": 17.5,
+      "activeAvg": 16.681818181818183,
+      "activeN": 66,
+      "peakDraw": 80,
+      "peakTri": 168206,
+      "avgMs": 16.682638888868194,
+      "maxFrame": 132.70000000298023,
+      "frames": 564,
+      "tex": 53,
+      "model": 0,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": -0.31402186877835275
+    },
+    {
+      "calls": 66,
+      "triangles": 163224,
+      "activeMax": 20.299999997019768,
+      "activeAvg": 16.678787878742725,
+      "activeN": 66,
+      "peakDraw": 80,
+      "peakTri": 164716,
+      "avgMs": 16.669444444382357,
+      "maxFrame": 132.70000000298023,
+      "frames": 855,
+      "tex": 53,
+      "model": 1,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": 0.43981916982953534
+    },
+    {
+      "calls": 74,
+      "triangles": 199540,
+      "activeMax": 18.5,
+      "activeAvg": 16.67910447761194,
+      "activeN": 67,
+      "peakDraw": 88,
+      "peakTri": 201032,
+      "avgMs": 16.68472222218083,
+      "maxFrame": 132.70000000298023,
+      "frames": 1147,
+      "tex": 53,
+      "model": 2,
+      "phase": "break",
+      "hits": 1,
+      "returns": 1,
+      "eyes": 2,
+      "x": 0.14216215088649617
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "long frame",
+      "start": 2317.2000000029802,
+      "elapsed": 1363.2999999970198,
+      "phase": "idle",
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "oe",
+      "start": 2332.5,
+      "elapsed": 1343.4000000059605,
+      "phase": "idle",
+      "model": 0,
+      "menu": ""
+    },
+    {
+      "name": "draw",
+      "start": 5353,
+      "elapsed": 10,
+      "phase": "idle",
+      "model": 0,
+      "menu": "grab"
+    },
+    {
+      "name": "draw",
+      "start": 6591.29999999702,
+      "elapsed": 8.400000005960464,
+      "phase": "idle",
+      "model": 0,
+      "menu": "rules"
+    },
+    {
+      "name": "draw",
+      "start": 8007.5999999940395,
+      "elapsed": 7.4000000059604645,
+      "phase": "idle",
+      "t": 1.1159000000059593,
+      "model": 0,
+      "menu": "lobby"
+    },
+    {
+      "key": "begin",
+      "at": 8023.29999999702
+    },
+    {
+      "name": "long frame",
+      "start": 7872.9000000059605,
+      "elapsed": 134.09999999403954,
+      "phase": "ready",
+      "t": 0,
+      "model": 0,
+      "menu": ""
+    }
+  ],
+  "desktop": [
+    {
+      "calls": 37,
+      "triangles": 84007,
+      "activeMax": 16.900000000000546,
+      "activeAvg": 16.67586206896553,
+      "activeN": 29,
+      "peakDraw": 40,
+      "peakTri": 84103,
+      "avgMs": 16.680555555555557,
+      "maxFrame": 17.099999999999454,
+      "frames": 301,
+      "tex": 53,
+      "model": 0,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": -0.2721014962545952
+    },
+    {
+      "calls": 37,
+      "triangles": 82262,
+      "activeMax": 16.899999999999636,
+      "activeAvg": 16.67931034482758,
+      "activeN": 29,
+      "peakDraw": 40,
+      "peakTri": 82358,
+      "avgMs": 16.67916666666666,
+      "maxFrame": 17.099999999999454,
+      "frames": 432,
+      "tex": 53,
+      "model": 1,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": -0.3519587294240184
+    },
+    {
+      "calls": 41,
+      "triangles": 100420,
+      "activeMax": 16.799999999999272,
+      "activeAvg": 16.67666666666664,
+      "activeN": 30,
+      "peakDraw": 44,
+      "peakTri": 100516,
+      "avgMs": 16.679166666666667,
+      "maxFrame": 17.099999999999454,
+      "frames": 563,
+      "tex": 53,
+      "model": 2,
+      "phase": "play",
+      "hits": 0,
+      "returns": 0,
+      "eyes": 1,
+      "x": 0.38709155316752575
+    }
+  ],
+  "errors": []
+}

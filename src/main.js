@@ -1,0 +1,361 @@
+import * as T from 'three'
+import {Intro} from './intro.js'
+import {connect,stats as readerStats} from './worker-client.js'
+import {cast,Match} from './game.js'
+import {preset,pose,clamp} from './physics.js'
+import {world} from './world.js'
+import {Rival} from './opponent.js'
+import {Panels} from './ui.js'
+import {Input} from './controls.js'
+import {Mixer} from './sound.js'
+const query=new URLSearchParams(location.search),qa=import.meta.env.DEV||query.has('review')
+const $=x=>document.getElementById(x)
+const title=$('title'),start=$('start'),msg=$('message'),pause=$('pause'),status=$('status')
+const memory={s:preset(),skill:.31,record:0}
+try{
+ const old=JSON.parse(localStorage.getItem('shift-2'))
+ if(old){const settings=Object.assign(preset(),old.s);Object.assign(memory,old,{s:settings,skill:old.skill??.31,record:old.record||0})}
+}catch{}
+const s=memory.s
+function save(){try{localStorage.setItem('shift-2',JSON.stringify(memory))}catch{}}
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(53,1,.035,90),rig=new T.Group()
+rig.add(camera);scene.add(rig)
+const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'})
+renderer.domElement.id='game';document.body.append(renderer.domElement)
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
+renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor')
+renderer.xr.setFramebufferScaleFactor(.95)
+const sound=new Mixer(s),arena=world(scene,renderer,query.get('look')==='flat')
+const game=new Match(s,emit),rival=new Rival(scene,arena.other,renderer,camera)
+const bench=query.get('bench')
+try{
+ connect(game.reader,new Worker(new URL('./stroke-worker.js',import.meta.url),{type:'module'}),bench==='onnx')
+}catch{game.reader.engine='off'}
+const ui=new Panels(scene,s,game,act),input=new Input(renderer,rig,camera,s,ui,act)
+ui.skill=memory.skill;ui.record=memory.record
+let bonus='',until=0,started=false,request=0,vr=false,waiting='',prevTime=0,t=0,pendingCenter=0,paused=false
+let activeMax=0,activeSum=0,activeN=0,peakDraw=0,peakTri=0
+let intro=null
+let previous=pose(),lost=0,freeze=false,frames=0,lastPose=false,maxFrame=0
+const timing=[],dtList=[]
+function resize(){
+ if(ui.xr)return
+ const w=innerWidth,h=innerHeight
+ renderer.setSize(w,h,false);camera.aspect=w/h
+ const lobby=ui.page==='lobby'&&w/h>=1.3,fit=ui.page==='fit'||ui.page==='grab'
+ camera.fov=lobby?34:fit?53:Math.min(91,Math.max(53,61/aspect()))
+ camera.position.set(0,lobby?1.33:1.52,lobby?.76:2.67+s.offset*.01)
+ camera.lookAt(lobby?-.77:0,lobby?1.15:.94,lobby?-1.82:-.05)
+ camera.rotation.order='YXZ'
+ camera.updateProjectionMatrix();camera.updateMatrixWorld()
+}
+function aspect(){return camera.aspect}
+function show(p){
+ if(p)input.haptics.stop()
+ if(input.hold){input.hold=null;ui.held=false}
+ if(p!=='grab')ui.notice='';if(p!=='lobby')waiting=''
+ if(p==='pause'&&bench){
+  const r=readerStats(game.reader)
+  ui.bench=[r.engine+'   '+r.completed+'회    추론 P95  '+r.p95ms+' ms    왕복  '+r.roundTrip95ms+' ms',
+   '프레임 P95  '+r.frame95ms+' ms    20ms 초과  '+r.slowFrames+' / '+r.frameCount+'    폐기  '+r.stale]
+ }
+ ui.set(p);lastPose=false
+ ui.panel.position.set(p==='lobby'?-.65:p==='grab'?-.42*s.hand:0,p==='grab'?1.68:1.36,.43)
+ ui.panel.scale.setScalar(p==='grab'?.64:p==='lobby'?.88:1)
+ ui.panel.rotation.y=p==='lobby'?.27:0
+ pause.hidden=!!p||ui.xr;status.hidden=true
+ resize()
+}
+function emit(type,d){
+ if(type==='drill'){
+  ui.samples[d.stage]=d.hit
+  paused=false;show('compare');return
+ }
+ if(type==='talk'&&game.exercise)return
+ if(type==='talk'){sound.voice(d);return}
+ if(type==='done'){
+  if(!game.tutorial&&!s.level)memory.skill=game.skill
+  ui.skill=memory.skill
+  ui.record=memory.record=Math.max(memory.record,game.bonus);save();show('result');return
+ }
+ if(type==='hit'){
+  arena.impact(d.p,!d.side)
+  if(!d.side&&d.physical&&ui.xr)input.haptics.play(input.main?.source?.gamepad,d.profile.haptic)
+ }
+ if(type==='bonus'&&d.bull&&ui.xr&&input.free)input.buzz(.19,18,input.free)
+ if(type==='bonus'){bonus=(d.bull?'BULL!  ':'CHAIN × '+game.combo+'    ')+'+'+d.points;until=t+.88}
+ sound.sound(type,d)
+}
+async function load(){
+ const id=++request
+ ui.error=false;ui.loading=true;ui.draw()
+ sound.load(s.player)
+ try{
+  await rival.select(s.player)
+  if(id!==request)return
+  ui.loading=false;ui.draw()
+  if(waiting){let next=waiting;waiting='';act(next)}
+ }catch(err){
+  console.error(err);if(id!==request)return
+  ui.error=true;ui.loading=false;waiting='';if(started)show('lobby')
+ }
+}
+game.reader.onStorage=data=>{
+ if(data.slot!==ui.slot||ui.page!=='profile')return
+ ui.slotText=data.error?'저장소를 사용할 수 없습니다.':'저장된 타구  '+data.count+' / 16'
+ if(data.record){
+  const a=document.createElement('a')
+  const json=JSON.stringify(data.record,(_,value)=>value instanceof Float32Array?Array.from(value):value)
+  a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+  a.download='jepa-player-'+data.slot+'.json'
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),12000)
+ }
+ ui.draw()
+}
+function act(a){
+ if(intro){if(a==='swing'||a==='pause')intro.skip();return}
+ switch(a){
+  case 'profile':ui.slot=s.slot;show('profile');act('inspectSlot');return
+  case 'inspectSlot':
+   ui.askErase=false
+   ui.slotText=game.reader.worker?'불러오는 중…':'예측기를 사용할 수 없습니다.'
+   if(ui.slot)game.reader.worker?.postMessage({manage:'read',slot:ui.slot})
+   ui.draw();return
+  case 'eraseSlot':
+   if(!ui.askErase){ui.askErase=true;ui.draw();return}
+   ui.askErase=false
+   game.reader.worker?.postMessage({manage:'remove',slot:ui.slot})
+   return
+  case 'exportSlot':game.reader.worker?.postMessage({manage:'export',slot:ui.slot});return
+  case 'setSlot':
+   s.slot=ui.slot
+   if(paused&&!game.exercise&&!game.tutorial){game.reader.clear();game.reader.worker?.postMessage({reset:true,slot:s.slot})}
+   save();show('settings');return
+  case 'save':save();return
+  case 'swap':{
+   memory['grip'+(-s.hand)]={xyz:[...s.xyz],grip:s.grip}
+   const old=memory['grip'+s.hand];s.xyz=old?.xyz||[0,0,0,0,0,0];s.grip=old?.grip||0;break
+  }
+  case 'resetGrip':s.xyz=[0,0,0,0,0,0];ui.notice='';break
+  case 'resetGear':{const p=preset();s.kit=-1;s.fh=p.fh;s.bh=p.bh;s.blade=0;break}
+  case 'center':if(ui.xr)pendingCenter=2;else resize();break
+  case 'tick':sound.sound('tick');break
+  case 'load':waiting='';load();break
+  case 'lobby':if(ui.page==='anticipate'||ui.page==='compare')memory.anticipation=true;if(ui.xr)memory.vr=true;ui.first=false;waiting='';paused=false;game.phase='idle';sound.muteVoice();show(a);break
+  case 'anticipate':
+   ui.stage=0;ui.samples=[];paused=false;show(a);return
+  case 'nextRead':
+   if(++ui.stage<3){act('tryRead');return}
+   memory.anticipation=true;save();act('lobby');return
+  case 'tryRead':case 'lesson':case 'play':
+   if(ui.error){show('lobby');return}
+   if(ui.loading){waiting=a;show('lobby');waiting=a;return}
+   if(ui.xr)memory.vr=true;ui.first=false;paused=false;bonus='';lost=0;activeMax=activeSum=activeN=peakDraw=peakTri=0;game.desktop=!ui.xr;game.start(a==='lesson',memory.skill,a==='tryRead'?{stage:ui.stage}:null);show('');save();break
+  case 'swing':
+   if(!ui.page){game.trigger(input.free?.pose.p)}
+   break
+  case 'back':
+   if(ui.page==='profile')show('settings')
+   else if(ui.page==='grab')show('fit')
+   else if(ui.page==='pause')act('resume')
+   else if(ui.page==='compare')act('nextRead')
+   else if(ui.page==='anticipate'&&ui.first)show('fit')
+   else if(ui.page==='rules'&&ui.first)act('anticipate')
+   else if(ui.page==='fit'&&ui.first)show('rules')
+   else if(ui.page!=='lobby')act(paused?'pause':'lobby')
+   else if(ui.xr)renderer.xr.getSession()?.end()
+   else{started=false;title.hidden=false;show('');pause.hidden=true}
+   break
+  case 'pause':paused=true;sound.muteVoice();show(a);break
+  case 'resume':paused=false;lost=0;show('');break
+  default:show(a)
+ }
+}
+function entrance(){
+ if(ui.first)show('fit')
+ else if(!memory.anticipation)act('anticipate')
+ else show('lobby')
+}
+function opening(){
+ started=true;title.hidden=true
+ ui.set('');pause.hidden=status.hidden=true
+ if(import.meta.env.MODE==='practice-preview'||(qa&&query.has('skipIntro'))){entrance();return}
+ intro=new Intro(renderer,camera,s.volume,cancel=>{
+  intro=null;lastPose=false;prevTime=0
+  if(!cancel&&started)entrance()
+ })
+}
+addEventListener('keydown',ev=>{
+ if(intro&&['Escape','Space','Enter'].includes(ev.code)){
+  ev.preventDefault();ev.stopImmediatePropagation();intro.skip()
+ }
+},true)
+function flatStart(playMovie=false){
+ ui.xr=false;rig.position.set(0,0,0);rig.rotation.set(0,0,0)
+ ui.first=!memory.desktop
+ memory.desktop=true;save()
+ started=true;title.hidden=true
+ if(playMovie)opening()
+ else show(ui.first?'fit':'lobby')
+}
+let busy=false,waitingForXR=false
+async function launch(){
+ if(busy||started||waitingForXR)return
+ busy=true;sound.open();sound.sound('tick');sound.load(s.player)
+ if(ui.error)load()
+ try{
+  if(vr||navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr')){
+   const session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor','high-refresh-rate']})
+   ui.xr=true;camera.position.set(0,0,0);camera.quaternion.identity();rig.position.set(0,0,2.035+s.offset*.01)
+   session.addEventListener('end',()=>{
+    input.haptics.stop();intro?.close(true)
+    started=false;ui.xr=false;title.hidden=false;game.phase='idle';paused=false
+    rig.position.set(0,0,0);rig.rotation.set(0,0,0);show('');pause.hidden=true;sound.muteVoice()
+   })
+   session.addEventListener('visibilitychange',()=>{if(session.visibilityState!=='visible'&&!ui.page)act('pause')})
+   await renderer.xr.setSession(session)
+   if(session.supportedFrameRates?.includes(72))session.updateTargetFrameRate(72).catch(()=>{})
+   renderer.xr.setFoveation(.55)
+   ui.first=!memory.vr;pendingCenter=3;opening()
+  }else{
+   if(!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})
+   flatStart(true)
+  }
+ }catch(err){
+  msg.textContent='VR 연결을 확인한 다음 다시 눌러 주세요.   ·   화면으로 시작'
+  msg.onclick=()=>{msg.textContent='';flatStart(true)};ui.xr=false;console.warn(err.name)
+ }
+ busy=false
+}
+let prepared=false
+if(navigator.xr)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{
+ vr=ok
+ if(ok&&!prepared&&!started&&!busy){
+  waitingForXR=true;start.disabled=true;start.querySelector('span').textContent='LOADING'
+  // Device initialisation can block the first XR frame. Keep output suspended
+  // until the actual user gesture, and allow a lazy retry on stricter devices.
+  try{
+   sound.prepare()
+   if(sound.ctx.state==='running')sound.ctx.suspend().catch(()=>{})
+  }catch{}
+ }
+}).catch(()=>{})
+start.addEventListener('click',launch)
+addEventListener('keydown',ev=>{if(!started&&['Space','Enter'].includes(ev.code)){ev.preventDefault();launch()}})
+pause.onclick=()=>act('pause')
+addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!ui.page)act('pause')})
+addEventListener('resize',resize)
+resize()
+// Keep the first upload of skinning buffers, morph textures and effect shaders outside immersive play.
+const ready=load()
+async function warmTitle(){
+ const roster=await Promise.all([0,1,2].map(i=>rival.prefetch(i).catch(()=>null)))
+ await ready
+ if(started||busy||renderer.xr.isPresenting)return
+ if(vr){
+  ui.page=memory.vr?'lobby':'fit'
+  ui.draw(false);renderer.initTexture(ui.tex)
+  ui.page='';ui.buttons=[]
+ }
+ const extra=roster.filter(o=>o&&o!==rival.root)
+ const changed=[]
+ scene.traverse(o=>{if(!o.visible){changed.push(o);o.visible=true}})
+ for(const o of extra){o.position.z=-1.8;scene.add(o)}
+ try{
+  renderer.setScissor(0,0,8,8);renderer.setScissorTest(true)
+  renderer.render(scene,camera)
+ }finally{
+  renderer.setScissorTest(false)
+  for(const o of extra)o.removeFromParent()
+  for(const o of changed)o.visible=false
+ }
+}
+warmTitle().catch(e=>console.warn(e.message)).finally(()=>{
+ prepared=true;waitingForXR=false;start.disabled=false;start.querySelector('span').textContent='PRESS START'
+})
+addEventListener('pagehide',event=>{if(!event.persisted){input.haptics.stop();intro?.close(true);game.reader.worker?.terminate();rival.dispose()}})
+const fontReady=Promise.all([document.fonts.load('400 48px "Black Han Sans"','라켓 맞춤 게임 설정 승리 지피 123'),document.fonts.load('800 32px "Noto Sans KR Variable"','라켓 맞춤 게임 설정 승리 지피 123')])
+document.fonts.addEventListener('loadingdone',()=>{ui.draw(false);ui.prev=ui.lastStatus=null})
+function frame(ms){
+ const raw=prevTime?ms-prevTime:13.89;prevTime=ms
+ if(intro){intro.render();return}
+ if(!started&&frames>2&&rival.loaded===s.player&&arena.other.visible)return
+ if(freeze)return
+ const dt=clamp(raw*.001,.0001,.042)
+ t+=dt
+ if(ui.xr&&pendingCenter&&--pendingCenter===0)input.recenter()
+ if(started){
+  input.update(dt)
+  if(ui.xr&&!ui.page&&!input.tracking){
+   lastPose=false;lost+=dt;if(lost>.31)act('pause')
+  }else if(!ui.page){
+   lost=0
+   if(!lastPose||raw>80||previous.p.distanceTo(input.current.p)>.48){
+    game.reader.clear()
+    previous.p.copy(input.current.p);previous.q.copy(input.current.q);lastPose=true
+   }
+   game.update(dt,previous,input.current,!ui.xr,input.free?.pose.p)
+   previous.p.copy(input.current.p);previous.q.copy(input.current.q)
+  }
+  arena.player.position.copy(input.current.p);arena.player.quaternion.copy(input.current.q)
+ }
+ arena.player.visible=started&&(ui.xr?input.tracking:true)&&(!ui.page||ui.page==='fit'||ui.page==='grab')
+ const menu=!!ui.page&&!paused||!started
+ const voice=sound.mouth()
+ arena.other.visible=!!rival.root
+ rival.animate?.(game,t,dt,voice,menu)
+ arena.update(game,dt,!!ui.page||!started)
+ ui.hud(sound.sub,t<until?bonus:'')
+ if(started&&!ui.xr&&!ui.page){
+  const hint=game.exercise?game.info:game.phase==='break'?game.reason:game.phase==='ready'&&!game.server?'클릭 또는 스페이스로 서브':game.tutorial?game.info:''
+  status.hidden=!hint;if(status.textContent!==hint)status.textContent=hint
+ }
+ renderer.render(scene,camera)
+ frames++
+ if(started){
+  if(!ui.page&&game.phase==='play'){
+   activeSum+=raw;activeN++;activeMax=Math.max(activeMax,raw)
+   const r=game.reader
+   r.frames[r.frameCount++%r.frames.length]=raw
+   if(raw>20)r.slowFrames++
+   peakDraw=Math.max(peakDraw,renderer.info.render.calls);peakTri=Math.max(peakTri,renderer.info.render.triangles)
+  }
+  maxFrame=Math.max(raw,maxFrame)
+  dtList[frames%144]=raw;timing[frames%144]=renderer.info.render.calls
+ }
+}
+renderer.setAnimationLoop(frame)
+if(qa){
+ window.__qaHook={get intro(){return intro},game,ui,input,act,arena,rival,scene,camera,renderer,
+  async screen(page,index=0){
+   await fontReady;if(!started)flatStart()
+   s.player=index;await load();show(page)
+   if(page==='')act('play')
+   if(page==='fit')ui.first=true
+   ui.draw();await document.fonts.ready;ui.draw(false)
+  },
+  async view({index=0,eye=0,shot='',phase=0}={}){
+   await this.screen('',index)
+   freeze=true
+   if(eye){
+    camera.fov=81;camera.position.set(eye*.032,1.62,2.035)
+    camera.lookAt(eye*.032,.98,-.56);camera.updateProjectionMatrix()
+   }
+   if(shot){
+    const back=shot==='back'
+    game.set('play');game.serve=false;game.server=0
+    const at=2.2
+    const p=game.ball.p.set(back?.32:-.32,shot==='smash'?1.41:.996,-1.416)
+    game.plan={p:p.clone(),x:0,at,back,kind:shot};game.clock=at+phase
+    p.z-=Math.min(phase,0)*4.5
+   }
+   arena.player.position.set(.265,1.01,1.49)
+   rival.animate(game,1.983,.016,0,false)
+   ui.hud('','');arena.update(game,0,false);renderer.render(scene,camera)
+  },
+  freeze(b){freeze=b},
+  step(dt){freeze=false;frame(prevTime+dt*1000);freeze=true},
+  render(dx=0,dy=0){camera.setViewOffset(innerWidth,innerHeight,dx,dy,innerWidth,innerHeight);renderer.render(scene,camera);camera.clearViewOffset()},
+  stats(){const {calls,triangles}=renderer.info.render;return {jepa:readerStats(game.reader),calls,triangles,activeMax,activeAvg:activeSum/activeN,activeN,peakDraw,peakTri,avgMs:dtList.reduce((a,b)=>a+b,0)/dtList.filter(Boolean).length,maxFrame,frames,tex:renderer.info.memory.textures,model:rival.loaded,phase:game.phase}}
+ }
+}

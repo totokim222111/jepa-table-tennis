@@ -1,0 +1,35 @@
+{
+  "target": 8,
+  "results": {
+    "before": {
+      "candidate": "cand-A",
+      "scores": {
+        "c1": 1,
+        "c2": 0.5,
+        "c3": 1.5,
+        "c4": 1.5,
+        "c5": 1.5
+      },
+      "total": 6,
+      "judge_totals": [6, 6.5],
+      "main_fault": "말할 때 치아 테두리가 조각처럼 보인다.",
+      "pass": false,
+      "status": "short"
+    },
+    "new": {
+      "candidate": "cand-B",
+      "scores": {
+        "c1": 1.5,
+        "c2": 1.5,
+        "c3": 1.5,
+        "c4": 1.5,
+        "c5": 2
+      },
+      "total": 8,
+      "judge_totals": [8, 8],
+      "main_fault": "득점과 실점의 눈매 변화가 작다.",
+      "pass": true,
+      "status": "pass"
+    }
+  }
+}
