@@ -369,6 +369,14 @@ export function world(scene,renderer,flat){
  const bursts=mesh(fx,new T.RingGeometry(.89,1,24),basic(0xffda32,{side:T.DoubleSide,transparent:true,depthWrite:false}))
  const trail=new T.Line(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(new Float32Array(24),3)),new T.LineBasicMaterial({color:0xffd362,transparent:true,opacity:.56}))
  trail.frustumCulled=false;scene.add(trail)
+ // World-space height cue. It is never attached to the viewer or the camera.
+ const cue=new T.Group()
+ scene.add(cue);cue.visible=false
+ const cueMat=basic(0xffdf32,{transparent:true,opacity:.93,side:T.DoubleSide,depthWrite:false})
+ const line=mesh(cue,new T.BoxGeometry(.46,.005,.004),cueMat)
+ const arrow=mesh(cue,new T.ConeGeometry(.013,.026,3),cueMat)
+ const progress=mesh(cue,new T.RingGeometry(.049,.055,48,1,Math.PI/2,2*Math.PI),cueMat)
+ const ghost=mesh(cue,new T.RingGeometry(.064,.067,48),cueMat)
  const player=paddle(),other=paddle();scene.add(player,other)
  let life=0
  const sparkGeo=new T.BufferGeometry()
@@ -379,7 +387,23 @@ export function world(scene,renderer,flat){
   verts.push(Math.cos(a)*r*.48,Math.sin(a)*r*.48,0,Math.cos(a)*r,Math.sin(a)*r,.08)
  }
  sparkGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3));fx.add(sparks)
- return {player,other,ball,foot,impact(p,isMine){
+ return {player,other,ball,foot,coach(g,hidden){
+  const e=g.exercise
+  cue.visible=!!(!hidden&&e?.guided&&g.phase!=='review'&&!e.hit&&g.phase!=='done'&&g.rally<=1)
+  if(!cue.visible)return
+  const down=e.lifted&&g.rally===1&&g.ball.p.z>.16
+  const goalY=down?(g.desktop?.875:.91):e.height
+  const goalZ=down?(g.desktop?1.49:1.4):1.34
+  const {p,v}=g.ball
+  const aimX=p.x+v.x*Math.max(0,(goalZ-p.z)/Math.max(v.z,.5))
+  cue.position.set(down?aimX:.115*g.s.hand,goalY,goalZ)
+  line.visible=!down;ghost.visible=!down
+  arrow.position.set(0,down?.115:-.112,0)
+  arrow.rotation.z=down?Math.PI:0
+  cueMat.color.setHex(down?0x65fff0:e.lifted||e.held>0?0x54ffd1:0xffdf32)
+  progress.geometry.setDrawRange(0,down||e.lifted?288:Math.max(6,Math.floor(e.held*240)*6))
+  cueMat.opacity=down?.58:e.lifted?.52:.93
+ },impact(p,isMine){
   fx.position.copy(p);life=.15;bursts.material.color.setHex(isMine?0xffdb26:0x76e6ff)
  },update(g,dt,panel){
   ball.position.copy(g.ball.p);ball.visible=!panel&&g.phase!=='break'

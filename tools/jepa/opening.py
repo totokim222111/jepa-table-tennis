@@ -1,4 +1,4 @@
-"""Cut and mix the actual four MM I2V sources into one skippable H.264 film.
+"""Combine three I2V shots and the locally rendered WebGL finale.
 The rolling ball and its cast shadow are a vector overlay, timed to the cat.
 Coordinates for the paw are in native 768 x 432 pixels, time is in 24 fps frames.
 """
@@ -24,7 +24,7 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Talk,Malgun Gothic,48,&H00F3FCFF,&H00000000,&H00110804,&H990D0500,-1,0,0,0,100,100,0,0,1,3.0,2,2,30,30,44,1
-Style: Credit,Malgun Gothic,24,&H00EEFCFF,&H00000000,&H00110804,&H970D0500,-1,0,0,0,100,100,0,0,1,1.4,1,7,34,34,25,1
+
 Style: Ink,Arial,40,&H00FFFFFF,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
@@ -38,8 +38,8 @@ def ellipse(t,u,x,y,a,b,rgb,alpha=0,blur=0,layer=0):
     color=rgb[4:]+rgb[2:4]+rgb[:2]
     path=f'm {2*a} {b} b {2*a} {b+k} {a+m} {2*b} {a} {2*b} {a-m} {2*b} 0 {b+k} 0 {b} 0 {b-k} {a-m} 0 {a} 0 {a+m} 0 {2*a} {b-k} {2*a} {b}'
     emit(t,u,'{'+rf'\an7\pos({x-a/4:.2f},{y-b/4:.2f})\blur{blur}\1c&H{color}&\1a&H{alpha:02X}&\p3'+'}'+path,layer=layer)
-def caption(t,u,line,credit=False):
-    emit(t,u,r'{\fad(65,90)}'+line,'Credit' if credit else 'Talk',12)
+def caption(t,u,line):
+    emit(t,u,r'{\fad(65,90)}'+line,'Talk',12)
 # The ball arrives only after the paw has been motionless for a beat.
 stop=spec['stop']
 assert stop-spec['plant']>=10
@@ -65,17 +65,13 @@ for frame in range(144):
     angle=x/r
     if math.cos(angle)>.2:
         ellipse(t,u,x+math.sin(angle)*9,y-r+3,max(.4,math.cos(angle)*2.8),1.1,'a57553',45,.25,6)
-# Reserve the right-hand side of the title for the ball.
-caption(11.64,15.62,'창작 패러디  ·  한국어 더빙',True)
-caption(13.16,16.76,'고양이만도 못한 지능의 LLM이 탁구라니…')
-caption(17.01,19.36,'지능이 무엇인지 알려드리지요.')
-caption(19.72,23.92,r'{\pos(441,685)\fs46}JEPA는 당신의 다음 동작을 먼저 봅니다.')
-caption(24.16,26.28,r'{\pos(441,685)\fs46}그것이 월드모델입니다.')
+caption(13.02,16.83,'고양이만도 못한 지능의 LLM이 탁구라니…')
+caption(17.04,19.42,'지능이 무엇인지 알려드리지요.')
 (root/'opening.ass').write_text('\n'.join(text)+'\n',encoding='utf-8-sig')
-# Each input is a generated moving shot. A short freeze is allowed only at a cut.
+# The iris shader and title animation are baked into the last shot.
 args=['ffmpeg','-loglevel','error','-y','-filter_complex_threads','3']
 filters=[]
-for i,(key,count) in enumerate([('rally',132),('paw',144),('yann',192),('logo',168)]):
+for i,(key,count) in enumerate([('rally',132),('paw',144),('scowl',192),('iris',168)]):
     source=root/(key+'.mp4')
     assert source.is_file()
     args+=['-i',str(source)]
@@ -85,6 +81,7 @@ for i,(key,count) in enumerate([('rally',132),('paw',144),('yann',192),('logo',1
     first,until=spec.get(key,[0,d])
     until=min(until,d)
     effect=spec.get(key+'Filter','')
+    if key=='scowl':effect='fade=in:st=0:d=0.08,fade=out:st=7.87:d=0.12'
     if effect:effect=','+effect
     filters.append(f'[{i}:v]trim=start={first}:end={until},setpts=(PTS-STARTPTS)*{count/24/(until-first)},fps=24,tpad=stop_mode=clone:stop_duration=0.2,trim=end_frame={count},scale=1280:720:flags=lanczos,setsar=1,format=yuv420p{effect}[v{i}]')
 args+=['-i',str(root/'master.wav')]

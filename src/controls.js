@@ -23,6 +23,15 @@ export function mapping(s,hand,blade,capture=false){
  blade.p.set(0,offset,0).applyQuaternion(blade.q).add(hand.p)
  blade.p.add(v.set(a[0]/1000,a[1]/1000,a[2]/1000).applyQuaternion(hand.q))
 }
+// The mouse supplies two axes. In the introductory drills, raising it
+// draws the blade back and closes its face. The same pose drives rendering,
+// collision and observation on all three feeds. XR uses the tracked pose.
+export function mousePose(pose,hand,swing,exercise){
+ const lift=exercise?clamp((pose.p.y-.94)/.56,0,1)*(1-swing):0
+ pose.p.z=1.49-.255*swing+.41*lift**1.5
+ pose.p.y+=swing*.05
+ pose.q.setFromEuler(e.set(.09-.13*swing-.52*Math.min(1,lift*4),-.16*pose.p.x,.6*hand))
+}
 export class Input{
  constructor(renderer,rig,camera,s,ui,act){
   Object.assign(this,{renderer,rig,camera,s,ui,act})
@@ -117,8 +126,7 @@ export class Input{
     this.ray.ray.intersectPlane(this.mousePlane,pose.p)
     pose.p.x=clamp(pose.p.x,-1.15,1.15);pose.p.y=clamp(pose.p.y,.77,1.65)
     const swing=this.swing<.25?Math.sin(this.swing/.25*Math.PI):0
-    pose.p.z=1.49-.255*swing;pose.p.y+=swing*.05
-    pose.q.setFromEuler(e.set(.09-.13*swing,-.16*pose.p.x,.6*this.s.hand))
+    mousePose(pose,this.s.hand,swing,!!u.g.exercise)
    }
    return
   }

@@ -51,9 +51,13 @@ try{
   })
   data.exercises=[]
   for(let i=0;i<3;i++){
+   if(i===1&&!fixed){
+    await p.waitForFunction(()=>__qaHook.game.phase==='review'||__qaHook.ui.page==='compare')
+    if(!xr)await p.screenshot({path:'qa/v5/review.png'})
+   }
    if(fixed)await p.evaluate(async()=>{
     const {game,input}=__qaHook,a={p:input.current.p.clone(),q:input.current.q.clone()}
-    for(let i=0;i<450&&game.phase!=='done';i++){
+    for(let i=0;i<750&&game.phase!=='done';i++){
      input.update(1/72)
      game.update(1/72,a,input.current,!__qaHook.ui.xr)
      a.p.copy(input.current.p);a.q.copy(input.current.q)
@@ -67,6 +71,7 @@ try{
    const res=await p.evaluate(()=>({hit:__qaHook.game.exercise.hit,stage:__qaHook.game.exercise.stage,stats:__qaHook.stats().jepa}))
    console.log('exercise',i,res.hit?.z,res.hit?.bounce,res.stats)
    assert.equal(res.stage,i)
+   if(i===1&&fixed)assert.ok(res.hit?.high&&res.hit.lowZ<-.03&&res.hit.turned&&res.hit.forwardMs>0)
    assert.ok(res.stats.completed>0&&res.hit?.ready)
    data.exercises.push(res)
    if(!xr&&i===2)await p.locator('#menu').screenshot({path:'qa/v5/compare.png'})

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {lesson} from './lesson.js'
 import {Intro} from './intro.js'
 import {connect,stats as readerStats} from './worker-client.js'
 import {cast,Match} from './game.js'
@@ -26,6 +27,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
 renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor')
 renderer.xr.setFramebufferScaleFactor(.95)
 const sound=new Mixer(s),arena=world(scene,renderer,query.get('look')==='flat')
+// Cut to the sideline on a flat display only. XR never moves the viewer.
+const sideline=new T.PerspectiveCamera(36,1,.05,90)
+sideline.position.set(3.34,1.19,-.98)
+sideline.lookAt(0,.70,-1.76)
 const game=new Match(s,emit),rival=new Rival(scene,arena.other,renderer,camera)
 const bench=query.get('bench')
 try{
@@ -42,6 +47,8 @@ function resize(){
  if(ui.xr)return
  const w=innerWidth,h=innerHeight
  renderer.setSize(w,h,false);camera.aspect=w/h
+ sideline.aspect=camera.aspect;sideline.fov=Math.min(80,Math.max(36,45/camera.aspect))
+ sideline.updateProjectionMatrix()
  const lobby=ui.page==='lobby'&&w/h>=1.3,fit=ui.page==='fit'||ui.page==='grab'
  camera.fov=lobby?34:fit?53:Math.min(91,Math.max(53,61/aspect()))
  camera.position.set(0,lobby?1.33:1.52,lobby?.76:2.67+s.offset*.01)
@@ -67,6 +74,7 @@ function show(p){
  resize()
 }
 function emit(type,d){
+ if(type==='lifted'){sound.sound('tick');if(ui.xr)input.buzz(.16,26);return}
  if(type==='drill'){
   ui.samples[d.stage]=d.hit
   paused=false;show('compare');return
@@ -150,7 +158,12 @@ function act(a){
   case 'tryRead':case 'lesson':case 'play':
    if(ui.error){show('lobby');return}
    if(ui.loading){waiting=a;show('lobby');waiting=a;return}
-   if(ui.xr)memory.vr=true;ui.first=false;paused=false;bonus='';lost=0;activeMax=activeSum=activeN=peakDraw=peakTri=0;game.desktop=!ui.xr;game.start(a==='lesson',memory.skill,a==='tryRead'?{stage:ui.stage}:null);show('');save();break
+   if(ui.xr)memory.vr=true
+   ui.first=false;paused=false;bonus='';lost=0;activeMax=activeSum=activeN=peakDraw=peakTri=0
+   game.desktop=!ui.xr
+   const eye=ui.xr?renderer.xr.getCamera().getWorldPosition(new T.Vector3()).y:1.57
+   game.start(a==='lesson',memory.skill,a==='tryRead'?lesson(ui.stage,eye):null)
+   show('');save();break
   case 'swing':
    if(!ui.page){game.trigger(input.free?.pose.p)}
    break
@@ -299,18 +312,21 @@ function frame(ms){
   }
   arena.player.position.copy(input.current.p);arena.player.quaternion.copy(input.current.q)
  }
- arena.player.visible=started&&(ui.xr?input.tracking:true)&&(!ui.page||ui.page==='fit'||ui.page==='grab')
+ arena.player.visible=started&&game.phase!=='review'&&(ui.xr?input.tracking:true)&&(!ui.page||ui.page==='fit'||ui.page==='grab')
  const menu=!!ui.page&&!paused||!started
  const voice=sound.mouth()
  arena.other.visible=!!rival.root
- rival.animate?.(game,t,dt,voice,menu)
- arena.update(game,dt,!!ui.page||!started)
+ const slow=game.phase==='review'&&!menu,view=slow?game.exercise.view:game
+ const animDt=slow?dt*game.exercise.rate:dt
+ rival.animate?.(view,slow?view.clock:t,animDt,voice,menu)
+ arena.update(view,animDt,!!ui.page||!started)
+ arena.coach(game,!!ui.page||!started)
  ui.hud(sound.sub,t<until?bonus:'')
  if(started&&!ui.xr&&!ui.page){
   const hint=game.exercise?game.info:game.phase==='break'?game.reason:game.phase==='ready'&&!game.server?'클릭 또는 스페이스로 서브':game.tutorial?game.info:''
   status.hidden=!hint;if(status.textContent!==hint)status.textContent=hint
  }
- renderer.render(scene,camera)
+ renderer.render(scene,slow&&!ui.xr?sideline:camera)
  frames++
  if(started){
   if(!ui.page&&game.phase==='play'){

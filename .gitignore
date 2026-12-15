@@ -14,3 +14,4 @@ __pycache__/
 *.pfx
 *.local.json
 outputs/*.zip
+outputs/*.mp4

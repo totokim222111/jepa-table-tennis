@@ -1,3 +1,5 @@
+import {styles} from './athlete.js'
+import {fooled} from './lesson.js'
 import {canvas,plane,basic} from './world.js'
 import {cast,levels,modes} from './game.js'
 import {clamp,rubbers,blades,kits} from './physics.js'
@@ -96,7 +98,7 @@ export class Panels{
    label('같은 서브에 상대의 첫발이 어떻게 달라질까요?',48,164,32,white)
    const rows=[
     ['그대로 밀기','라켓을 몸 앞에 두고 공을 가볍게 밀어요.'],
-    ['스매시 페인트','크게 들었다가 공 앞에서 힘을 빼고 짧게 놓아요.'],
+    ['스매시 페인트',this.xr?'어깨 쪽으로 채를 당긴 뒤 짧게 받아요.':'노란 선까지 들고, 공이 넘어오면 살짝 대요.'],
     ['코스 바꾸기',this.xr?'한쪽으로 준비하고 끝에만 손목을 돌려요.':'마지막에 마우스를 옆으로 움직여 공을 비껴 쳐요.']]
    rows.forEach(([name,how],i)=>{
     const y=249+i*90
@@ -104,7 +106,7 @@ export class Panels{
     label('0'+(i+1)+'   '+name,59,y,31,k===i?yellow:muted)
     label(how,357,y,26,k===i?white:muted,'left',false,575)
    })
-   label(this.xr?'공과 라켓을 보고 미리 움직여요. 첫발에 주목하세요.':'마우스로 라켓 이동  ·  클릭하면 강하게, 대기만 하면 짧게',50,516,28,mint)
+   label(this.xr?'두 번째 공은 상대의 역동작을 슬로 모션으로 다시 봅니다.':'마우스를 위로 올려 준비하고, 클릭 없이 내려서 짧게 받아요.',50,516,28,mint)
    button(46,561,444,78,'경기 안내',go('rules'))
    button(510,561,444,78,'한 세트 배우기',go('lesson'))
    footer('대전 선택으로',go('lobby'));primary('첫발 체험 시작',go('tryRead'))
@@ -112,9 +114,9 @@ export class Panels{
    const k=game.exercise.stage,h=game.exercise.hit
    const cm=x=>Math.round(Math.abs(x)*100)
    const delta=v=>(cm(v.x)?(v.x>0?'오른쪽 ':'왼쪽 ')+cm(v.x)+'cm':'좌우 유지')+'   ·   '+(cm(v.z)?(v.z>0?'전진 ':'후퇴 ')+cm(v.z)+'cm':'앞뒤 유지')
-   const reversed=h?.ready&&h.bounce!=null&&h.push<-.035&&h.bounce<.53
-   const fooled=h?.ready&&Math.abs(h.landed)>.045&&Math.abs(h.x)>.03&&h.landed*h.x<0
-   label(!h?'공을 놓쳤어요':!h.ready?'스윙을 충분히 읽지 못했어요':fooled?'반대쪽으로 첫발을 내디뎠어요!':reversed?'뒤로 물러났는데 짧은 공!':'타격 직전의 움직임',48,177,44,yellow,'left',true,905)
+   const reversed=k===1&&fooled(h)
+   const wrongSide=h?.ready&&Math.abs(h.landed)>.045&&Math.abs(h.x)>.03&&h.landed*h.x<0
+   label(!h?'공을 놓쳤어요':!h.ready?'스윙을 충분히 읽지 못했어요':reversed?'첫발은 뒤로, 공은 짧게!':k===1&&!h.high?'조금 일찍 내렸어요':wrongSide?'반대쪽으로 첫발을 내디뎠어요!':k===1?'이번엔 속지 않았어요':'타격 직전의 움직임',48,177,44,yellow,'left',true,905)
    const rows=['그대로 밀기','스매시 페인트','코스 바꾸기']
    rows.forEach((name,i)=>{
     const v=this.samples[i],y=279+82*i
@@ -122,7 +124,8 @@ export class Panels{
     label(v?delta(v):'—',343,y,32,i===k?white:muted,'left',false,590)
    })
    label(h?.bounce!=null?'공은 '+(cm(h.landed)>0?(h.landed>0?'오른쪽 ':'왼쪽 ')+cm(h.landed)+'cm, ':'중앙, ')+'네트에서 '+cm(h.bounce)+'cm에 떨어졌어요.':h?'탁구대에 들어오지 않았어요.':'공을 한 번 튀긴 뒤 라켓을 대세요.',49,523,31,mint)
-   label('상대의 기본 위치를 기준으로 잰 이동 거리입니다.',49,601,27,muted)
+   const note=reversed?'최대 '+cm(h.lowZ)+'cm 후퇴   ·   타격 '+h.forwardMs+'ms 뒤 전진 시작':k===1?'공이 네트를 넘을 때까지 높이 들고, 라켓을 세워 살짝 대요.':'상대의 기본 위치를 기준으로 잰 이동 거리입니다.'
+   label(note,49,601,27,reversed?yellow:muted,'left',false,902)
    footer('다시 해 보기',go('tryRead'));primary(k===2?'대전 선택으로':'다음 동작  ▶',go('nextRead'))
   }else if(p==='rules'){
    const list=[['리시브','내 코트에서 한 번 튄 공을 상대 쪽으로 쳐요.'],['서브','끝선 뒤에서 16cm 이상 토스하고 내려올 때 쳐요.'],['바운드','서브는 내 쪽 한 번, 상대 쪽 한 번. 네트에 닿고 성공하면 렛.'],['승리','두 점마다 서브를 바꿔요. 11점 선취, 10 대 10부터 두 점 차.']]
@@ -206,11 +209,12 @@ export class Panels{
  }
  hud(sub,bonus){
   const g=this.g,mode=this.page,playing=!mode
-  this.info.visible=this.board.visible=playing
+  this.info.visible=playing
+  this.board.visible=playing
   if(!playing)return
   const l=g.lastHit,a=cast[this.s.player],scoreboard=[g.score[0],g.score[1],g.phase,g.rally,g.bonus,g.server,g.reason,bonus,a.name,g.tutorial].join('/')
   const status=sub||g.info||(g.arc&&g.combo>0?'CHAIN  × '+g.combo+'      '+g.bonus+' PTS':'')
-  this.info.visible=!!status
+  this.info.visible=!!status&&(this.xr||!g.exercise)
   if(this.lastStatus!==status){
    this.lastStatus=status
    const ctx=this.infoTex.image.getContext('2d')
@@ -224,6 +228,26 @@ export class Panels{
    ctx.restore()
    text(ctx,sub?a.name+'   /   '+status:status,448,79,48,sub?mint:yellow,'center',false,782)
    this.infoTex.needsUpdate=true
+  }
+  if(g.exercise?.guided){
+   const e=g.exercise,replay=g.phase==='review'
+   const offset=Math.round(((replay?e.view:g).aiZ+styles[g.s.player].home)*100)
+   const cm=replay?offset:Math.round(e.height*100)
+   const key='guide/'+cm+'/'+replay+'/'+e.lifted
+   if(key===this.prev)return
+   this.prev=key
+   const c=this.scoreTex.image.getContext('2d')
+   rect(c,0,0,640,288,ink);rect(c,0,0,640,65,blue)
+   text(c,replay?a.name+'   /   기준 위치에서':'02   /   스매시 페인트',320,33,38,white,'center')
+   const caption=replay?(cm===0?'제자리':(cm<0?'후퇴  ':'전진  ')+Math.abs(cm)+' cm'):'목표  '+cm+' cm'
+   text(c,caption,320,152,80,replay?cm<0?yellow:mint:e.lifted?mint:yellow,'center',true,596)
+   if(replay){
+    const x=clamp(cm*9,-267,267)
+    rect(c,48,235,544,8,mid);rect(c,320+Math.min(0,x),232,Math.abs(x),14,x<0?yellow:mint)
+    rect(c,317,218,6,42,white)
+   }else text(c,e.lifted?'준비 완료':'라켓 중심을 높이',320,237,38,muted,'center')
+   this.scoreTex.needsUpdate=true
+   return
   }
   if(scoreboard===this.prev)return
   this.prev=scoreboard

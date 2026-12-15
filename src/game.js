@@ -1,4 +1,5 @@
 import {Vector3 as V} from 'three'
+import {waitForLift,recordFootwork,beginReplay,advanceReplay,coaching} from './lesson.js'
 import {variation,varyReturn} from './tactics.js'
 import {impactProfile} from './feedback.js'
 import {StrokeReader} from './anticipation.js'
@@ -49,6 +50,7 @@ export class Match{
  get autoServe(){return this.desktop||this.tutorial||this.s.serve===0}
  get info(){
   if(this.tip)return this.tip
+  if(this.exercise?.guided)return coaching(this)
   if(this.exercise)return ['1 / 3   가볍게 정면으로 밀어 보세요','2 / 3   높이 들었다가 힘을 빼고 톡','3 / 3   마지막에 라켓 면을 틀어 보세요'][this.exercise.stage]
   if(this.phase==='ready'&&!this.server)return this.autoServe?'내 서브  ·  트리거로 토스':'빈손을 끝선 뒤로  ·  트리거로 토스'
   if(this.phase==='toss')return '공이 내려올 때 앞으로 스윙'
@@ -60,6 +62,7 @@ export class Match{
   return ''
  }
  trigger(hand){
+  if(this.phase==='review'){this.completeExercise();return}
   if(this.phase==='break'&&this.time>.46){this.round();return}
   if(this.phase!=='ready'||this.server)return
   if(!this.autoServe&&(!hand||hand.z<1.415||hand.y<.82)){
@@ -90,6 +93,11 @@ export class Match{
   this.plan={p,x,z,kind,back,read,approach:this.aiZ+s.home,lead:read?this.reader.step:0,push:read?this.reader.push:0,
    key:this.reader.fresh(this.clock)?this.reader.key:undefined,depth:this.reader.rawDepth,trust:read?this.reader.trust:0,
    observed:!this.serve&&this.reader.fresh(this.clock),generation:this.reader.generation,profile:this.reader.profile,until:this.reader.last,start:this.clock,at:this.clock+time,go:this.clock+wait,miss}
+  // The recovery pose follows a measured retreat and a real change of target.
+  // This does not add any reaction delay or scoring bonus to the drill.
+  if(read&&this.reader.push<-.02&&this.plan.approach<-.03&&z-this.aiZ>.09){
+   this.plan.check=clamp((-this.plan.approach-.015)/.11,.3,1)
+  }
   const change=variation(this,this.plan,this.ball.p.z)
   if(change){
    this.plan.variation=change
@@ -186,7 +194,12 @@ export class Match{
   this.maxSpeed=Math.max(this.maxSpeed,v.length());this.hit(0,serve)
  }
  finishExercise(reason){
-  this.reason=reason;this.set('done');this.plan=null;this.reader.clear()
+  this.reason=reason;this.plan=null;this.reader.clear()
+  if(!beginReplay(this))this.completeExercise()
+ }
+ completeExercise(){
+  this.set('done')
+  if(this.exercise.guided){this.exercise.frames.length=0;this.exercise.view=null}
   this.emit('drill',this.exercise)
  }
  end(who,reason){
@@ -250,6 +263,11 @@ export class Match{
  }
  update(dt,a,c,desktop,hand,click=false){
   if(this.phase==='idle'||this.phase==='done')return
+  if(this.phase==='review'){
+   if(!advanceReplay(this,dt))this.completeExercise()
+   return
+  }
+  if(this.exercise?.guided&&waitForLift(this,dt,c))return
   const count=Math.ceil(dt/STEP),h=dt/count,b=this.ball
   // Controller speed is measured once per real frame. A miss has air noise only.
   if((this.phase==='play'||this.phase==='toss')&&this.clock>=this.nextWhoosh&&dt>.003){
@@ -308,11 +326,12 @@ export class Match{
      }
     }
    }
-   if(this.phase==='done')return
+   if(this.phase==='done'||this.phase==='review')return
    if(this.exercise&&this.side===1&&this.rally>=3&&this.time>.18){this.finishExercise('리턴');return}
    moveAthlete(this,h)
    mixPose(prev,now,now,0)
   }
+  if(this.exercise?.guided)recordFootwork(this)
   if(!this.tutorial&&this.phase==='play'&&this.side===1&&b.v.z>0)
    this.reader.sample(this.clock,c,b.p,this.skill,this.s.player,(desktop?6:this.s.assist*2)+(this.s.hand===1?1:0))
  }

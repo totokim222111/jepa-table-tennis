@@ -220,13 +220,14 @@ export class Rival{
    const tease=g.tease&&!menu&&g.time<1.74?smooth(g.time/.22)*(1-smooth((g.time-1.29)/.45))*(.5-.5*Math.cos(g.time*10.55)):0
    const celebrate=!menu&&g.phase==='break'&&g.winner===1&&!g.tease?Math.sin(Math.PI*clamp(g.time/1.46,0,1)):0
    const live=!menu&&g.feet
+   const recoil=g.plan?.check?g.plan.check*Math.sin(Math.PI*clamp((g.clock-g.plan.go+.037)/.212,0,1))**2:0
    const split=live?g.split:0,brake=live?g.brake:0,ax=live?g.ax:0,az=live?g.az:0
    const breath=Math.sin(t*3.6+index)
    const beat=menu||serving||g.phase!=='play'?0:.5+.5*Math.sin(t*(quick?20:15))
    const load=live?g.feet[1].load-.5:0
    const weight=(back?-1:1)*(after*(quick?.035:.077)-prep*(soft?.083:high?.084:quick?.035:.066))
    const crouch=(menu?.045:[.127,.149,.167][index])+.008*breath+tease*.091+prep*(high?.027:.053)+
-       .032*brake+.009*(live?g.land:0)+beat*.011-.021*split-.032*after-.024*celebrate+.013*impact
+       .032*brake+.009*(live?g.land:0)+beat*.011-.021*split-.032*after-.024*celebrate+.013*impact+.031*recoil
    const turnPower=(back?.55:1)*(soft?1.15:burst?.92:quick?.74:high?1.19:1)
    const coil=(back?-1:1)*turnPower
    // Positive yaw carries the right shoulder forward. The hip leads the chest.
@@ -241,7 +242,7 @@ export class Rival{
    const chest=bh?.12*lead+(quick?.185:cut?.247:.227)*drive+ref*trace[7]*.62:coil*(-.51*prep+.49*after-.045*impact)*(1-.43*ref)+strikeTurn+ref*trace[7]*2.53
    const lean=clamp(-run*.044-ax*.004+weight*.56-ref*trace[9]*1.46,-.235,.235)
    const baseZ=menu?-1.82:(g.aiZ??-s.home)
-   root.position.set(posX+weight+.006*load,-crouch,baseZ+.037*after-.04*prep)
+   root.position.set(posX+weight+.006*load,-crouch,baseZ+.037*after-.04*prep-.022*recoil)
    // During the return step the trailing shoe is still carrying weight.
    // Transfer some motion to the following step before the rear knee locks.
    let cx=0,cz=0
@@ -270,8 +271,8 @@ export class Rival{
    for(const o of hair){o.rotateZ(.013*breath+sway);o.rotateX(lag)}
    root.updateMatrixWorld(true)
    rotate(B.C_Hips,0,hips,lean*.25)
-   rotate(B.C_Spine,menu?.04:.226+.122*prep+.09*tease+.003*az+ref*trace[8]*1.58,chest*.45,lean*.55)
-   rotate(B.C_Chest,.035+.016*breath-(soft?.124*mask:high?.168:0)*motion,chest*.55,lean*.2+after*.07)
+   rotate(B.C_Spine,menu?.04:.226-.113*recoil+.122*prep+.09*tease+.003*az+ref*trace[8]*1.58,chest*.45,lean*.55)
+   rotate(B.C_Chest,.035-.073*recoil+.016*breath-(soft?.124*mask:high?.168:0)*motion,chest*.55,lean*.2+after*.07)
    const upperTurn=lead*.071+drive*.049
    if(upperTurn)rotate(B.C_UpperChest,.034*lead,upperTurn,0)
    // The shoulder blade glides around the rib cage as the clavicle turns.
@@ -420,7 +421,7 @@ export class Rival{
    // use one continuous path and a single signed roll for the open palm.
    const sideReach=back?.072*motion:-.076*prep
    off.set(root.position.x+.208+sideReach-.078*after+trace[3]*ref,
-    1.08+.012*breath+celebrate*.21+.053*prep+.033*after-tease*.084+trace[4]*ref*1.76,
+    1.08+.095*recoil+.012*breath+celebrate*.21+.053*prep+.033*after-tease*.084+trace[4]*ref*1.76,
     root.position.z+.32+.011*breath+.043*prep-.034*after-(back?.09*motion:0)+trace[5]*ref)
    if(serving){
     const tossY=toss?1.025+.074*Math.sin(Math.min(g.time/.233,1)*Math.PI):g.ball.p.y

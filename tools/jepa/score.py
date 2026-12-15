@@ -63,7 +63,7 @@ add(np.column_stack([r*(1-u*.55),r*(.21+u*.7)]),6.11,-21)
 woosh(5.5+spec['plant']/24-.19,.22,-24,.4)
 add(take('tick',2,.83),impact,-14,.24,.06)
 add(take('mesh',1,1.07),impact+.018,-22,.24)
-# Bell, footsteps, and a dry accent under the logo.
+# A dry contact opens the eye. A second, quieter sweep follows the blink.
 for k in [11.88,12.21]:
     t=np.arange(s//3)/s
     add((np.sin(2*np.pi*3120*t)+.55*np.sin(2*np.pi*4311*t))*np.exp(-t/.065),k,-33,.33)
@@ -72,7 +72,12 @@ woosh(19.12,.49,-12,.85)
 t=np.arange(int(.66*s))/s
 add(np.sin(2*np.pi*(52*t+4*(1-np.exp(-t*36))))*np.exp(-t/.155),19.48,-9)
 hit(19.52,0,966,-12)
-for name,at in [('ilya-sigh-123',11.92),('ilya-show-123',17.06),('jepa-tag-492',19.66)]:
+woosh(19.61,.78,-23,-.53)
+woosh(23.13,.52,-17,.68)
+hit(23.49,.07,1064,-18)
+t=np.arange(int(1.82*s))/s
+add(np.sin(2*np.pi*(46*t+2.3*(1-np.exp(-t*34))))*np.exp(-t/.38),23.48,-15)
+for name,at in [('ilya-sigh-123',11.92),('ilya-show-123',17.06),('jepa-tag-812',19.74)]:
     a=read(name+'.wav').mean(1)
     a=sosfilt(butter(2,66,btype='highpass',fs=s,output='sos'),a)
     rms=np.sqrt(np.mean(a[np.abs(a)>.01]**2))
