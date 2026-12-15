@@ -7,6 +7,7 @@ export function connect(reader,worker,onnx=false){
   worker.terminate()
   reader.worker=null;reader.engine='off';reader.ready=false;reader.pending=null
   reader.clear()
+  reader.onFailure?.()
  }
  worker.onerror=fail
  worker.onmessageerror=fail

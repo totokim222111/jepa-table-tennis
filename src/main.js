@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {measure,restoreSizes} from './dimensions.js'
+import {PlayerStore} from './player-store.js'
 import {CourtAnchor} from './anchor.js'
 import {lesson} from './lesson.js'
 import {Intro} from './intro.js'
@@ -13,17 +15,20 @@ import {Mixer} from './sound.js'
 const query=new URLSearchParams(location.search),qa=import.meta.env.DEV||query.has('review')
 const $=x=>document.getElementById(x)
 const title=$('title'),start=$('start'),msg=$('message'),pause=$('pause'),status=$('status')
-const memory={s:preset(),skill:.12,record:0,courtVersion:2}
+const fresh=()=>({s:preset(),skill:.12,record:0,courtVersion:3})
+const memory=fresh()
 try{
  const old=JSON.parse(localStorage.getItem('shift-2'))
  if(old){
   const settings=Object.assign(preset(),old.s)
   Object.assign(memory,old,{s:settings,skill:old.skill??.12,record:old.record||0})
-  if(old.courtVersion!==2){
+  restoreSizes(settings,old)
+  if(!old.courtVersion||old.courtVersion<2){
    settings.offset=0;settings.serve=1
-   memory.skill=Math.min(.12,memory.skill);memory.courtVersion=2
+   memory.skill=Math.min(.12,memory.skill)
    memory.vr=memory.desktop=false
   }
+  memory.courtVersion=3
  }
 }catch{}
 const s=memory.s
@@ -58,12 +63,14 @@ function resize(){
  if(ui.xr)return
  const w=innerWidth,h=innerHeight
  renderer.setSize(w,h,false);camera.aspect=w/h
+ sideline.position.z=-.98-game.court.dz
+ sideline.lookAt(0,.70,-1.76-game.court.dz)
  sideline.aspect=camera.aspect;sideline.fov=Math.min(80,Math.max(36,45/camera.aspect))
  sideline.updateProjectionMatrix()
  const lobby=ui.page==='lobby'&&w/h>=1.3,fit=ui.page==='fit'||ui.page==='grab'
  camera.fov=lobby?34:fit?53:Math.min(91,Math.max(53,61/aspect()))
- camera.position.set(0,lobby?1.33:1.52,lobby?.76:2.67+s.offset*.01)
- camera.lookAt(lobby?-.77:0,lobby?1.15:.94,lobby?-1.82:-.05)
+ camera.position.set(0,lobby?1.33:1.52,(lobby?.76:2.67+s.offset*.01)+game.court.dz)
+ camera.lookAt(lobby?-.77:0,lobby?1.15:.94+game.court.dy,lobby?-1.82-game.court.dz:-.05)
  camera.rotation.order='YXZ'
  camera.updateProjectionMatrix();camera.updateMatrixWorld()
 }
@@ -77,8 +84,9 @@ function show(p){
   ui.bench=[r.engine+'   '+r.completed+'회    추론 P95  '+r.p95ms+' ms    왕복  '+r.roundTrip95ms+' ms',
    '프레임 P95  '+r.frame95ms+' ms    20ms 초과  '+r.slowFrames+' / '+r.frameCount+'    폐기  '+r.stale]
  }
+ ui.paused=paused
  ui.set(p);lastPose=false
- ui.panel.position.set(p==='lobby'?-.65:p==='grab'?-.42*s.hand:0,p==='grab'?1.68:1.36,.43)
+ ui.panel.position.set(p==='lobby'?-.65:p==='grab'?-.42*s.hand:0,p==='grab'?1.68:1.36,.43+game.court.dz)
  ui.panel.scale.setScalar(p==='grab'?.64:p==='lobby'?.88:1)
  ui.panel.rotation.y=p==='lobby'?.27:0
  pause.hidden=!!p||ui.xr;status.hidden=true
@@ -123,7 +131,36 @@ async function load(){
   ui.error=true;ui.loading=false;waiting='';if(started)show('lobby')
  }
 }
+function tutorialSetup(){
+ waiting='';paused=false;lost=0;bonus='';until=0
+ sound.muteVoice();game.phase='idle';game.exercise=null;game.reader.start(0)
+ ui.stage=0;ui.samples=[];ui.first=true
+ show('starter')
+}
+function finishWipe(error){
+ if(!ui.resetting)return
+ ui.resetting=false
+ if(error){ui.resetError='저장소에 접근하지 못했어요. 다시 시도해 주세요.';ui.draw();return}
+ try{localStorage.removeItem('shift-2')}
+ catch{ui.resetError='스윙 기록은 지웠지만 게임 설정을 지우지 못했어요.';ui.draw();return}
+ const initial=fresh()
+ for(const k of Object.keys(memory))delete memory[k]
+ for(const k of Object.keys(s))delete s[k]
+ Object.assign(s,initial.s)
+ Object.assign(memory,initial,{s})
+ ui.skill=memory.skill;ui.record=ui.slot=0;ui.fine=false;ui.askErase=false
+ ui.beforeCourt=null;ui.slotText='';ui.resetError=''
+ game.court=measure(s);game.score=[0,0];game.feet=null;game.skill=memory.skill
+ game.plan=game.stroke=null;game.tutorial=false;game.bonus=0;game.hand.clear()
+ game.reader.storage=null
+ sound.dialogue.used.clear();sound.dialogue.recent.clear()
+ arena.venue(s.arena);tutorialSetup()
+ if(started){if(ui.xr)anchor.requested=true;load()}
+ else show('')
+}
+game.reader.onFailure=()=>{if(ui.resetting)finishWipe(true)}
 game.reader.onStorage=data=>{
+ if(data.wiped){finishWipe(data.error);return}
  if(data.slot!==ui.slot||ui.page!=='profile')return
  ui.slotText=data.error?'저장소를 사용할 수 없습니다.':'저장된 타구  '+data.count+' / 16'
  if(data.record){
@@ -136,19 +173,51 @@ game.reader.onStorage=data=>{
  ui.draw()
 }
 function act(a){
+ if(ui.resetting)return
  if(intro){if(a==='swing'||a==='pause')intro.skip();return}
  switch(a){
+  case 'replayTutorial':tutorialSetup();return
+  case 'wipe':ui.resetError='';show('wipe');return
+  case 'confirmWipe':
+   if(ui.page!=='wipe')return
+   ui.resetting=true;ui.draw()
+   if(game.reader.worker)game.reader.worker.postMessage({manage:'wipe'})
+   else new PlayerStore().eraseAll().then(()=>finishWipe(false),()=>finishWipe(true))
+   return
   case 'resetLevel':
    memory.skill=ui.skill=.12
    if(paused&&!s.level&&!game.exercise&&!game.tutorial)game.skill=.12
    ui.draw();return
   case 'court':
    ui.courtFrom=ui.page
-   ui.beforeCourt={worldSize:s.worldSize,offset:s.offset}
+   ui.beforeCourt={tableSize:s.tableSize,tableHeight:s.tableHeight,offset:s.offset,batSize:s.batSize,rebound:s.rebound,acceleration:s.acceleration,arena:s.arena}
+   ui.restartPoint=paused&&game.phase!=='break'
    show(a);return
-  case 'applyCourt':
-   if(s.worldSize!==ui.beforeCourt?.worldSize||s.offset!==ui.beforeCourt?.offset)act('center')
+  case 'applyCourt':{
+   const old=ui.beforeCourt
+   const resizeTable=s.tableSize!==old.tableSize||s.tableHeight!==old.tableHeight
+   if(resizeTable){
+    const prev=game.court
+    game.court=measure(s)
+    if(paused){
+     if(game.target)game.target.multiplyScalar(game.court.scale/prev.scale).setY(game.court.H)
+     if(game.phase==='break'){
+      const shift=game.court.dz-prev.dz
+      game.aiZ-=shift
+      for(const foot of game.feet){
+       foot.z-=shift
+       if(foot.phase<1){foot.fromZ-=shift;foot.toZ-=shift}
+      }
+     }else{
+      game.feet=null
+      if(game.exercise)game.exercise=lesson(game.exercise.stage,ui.xr&&anchor.valid?anchor.previous.y:1.57)
+      game.round()
+     }
+    }
+   }
+   if(ui.xr)anchor.shiftEndLine(game.court.L-measure(old).L+(s.offset-old.offset)*.01)
    show(ui.courtFrom||'lobby');return
+  }
   case 'venue':arena.venue(s.arena);return
   case 'profile':ui.slot=s.slot;show('profile');act('inspectSlot');return
   case 'inspectSlot':
@@ -167,10 +236,7 @@ function act(a){
    if(paused&&!game.exercise&&!game.tutorial){game.reader.clear();game.reader.worker?.postMessage({reset:true,slot:s.slot})}
    save();show('settings');return
   case 'save':{
-   if(ui.page==='court'&&ui.beforeCourt){
-    const {worldSize,offset}=s
-    Object.assign(s,ui.beforeCourt);save();Object.assign(s,{worldSize,offset})
-   }else save()
+   if(ui.page!=='court')save()
    return
   }
   case 'swap':{
@@ -182,7 +248,7 @@ function act(a){
   case 'center':if(ui.xr){if(ui.page)anchor.requested=true}else resize();break
   case 'tick':sound.sound('tick');break
   case 'load':waiting='';sound.muteVoice();load();break
-  case 'lobby':if(ui.page==='anticipate'||ui.page==='compare')memory.anticipation=true;if(ui.xr)memory.vr=true;ui.first=false;waiting='';paused=false;game.phase='idle';sound.muteVoice();show(a);break
+  case 'lobby':if(ui.page==='anticipate'||ui.page==='compare')memory.anticipation=true;if(ui.xr)memory.vr=true;else memory.desktop=true;ui.first=false;waiting='';paused=false;game.phase='idle';sound.muteVoice();show(a);break
   case 'anticipate':
    ui.stage=0;ui.samples=[];paused=false;show(a);return
   case 'nextRead':
@@ -191,7 +257,7 @@ function act(a){
   case 'tryRead':case 'lesson':case 'play':
    if(ui.error){show('lobby');return}
    if(ui.loading){waiting=a;show('lobby');waiting=a;return}
-   if(ui.xr)memory.vr=true
+   if(ui.xr)memory.vr=true;else memory.desktop=true
    ui.first=false;paused=false;bonus='';lost=0;activeMax=activeSum=activeN=peakDraw=peakTri=0
    game.desktop=!ui.xr;game.xr=ui.xr
    const eye=ui.xr&&anchor.valid?anchor.previous.y:1.57
@@ -201,14 +267,15 @@ function act(a){
    if(!ui.page)game.trigger()
    break
   case 'back':
-   if(ui.page==='court'){Object.assign(s,ui.beforeCourt);show(ui.courtFrom||'lobby')}
+   if(ui.page==='court'){Object.assign(s,ui.beforeCourt);arena.venue(s.arena);show(ui.courtFrom||'lobby')}
+   else if(ui.page==='wipe')show('settings')
    else if(ui.page==='profile')show('settings')
    else if(ui.page==='grab')show('fit')
    else if(ui.page==='pause')act('resume')
    else if(ui.page==='compare')act('nextRead')
    else if(ui.page==='anticipate'&&ui.first)show('fit')
    else if(ui.page==='rules'&&ui.first)act('anticipate')
-   else if(ui.page==='fit'&&ui.first)show('rules')
+   else if(ui.page==='fit'&&ui.first)show('starter')
    else if(ui.page!=='lobby')act(paused?'pause':'lobby')
    else if(ui.xr)renderer.xr.getSession()?.end()
    else{started=false;title.hidden=false;show('');pause.hidden=true}
@@ -253,7 +320,7 @@ async function launch(){
  try{
   if(vr||navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr')){
    const session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor','high-refresh-rate']})
-   ui.xr=true;camera.position.set(0,0,0);camera.quaternion.identity();rig.position.set(0,0,1.79+s.offset*.01)
+   ui.xr=true;camera.position.set(0,0,0);camera.quaternion.identity();rig.position.set(0,0,game.court.L+.42+s.offset*.01)
    session.addEventListener('end',()=>{
     anchor.detach();rig.scale.setScalar(1);input.haptics.stop();intro?.close(true)
     started=false;ui.xr=false;title.hidden=false;game.phase='idle';paused=false

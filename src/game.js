@@ -1,10 +1,11 @@
+import {measure} from './dimensions.js'
 import {Vector3 as V} from 'three'
 import {waitForLift,recordFootwork,beginReplay,advanceReplay,coaching} from './lesson.js'
 import {FreeHand} from './toss.js'
 import {variation,varyReturn} from './tactics.js'
 import {impactProfile} from './feedback.js'
 import {StrokeReader} from './anticipation.js'
-import {state,fly,contact,surface,STEP,mixPose,pose,aim,serveShot,predict,clamp,lerp,H} from './physics.js'
+import {state,fly,contact,surface,STEP,mixPose,pose,aim,serveShot,predict,clamp,lerp} from './physics.js'
 import {styles,moveAthlete,resetAthlete,ease} from './athlete.js'
 export const cast=[
  {id:'chatjip',name:'지피',style:'올라운드 드라이브형',note:'양핸드 회전과 코스 전환',color:'#94dbff'},
@@ -14,6 +15,7 @@ export const cast=[
 export const modes=['아케이드','정통 단식','연습 랠리']
 export const levels=['맞춤','입문','동호인','선수','마스터']
 const old=new V(),origin=new V(),prev=pose(),now=pose()
+const observedBat=pose(),observedBall=new V()
 export function server(score){
  const n=score[0]+score[1]
  return n<20?1-Math.floor(n/2)%2:1-(n%2)
@@ -22,10 +24,11 @@ export function won(score){return Math.max(...score)>=11&&Math.abs(score[0]-scor
 export class Match{
  constructor(s,emit,rand=Math.random){
   this.reader=new StrokeReader();this.hand=new FreeHand()
-  this.s=s;this.rand=rand;this.emit=emit;this.ball=state();this.phase='idle';this.clock=0;this.aiX=0;this.moving=0
+  this.s=s;this.court=measure(s);this.rand=rand;this.emit=emit;this.ball=state();this.phase='idle';this.clock=0;this.aiX=0;this.moving=0
   this.score=[0,0];this.lastHit={};this.fx=0;this.tip='';this.combo=0;this.readyTime=0
  }
  start(tutorial=false,skill=.31,exercise=null){
+  this.court=measure(this.s)
   this.exercise=exercise
   this.reader.start(tutorial||exercise?0:this.s.slot)
   this.previousSpeed=0;this.nextWhoosh=0;this.nextRead=0;this.nextBreath=0;this.nextChange=0;this.previousChange=null
@@ -33,14 +36,14 @@ export class Match{
   this.skill=tutorial?.13:[skill,.1,.43,.72,.95][this.s.level]
   if(exercise){this.practice=true;this.arc=false;this.skill=.95}
   this.score=[0,0];this.lastHit={};this.maxRally=0;this.hits=0;this.maxSpeed=0;this.bonus=0;this.bestChain=0;this.combo=0;this.tries=0;this.bulls=0;this.returns=0;this.receives=0;this.fore=0;this.back=0
-  this.aiX=0;this.target=new V(-.39,H,-.85);this.round()
+  this.aiX=0;this.target=new V(-.39*this.court.scale,this.court.H,-.85*this.court.scale);this.round()
   if(!exercise)this.emit('talk','start')
  }
  round(){
   this.reader.clear()
   this.server=this.practice?1:server(this.score)
   this.set('ready');this.rally=0;this.plan=null;this.stroke=null;this.winner=null;this.reason='';this.tease=false
-  this.loadedAt=-Infinity;this.hand.clear();this.ball.p.set(.317,1.025,-1.565);this.ball.v.setScalar(0);this.ball.w.setScalar(0)
+  this.loadedAt=-Infinity;this.hand.clear();this.ball.p.set(.317,1.025+this.court.dy,-1.565-this.court.dz);this.ball.v.setScalar(0);this.ball.w.setScalar(0)
   this.side=this.server;this.bounces=0;this.net=false;this.serve=true;this.tip='';this.combo=0
   if(!this.feet||this.tries===0)resetAthlete(this)
   if(this.server&&this.rand()<.31&&this.score[0]+this.score[1]>0)this.emit('talk','serve')
@@ -65,8 +68,8 @@ export class Match{
   if(!this.hand.held||this.phase!=='ready'||this.server)return
   const {p,v,w}=this.ball
   v.copy(this.hand.velocity);this.hand.clear()
-  if(p.z<1.37||p.y<H||v.y<1.8||Math.hypot(v.x,v.z)>v.y*.54){
-   this.tip=p.z<1.37||p.y<H?'끝선 뒤, 상판 위에서 다시 쥐세요':'빈손으로 다시 쥐고 위로 16cm 이상 던지세요'
+  if(p.z<this.court.L||p.y<this.court.H||v.y<1.8||Math.hypot(v.x,v.z)>v.y*.54){
+   this.tip=p.z<this.court.L||p.y<this.court.H?'끝선 뒤, 상판 위에서 다시 쥐세요':'빈손으로 다시 쥐고 위로 16cm 이상 던지세요'
    v.setScalar(0);return
   }
   this.tip='';this.launch=this.apex=p.y;w.setScalar(0);this.set('toss')
@@ -91,20 +94,21 @@ export class Match{
   if(this.phase!=='ready'||this.server)return
   if(this.manual)return
   const p=this.ball.p
-  p.set(-.17*this.s.hand,1,1.63)
+  p.set(-.17*this.s.hand,1+this.court.dy,1.63+this.court.dz)
   this.tip='';this.launch=p.y;this.ball.v.set(0,2.38,0);this.set('toss')
   this.emit('toss',{p:this.ball.p,side:0})
  }
  planAI(){
   const s=styles[this.s.player]
-  const t=predict(this.ball,this.serve,s.depth,!this.serve)
+  const {dz,scale}=this.court
+  const t=predict(this.ball,this.serve,s.depth+dz,!this.serve,this.court)
   if(!t)return
   const handed=this.s.player===2?-1:1
   const {p,time}=t,d=this.skill,back=(p.x-this.aiX)*handed>-.114
   const defend=this.s.player===2&&p.y<1.37
   const kind=defend?'cut':p.y>1.17&&(this.rand()<.5+d*.45||this.s.player===1)?'smash':back?'back':'drive'
-  const x=clamp(p.x+handed*(back?-s.back:s.fore),-1.1,1.1)
-  const z=clamp(p.z-(back?.482:.429),-2.69,-1.67)
+  const x=clamp(p.x+handed*(back?-s.back:s.fore),-1.1*scale,1.1*scale)
+  const z=clamp(p.z-(back?.482:.429),-2.69-dz,-1.67-dz)
   // The first step is locked from pre-contact data. A wrong read
   // keeps its momentum until the same visual reaction delay has passed.
   const read=this.serve?0:this.reader.lock(this.clock)
@@ -112,8 +116,8 @@ export class Match{
   const wait=Math.min((.062+.164*(1-d)+.054*easeIn)*s.delay*(1-.23*read*d),time*.46)
   const reach=(time-wait)*(1.75+1.94*d)*s.pace+.09
   const difficult=clamp((this.ball.v.length()-5)*.019+Math.abs(p.x)*.12+this.ball.w.length()*.00033,0,.55)
-  const miss=Math.abs(x-this.aiX)>reach||p.y>1.85||p.z>-.84||this.rand()<(this.practice?.01:(.08+difficult+.15*easeIn)*Math.pow(1-d,1.3))
-  this.plan={p,x,z,kind,back,read,approach:this.aiZ+s.home,lead:read?this.reader.step:0,push:read?this.reader.push:0,
+  const miss=Math.abs(x-this.aiX)>reach||p.y>1.85||p.z>-.84-dz||this.rand()<(this.practice?.01:(.08+difficult+.15*easeIn)*Math.pow(1-d,1.3))
+  this.plan={p,x,z,kind,back,read,approach:this.aiZ+s.home+dz,lead:read?this.reader.step:0,push:read?this.reader.push:0,
    key:this.reader.fresh(this.clock)?this.reader.key:undefined,depth:this.reader.rawDepth,trust:read?this.reader.trust:0,
    observed:!this.serve&&this.reader.fresh(this.clock),generation:this.reader.generation,profile:this.reader.profile,until:this.reader.last,start:this.clock,at:this.clock+time,go:this.clock+wait,miss}
   // Footwork commits to the model's previous step. A player who already
@@ -148,7 +152,7 @@ export class Match{
   }
   if(serving){
    if(softStart&&!this.practice)x=clamp(x,-.25,.25)
-   const shot=this.exercise?serveShot(p,1,.06,0,.2):serveShot(p,1,x,(this.rand()-.5)*d*85,d)
+   const shot=this.exercise?serveShot(p,1,.06,0,.2,this.court):serveShot(p,1,x*this.court.scale,(this.rand()-.5)*d*85,d,this.court)
    v.copy(shot.v);w.copy(shot.w)
   }else{
    const smash=type==='smash',cut=type==='cut'
@@ -164,10 +168,10 @@ export class Match{
    x*=1-.52*strain
    const speed=(1-.28*strain)*(3.45+d*3.35-.4*softStart)*(i===1?1.22:1)*(smash?1.51:cut?.83:1)
    if(change){
-    varyReturn(this.ball,change,x,d,i,strain,this.rand())
+    varyReturn(this.ball,change,x*this.court.scale,d,i,strain,this.rand(),this.court)
     this.previousChange=change
     this.nextChange=this.returns+(d<.6?3:2)
-   }else v.copy(aim(p,x,cut?.91+this.rand()*.29:.55+this.rand()*.54,w,speed))
+   }else v.copy(aim(p,x*this.court.scale,(cut?.91+this.rand()*.29:.55+this.rand()*.54)*this.court.scale,w,speed,this.court))
    if(this.rally>3&&!this.practice&&this.rand()<.14*(1-d))v.x+=side*1.45
    const vocal=smash||this.rand()<.24
    if(change==='burst')this.emit('talk','effort')
@@ -186,7 +190,7 @@ export class Match{
    if(this.exercise){
     const r=this.reader
     this.exercise.hit={
-     x:this.aiX,z:this.aiZ+styles[this.s.player].home,
+     x:this.aiX,z:this.aiZ+styles[this.s.player].home+this.court.dz,
      ready:r.fresh(this.clock)&&r.confidence>0,guess:r.x,push:r.push,speed:this.ball.v.length()
     }
    }
@@ -208,21 +212,21 @@ export class Match{
  playerStrike(hit,desktop,serve){
   const {p,v,w}=this.ball
   if(serve&&this.manual&&this.apex-this.launch<.16){this.end(1,'토스 높이 부족');return}
-  if(serve&&(p.z<1.37||p.y<H||this.beforeFall)){this.feedback(0,true,hit);this.end(1,'서브 위치 위반');return}
+  if(serve&&(p.z<this.court.L||p.y<this.court.H||this.beforeFall)){this.feedback(0,true,hit);this.end(1,'서브 위치 위반');return}
   if(!serve&&this.bounces<(this.serve?2:1)){this.feedback(0,false,hit);this.end(1,'바운드 전 타격');return}
   if(serve&&(desktop||this.autoServe)){
-   const shot=serveShot(p,-1,clamp(p.x*.35+v.x*.05,-.53,.53),w.y*.24,.28)
+   const shot=serveShot(p,-1,clamp(p.x*.35+v.x*.05,-.53,.53),w.y*.24,.28,this.court)
    v.copy(shot.v);w.copy(shot.w)
   }else if(!serve&&(this.helper||desktop||this.exercise)){
    const factor=desktop||this.exercise?1:this.helper
-   const x=clamp(p.x*.68+v.x*.16,-.69,.69)
+   const x=clamp(p.x*.68+v.x*.16,-.69*this.court.scale,.69*this.court.scale)
    const speed=clamp(v.length()*.74,3.75,9)
    w.clampLength(0,470)
    // Coaching assists use measured racket speed on all three feeds.
    // No exercise index enters the planner or the neural model.
    const gentle=clamp((5.1-v.length())/2.8,0,1)
    const depth=this.exercise ? .96-.62*gentle : this.tutorial?.87:.94-.58*gentle
-   v.lerp(aim(p,x,-depth,w,this.exercise?Math.max(3.3,speed):speed),factor)
+   v.lerp(aim(p,x,-depth*this.court.scale,w,this.exercise?Math.max(3.3,speed):speed,this.court),factor)
   }
   this.hits++
   if(!serve)this.returns++
@@ -271,7 +275,7 @@ export class Match{
    const points=(bull?500:100)*Math.min(5,this.combo)
    this.bonus+=points;this.emit('bonus',{bull,points})
    if(bull)this.bulls++
-   if(bull)this.target.set((this.rand()-.5)*1.03,H,-.44-this.rand()*.69)
+   if(bull)this.target.set((this.rand()-.5)*1.03*this.court.scale,this.court.H,(-.44-this.rand()*.69)*this.court.scale)
   }
   if(this.exercise?.hit&&!this.side&&!this.bounces){
    this.exercise.hit.bounce=-p.z
@@ -292,9 +296,10 @@ export class Match{
     this.emit('talk','blocked')
     this.nextRead=this.clock+3.2
    }
-   const dt=clamp((1.54+p.z)/Math.max(.5,-v.z),0,.7)
-   const update={feedback:true,generation,profile,until,key,residual:-p.z-depth,
-    x:p.x+v.x*dt,depth:-p.z,eta:this.clock-start+dt}
+   const dt=clamp((1.54+this.court.dz+p.z)/Math.max(.5,-v.z),0,.7)
+   const landing=-p.z/this.court.scale
+   const update={feedback:true,generation,profile,until,key,residual:landing-depth,
+    x:p.x+v.x*dt,depth:landing,eta:this.clock-start+dt}
    if(this.reader.worker){this.reader.worker.postMessage(update);this.reader.learned++}
    else if(this.reader.memory?.learn(update))this.reader.learned++
   }
@@ -333,11 +338,11 @@ export class Match{
      this.round()
     }
    }else if(this.phase==='ready'){
-    if(this.server)b.p.y=1.025-.067*Math.sin(Math.PI*ease((this.time-.77)/.4))
+    if(this.server)b.p.y=1.025+this.court.dy-.067*Math.sin(Math.PI*ease((this.time-.77)/.4))
     if(this.server&&this.time>=1.17-1e-7){
      this.set('aiToss');b.v.set(0,2.38,0);this.emit('toss',{p:b.p,side:1})
     }else if(!this.server){
-     if(!this.hand.held)b.p.set(-.17*this.s.hand,1,1.63)
+     if(!this.hand.held)b.p.set(-.17*this.s.hand,1+this.court.dy,1.63+this.court.dz)
     }
    }else{
     old.copy(b.p);fly(b,h)
@@ -353,16 +358,16 @@ export class Match{
      const validBall=this.side===1||tossing
      const canHit=validBall&&b.p.z>.04&&(!tossing||b.v.y<0)
      const hit=canHit&&contact(b,old,prev,now,h,this.s,this.helper*.018,acceleration)
-     if(hit&&!tossing&&this.bounces<(this.serve?2:1)&&b.p.z>1.37){this.feedback(0,false,hit);this.end(0,'아웃')}
+     if(hit&&!tossing&&this.bounces<(this.serve?2:1)&&b.p.z>this.court.L){this.feedback(0,false,hit);this.end(0,'아웃')}
      else if(hit)this.playerStrike(hit,desktop,tossing)
      else if(tossing&&this.autoServe&&this.time>.47){
       this.playerStrike({sweet:1,side:'fh'},desktop,true)
-     }else if(tossing&&b.p.y<.77)this.end(1,'서브 헛스윙')
+     }else if(tossing&&b.p.y<this.court.H-.01)this.end(1,'서브 헛스윙')
      else if(!tossing){
       const fall=Math.abs(b.v.y),incoming=Math.abs(b.v.z)
-      const event=surface(b,old.z)
+      const event=surface(b,old.z,this.court)
       if(event==='net'){this.net=true;this.emit('net',{p:b.p,speed:incoming,tape:Math.abs(b.v.z)>incoming*.5})}
-      if(event==='table'){this.emit('table',{p:b.p,speed:fall,spin:b.w.length(),edge:Math.abs(b.p.x)>.736||Math.abs(b.p.z)>1.345});this.bounce()}
+      if(event==='table'){this.emit('table',{p:b.p,speed:fall,spin:b.w.length(),edge:Math.abs(b.p.x)>this.court.W-.0265||Math.abs(b.p.z)>this.court.L-.025});this.bounce()}
       if(event==='dead'&&b.p.y<.021)this.emit('floor',{p:b.p,speed:fall})
       if(this.phase==='play'){
        if(this.plan&&this.clock>=this.plan.at-1e-7){
@@ -381,7 +386,13 @@ export class Match{
    mixPose(prev,now,now,0)
   }
   if(this.exercise?.guided)recordFootwork(this)
-  if(!this.tutorial&&this.phase==='play'&&this.side===1&&b.v.z>0)
-   this.reader.sample(this.clock,c,b.p,this.skill,this.s.player,(desktop?6:this.s.assist*2)+(this.s.hand===1?1:0))
+  if(!this.tutorial&&this.phase==='play'&&this.side===1&&b.v.z>0){
+   // Express the measured approach in the encoder's original end-line
+   // frame. Moving the table must not look like a change in the swing.
+   const {dy,dz}=this.court
+   observedBat.p.set(c.p.x,c.p.y-dy,c.p.z-dz);observedBat.q.copy(c.q)
+   observedBall.set(b.p.x,b.p.y-dy,b.p.z-dz)
+   this.reader.sample(this.clock,observedBat,observedBall,this.skill,this.s.player,(desktop?6:this.s.assist*2)+(this.s.hand===1?1:0))
+  }
  }
 }

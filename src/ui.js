@@ -1,3 +1,4 @@
+import {defaults,measure,resizeSetting} from './dimensions.js'
 import {styles} from './athlete.js'
 import {fooled} from './lesson.js'
 import {canvas,plane,basic} from './world.js'
@@ -7,8 +8,8 @@ const blue='#1449b7',yellow='#ffe337',white='#fffdf8',ink='#06143a',mid='#143575
 const gripNames=['셰이크핸드','중펜 · 펜홀더','일펜 · 펜홀더','어댑터']
 const type=(px,head=false)=>head?'400 '+px+'px "Black Han Sans", sans-serif':'800 '+px+'px "Noto Sans KR Variable", sans-serif'
 const score=n=>String(n).padStart(2,'0')
-const controls=['라켓 맞춤','경기 안내','대전 선택','라켓 공방','환경 설정','일시 정지','경기 결과','손 위치 맞추기','JEPA 페인트 연습','첫발 비교','스윙 기억','경기 준비','코트와 타구감']
-export const screen=['fit','rules','lobby','gear','settings','pause','result','grab','anticipate','compare','profile','starter','court']
+const controls=['라켓 맞춤','경기 안내','대전 선택','라켓 공방','환경 설정','일시 정지','경기 결과','손 위치 맞추기','JEPA 페인트 연습','첫발 비교','스윙 기억','경기 준비','코트와 타구감','저장 내역 완전 초기화']
+export const screen=['fit','rules','lobby','gear','settings','pause','result','grab','anticipate','compare','profile','starter','court','wipe']
 function text(g,str,x,y,px,color=white,align='left',title=false,max=950){
  g.textBaseline='middle';g.textAlign=align;g.fillStyle=color;g.font=type(px,title);g.fillText(str,x,y,max)
 }
@@ -96,15 +97,19 @@ export class Panels{
    footer('코트와 타구감',go('court'))
    primary('라켓 맞추기  ▶',go('fit'))
   }else if(p==='court'){
-   row(129,'경기장',venues[s.arena],venue)
+   const size=measure(s)
    const adjust=(k,d,lo,hi)=>{s[k]=clamp(s[k]+d*5,lo,hi)}
-   row(210,'VR 공간 배율',s.worldSize+'%',d=>adjust('worldSize',d,90,120))
-   row(291,'탁구대 끝까지',(42+s.offset)+' cm',d=>{s.offset=clamp(s.offset+5*d,-20,55)})
-   row(372,'라켓 면 크기',s.batSize+'%',d=>adjust('batSize',d,90,120))
-   row(453,'러버 반발력',s.rebound+'%',d=>adjust('rebound',d,65,135))
-   row(534,'스윙 가속도',s.acceleration+'%',d=>adjust('acceleration',d,65,140))
-   label(this.xr?'배율·거리 변경 후 정면을 보고 적용하세요.':'공간 배율은 VR에서 적용됩니다. 100%가 실물 기준입니다.',48,639,26,mint)
-   footer('기본값',()=>Object.assign(s,{offset:0,worldSize:100,batSize:100,rebound:100,acceleration:100}))
+   const setting=(i,name,val,fn)=>row(122+i*71,name,val,fn,46,908,62)
+   setting(0,'경기장',venues[s.arena],venue)
+   setting(1,'상판 가로·세로',s.tableSize+'%',d=>resizeSetting(s,'tableSize',d))
+   setting(2,'탁구대 높이',s.tableHeight+' cm',d=>resizeSetting(s,'tableHeight',d))
+   setting(3,'탁구대 끝까지',(42+s.offset)+' cm',d=>adjust('offset',d,-20,55))
+   setting(4,'라켓 크기',s.batSize+'%',d=>resizeSetting(s,'batSize',d))
+   setting(5,'러버 반발력',s.rebound+'%',d=>adjust('rebound',d,65,135))
+   setting(6,'스윙 가속도',s.acceleration+'%',d=>adjust('acceleration',d,65,140))
+   label('상판  '+(size.W*200).toFixed(1)+' × '+(size.L*200).toFixed(1)+' cm',48,644,26,mint)
+   label(this.restartPoint?'크기·높이 변경 시 현재 점수에서 다시 서브해요.':this.xr?'상판을 넓혀도 높이와 끝선 거리는 유지돼요.':'라켓과 상판은 5%씩 조절해요.',943,644,23,muted,'right',false,547)
+   footer('기본값',()=>Object.assign(s,defaults))
    primary('설정 적용',go('applyCourt'))
   }else if(p==='fit'){
    row(127,'라켓 쥐는 손',s.hand>0?'오른손':'왼손',()=>{s.hand*=-1;this.act('swap')})
@@ -200,17 +205,29 @@ export class Panels{
    label('반발, 마찰, 회전 전달량이 양면에 따로 적용됩니다.',50,649,24,muted)
    footer('표준 조합',go('resetGear'));primary('장착',back)
   }else if(p==='settings'){
-   row(127,'리턴 보정',['끄기','약하게','강하게'][s.assist],d=>cycle('assist',3,d))
-   row(204,'서브',this.xr?['자동 타격','빈손 토스'][s.serve]:'클릭 · 자동 타격',d=>{if(this.xr)cycle('serve',2,d)})
-   row(281,'상대 목소리',s.volume+'%',d=>s.volume=clamp(s.volume+5*d,0,100))
-   row(358,'라켓 진동',s.haptic+'%',d=>s.haptic=clamp(s.haptic+d*5,0,100))
-   row(435,'상대 도발',s.tease?'허용':'끄기',()=>s.tease=!s.tease)
-   button(46,512,444,64,'코트와 타구감',go('court'))
-   button(510,512,444,64,'맞춤 난이도 초기화',go('resetLevel'))
-   row(589,'효과음',s.effects+'%',d=>s.effects=clamp(s.effects+d*5,0,100))
+   const setting=(i,title,value,fn)=>row(122+i*66,title,value,fn,46,908,58)
+   setting(0,'리턴 보정',['끄기','약하게','강하게'][s.assist],d=>cycle('assist',3,d))
+   setting(1,'서브',this.xr?['자동 타격','빈손 토스'][s.serve]:'클릭 · 자동 타격',d=>{if(this.xr)cycle('serve',2,d)})
+   setting(2,'상대 목소리',s.volume+'%',d=>s.volume=clamp(s.volume+5*d,0,100))
+   setting(3,'효과음',s.effects+'%',d=>s.effects=clamp(s.effects+d*5,0,100))
+   setting(4,'라켓 진동',s.haptic+'%',d=>s.haptic=clamp(s.haptic+d*5,0,100))
+   setting(5,'상대 도발',s.tease?'허용':'끄기',()=>s.tease=!s.tease)
+   button(46,524,444,64,'코트와 타구감',go('court'))
+   button(510,524,444,64,'맞춤 난이도 초기화',go('resetLevel'))
+   button(46,599,444,64,'저장 내역 완전 초기화',go('wipe'))
+   button(510,599,444,64,this.paused?'경기 종료 후 튜토리얼 다시 하기':'튜토리얼 다시 하기',go('replayTutorial'))
    button(46,684,284,84,'탁구대 정렬',go('center'))
    button(347,684,298,84,'스윙 기억'+(s.slot?'  P'+s.slot:''),go('profile'))
    button(662,684,292,84,'저장',back,true)
+  }else if(p==='wipe'){
+   label('이 브라우저의 게임 기록을 지울까요?',46,200,44,white)
+   const lines=['양손 그립 보정과 라켓·코트 설정','최고 점수, 맞춤 난이도와 튜토리얼 진행','플레이어 1·2·3의 JEPA 스윙 기억']
+   lines.forEach((v,i)=>{
+    rect(g,50,292+i*79,12,12,yellow)
+    label(v,88,298+i*79,34,white)
+   })
+   label(this.resetting?'기록을 지우고 있어요.':this.resetError||'삭제한 기록은 복구할 수 없어요.',48,584,32,yellow)
+   if(!this.resetting){footer('취소',back);primary('모두 지우고 처음부터',go('confirmWipe'))}
   }else if(p==='profile'){
    const k=this.slot
    row(147,'기록할 곳',k?'플레이어 '+k:'이번 경기만',d=>{
@@ -266,7 +283,7 @@ export class Panels{
   }
   if(g.exercise?.guided){
    const e=g.exercise,replay=g.phase==='review'
-   const offset=Math.round(((replay?e.view:g).aiZ+styles[g.s.player].home)*100)
+   const offset=Math.round(((replay?e.view:g).aiZ+styles[g.s.player].home+g.court.dz)*100)
    const cm=replay?offset:Math.round(e.height*100)
    const key='guide/'+cm+'/'+replay+'/'+e.lifted
    if(key===this.prev)return

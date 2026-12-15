@@ -39,6 +39,12 @@ function status(slot,count,error=false,record){
 }
 async function handle(data){
  if(data.init){await init(data.onnx);return}
+ if(data.manage==='wipe'){
+  // Serialized behind pending saves, so an earlier rally cannot restore a slot.
+  try{await profiles.eraseAll();postMessage({storage:true,wiped:true})}
+  catch{postMessage({storage:true,wiped:true,error:true})}
+  return
+ }
  if(data.manage){
   try{
    if(data.manage==='remove')await profiles.remove(data.slot)

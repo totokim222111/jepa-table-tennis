@@ -21,10 +21,10 @@ test('measured motion and impact geometry select nine distinct envelopes',()=>{
  assert.equal(Object.values(foley).flat().length,32)
 })
 test('actual swept contacts preserve blade speed, slip, and off-centre information',()=>{
- const s=preset()
- for(const [dx,kind] of [[0,'drive'],[.06,'outside'],[.08,'edge']]){
+ for(const batSize of [100,120,160])for(const [dx,kind] of [[0,'drive'],[.06,'outside'],[.08,'edge']]){
   const b=state(),a=pose(),c=pose()
-  b.v.set(0,0,5);b.p.set(dx,1,1.48)
+  const s={...preset(),batSize}
+  b.v.set(0,0,5);b.p.set(dx*batSize/100,1,1.48)
   a.p.set(0,.996,1.51);c.p.set(0,1.004,1.505)
   const result=contact(b,b.p.clone().addScaledVector(b.v,-STEP),a,c,STEP,s)
   assert.equal(impactProfile(result).kind,kind)

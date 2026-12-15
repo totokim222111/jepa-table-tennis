@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {batScale} from './dimensions.js'
 import {Haptics} from './feedback.js'
 import {pose,clamp} from './physics.js'
 import {mesh,basic} from './world.js'
@@ -7,7 +8,7 @@ const rad=Math.PI/180,baseQ=new T.Quaternion()
 export function mapping(s,hand,blade,capture=false){
  const m=s.hand,n=s.grip
  baseQ.setFromEuler(e.set([-.24,.22,.37,0][n],m*[.02,-.12,-.18,0][n],m*[.28,-.53,-.72,0][n],'XYZ'))
- const offset=[.124,.099,.091,.132][n]*((s.batSize??100)*.01)
+ const offset=[.124,.099,.091,.132][n]*batScale(s)
  const a=s.xyz
  if(capture){
   inv.copy(hand.q).invert()
@@ -110,18 +111,20 @@ export class Input{
  }
 
  update(dt){
-  const u=this.ui,pose=this.current
+  const u=this.ui,pose=this.current,{dz,dy,scale}=u.g.court
   if(!u.xr){
    this.swing+=dt
    if(u.page){
-    this.raw.p.set(.275*this.s.hand,1.03,1.48);this.raw.q.identity()
+    this.raw.p.set(.275*this.s.hand,1.03+dy,1.48+dz);this.raw.q.identity()
     mapping(this.s,this.raw,pose)
    }else{
     this.ray.setFromCamera(this.ndc,this.camera)
+    this.mousePlane.constant=-(1.49+dz)
     this.ray.ray.intersectPlane(this.mousePlane,pose.p)
-    pose.p.x=clamp(pose.p.x,-1.15,1.15);pose.p.y=clamp(pose.p.y,.77,1.65)
+    pose.p.x=clamp(pose.p.x,-1.15*scale,1.15*scale);pose.p.y=clamp(pose.p.y,.77+dy,1.65)
     const swing=this.swing<.25?Math.sin(this.swing/.25*Math.PI):0
     mousePose(pose,this.s.hand,swing,!!u.g.exercise)
+    pose.p.z+=dz
    }
    return
   }

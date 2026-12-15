@@ -13,7 +13,7 @@ function shoe(side,s,z){
 }
 export function resetAthlete(g){
  const s=styles[g.s.player]
- g.aiX=g.server?(g.s.player===2?.533:.101):0;g.aiZ=g.server?-1.94:-s.home
+ g.aiX=g.server?(g.s.player===2?.533:.101):0;g.aiZ=(g.server?-1.94:-s.home)-(g.court?.dz??0)
  g.moving=g.vz=g.ax=g.az=g.brake=g.land=g.split=0
  g.feet=[shoe(-1,s,g.aiZ),shoe(1,s,g.aiZ)]
  for(const f of g.feet)f.x+=g.aiX
@@ -51,7 +51,8 @@ export function moveAthlete(g,h){
  // Motion gain affects the planted foot only, never the model outputs.
  if(prep&&g.reader.push<-.006&&g.reader.confidence>0)g.loadedAt=g.clock
  const tx=serve?(g.s.player===2?.533:.101):react?p.x:p?.read?p.lead:hold?g.aiX:prep?g.reader.step:0
- const tz=serve?-1.94:react?p.z:p?.read?-s.home+stride(p.push,g.skill):hold?g.aiZ:prep?-s.home+stride(g.reader.push,g.skill):-s.home
+ const shift=g.court?.dz??0,home=-s.home-shift
+ const tz=serve?-1.94-shift:react?p.z:p?.read?home+stride(p.push,g.skill):hold?g.aiZ:prep?home+stride(g.reader.push,g.skill):home
  const dx=tx-g.aiX,dz=tz-g.aiZ,d=g.skill
  const accel=(12+9*d)*s.accel,speed=(1.94+1.66*d)*s.pace*(react?1:.73)
  const vx=g.moving,vz=g.vz

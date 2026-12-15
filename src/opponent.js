@@ -1,7 +1,8 @@
 import {Matrix4,Vector3 as V,Quaternion as Q,Euler,MeshStandardMaterial,SRGBColorSpace} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
-import {clamp,lerp,BLADE_EDGE_Z,BLADE_MIN_Y} from './physics.js'
+import {standard} from './dimensions.js'
+import {clamp,lerp} from './physics.js'
 import {portrait,expression} from './expression.js'
 import {fitSkirt} from './cloth.js'
 import {sampleStroke} from './strokes.js'
@@ -103,7 +104,7 @@ function leftFrame(){
   return dst
  }
  return g=>{
-  for(const k of ['s','phase','server','time','clock','tease','winner','aiZ','vz','az','brake','land','split'])frame[k]=g[k]
+  for(const k of ['s','court','phase','server','time','clock','tease','winner','aiZ','vz','az','brake','land','split'])frame[k]=g[k]
   frame.aiX=-g.aiX;frame.moving=-g.moving;frame.ax=-g.ax
   for(let i=0;i<2;i++){
    const f=g.feet?.[1-i],a=frame.feet[i]
@@ -274,7 +275,8 @@ export class Rival{
    const strikeTurn=(back?.324:-.168)*hitWeight*(1-.66*after)
    const chest=bh?.12*lead+(quick?.185:cut?.247:.227)*drive+ref*trace[7]*.62:coil*(-.51*prep+.49*after-.045*impact)*(1-.43*ref)+strikeTurn+ref*trace[7]*2.53
    const lean=clamp(-wrong*recoil*.22-run*.044-ax*.004+weight*.56-ref*trace[9]*1.46,-.235,.235)
-   const baseZ=menu?-1.82:(g.aiZ??-s.home)
+   const court=g.court??standard
+   const baseZ=menu?-1.82-court.dz:(g.aiZ??-s.home-court.dz)
    root.position.set(posX+weight+.006*load+wrong*.045*recoil,-crouch,baseZ+.037*after-.04*prep-.060*recoil+.035*chase)
    // During the return step the trailing shoe is still carrying weight.
    // Transfer some motion to the following step before the rear knee locks.
@@ -327,7 +329,7 @@ export class Rival{
    start.x-=.084*recoil
    tip.copy(start)
    if(motion>0){
-    goal.copy(shot?.p||tmp.set(mirror?-.317:.317,1.038,-1.565))
+    goal.copy(shot?.p||tmp.set(mirror?-.317:.317,1.038+court.dy,-1.565-court.dz))
     if(shot?.miss)goal.x+=back?-.21:.21
     // Stroke length follows the player and the incoming ball.
     const size=soft?(back?.83:1.05):burst?(quick?.73:.87):service?.65:quick?.6:high?1.12:1
@@ -359,7 +361,7 @@ export class Rival{
      tip.y-=.021*after
     }
     // Keep the rim above the table when taking the ball early.
-    if(Math.abs(tip.z)<BLADE_EDGE_Z&&Math.abs(tip.x)<.85)tip.y=Math.max(tip.y,BLADE_MIN_Y)
+    if(Math.abs(tip.z)<court.bladeZ&&Math.abs(tip.x)<court.W+.0875)tip.y=Math.max(tip.y,court.bladeY)
    }
    if(menu)tip.set(posX-.35,1.34+.024*breath,baseZ+.338)
    neutral.setFromEuler(e.set(.08,1.302,.87,'YXZ'))
@@ -378,7 +380,7 @@ export class Rival{
    if(hitWeight>0&&!shot?.miss){
     // Anticipate the reach during the backswing so low balls do not pull
     // the pelvis forward in a single frame.
-    const center=shot?.p||tmp.set(mirror?-.317:.317,1.038,-1.565)
+    const center=shot?.p||tmp.set(mirror?-.317:.317,1.038+court.dy,-1.565-court.dz)
     const heading=clamp(-center.x*.34,-.21,.21)+(back?-.156:.186)
     blade.setFromEuler(e.set(slope,heading,(back?-1:1)*roll,'YXZ'))
     if(back)blade.multiply(face)
@@ -460,7 +462,7 @@ export class Rival{
     1.08+.184*recoil+.012*breath+celebrate*.21+.053*prep+.033*after-tease*.084+trace[4]*ref*1.76,
     root.position.z+.32+.011*breath+.043*prep-.034*after-(back?.09*motion:0)+trace[5]*ref)
    if(serving){
-    const tossY=toss?1.025+.074*Math.sin(Math.min(g.time/.233,1)*Math.PI):g.ball.p.y
+    const tossY=toss?1.025+court.dy+.074*Math.sin(Math.min(g.time/.233,1)*Math.PI):g.ball.p.y
     handHold.set(mirror?-.317:.317,tossY-.036,-1.624)
     off.lerp(handHold,1-handRelease)
    }

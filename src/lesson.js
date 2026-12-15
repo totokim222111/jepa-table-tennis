@@ -32,7 +32,7 @@ export function recordFootwork(g){
  const prev=e.frames.at(-1)
  if(prev&&g.clock-prev.clock<.006)return
  const f={clock:g.clock,phase:g.phase,server:g.server,time:g.time,side:g.side,
-  s:g.s,arc:false,plan:g.plan?{...g.plan}:null,stroke:g.stroke,
+  s:g.s,court:g.court,arc:false,plan:g.plan?{...g.plan}:null,stroke:g.stroke,
   ball:{p:g.ball.p.clone(),v:g.ball.v.clone(),w:g.ball.w.clone()},feet:g.feet.map(x=>({...x}))}
  for(const k of fields)f[k]=g[k]
  e.frames.push(f)
@@ -45,7 +45,7 @@ export function recordFootwork(g){
   h.lowZ=h.z
   h.turned=false
  }
- const pos=g.aiZ+styles[g.s.player].home
+ const pos=g.aiZ+styles[g.s.player].home+(g.court?.dz??0)
  h.lowZ=Math.min(h.lowZ,pos)
  if(!h.turned&&g.vz>.18&&pos>h.lowZ+.003){
   h.turned=true

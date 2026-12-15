@@ -7,7 +7,7 @@ import {clamp,R} from './physics.js'
 export function looseBall(g){
  if(g.exercise||g.winner==null||g.reason==='서브 헛스윙')return null
  const {p,v}=g.ball
- if(Math.abs(p.x)<.78&&Math.abs(p.z)<1.39)return null
+ if(Math.abs(p.x)<g.court.W+R&&Math.abs(p.z)<g.court.L+R)return null
  return {p:p.clone(),v:v.clone().clampLength(0,8),age:0}
 }
 export function rollLoose(ball,dt){

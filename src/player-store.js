@@ -55,6 +55,16 @@ export class PlayerStore{
   }))
   await this.access(this.slot,'put',{version,shots,stats:Array.from(this.bias)})
  }
+ async eraseAll(){
+  const db=await this.open()
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('players','readwrite')
+   tx.objectStore('players').clear()
+   tx.oncomplete=resolve
+   tx.onabort=()=>reject(tx.error)
+  })
+  this.slot=0;this.memory?.reset();this.bias.clear()
+ }
  async remove(slot){
   await this.access(slot,'delete')
   if(slot===this.slot){this.memory.reset();this.bias.clear()}

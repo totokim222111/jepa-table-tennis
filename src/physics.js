@@ -1,8 +1,10 @@
 import {Vector3 as V,Quaternion,MathUtils} from 'three'
+import {R,defaults,standard,batScale} from './dimensions.js'
 export const {clamp,lerp}=MathUtils
-export const R=.02,H=.76+R,L=1.37,W=.7625,NET=.76+.1525,STEP=1/360
+export {R}
+export const {H,L,W,NET}=standard,STEP=1/360
 // Shared table clearance used by the rival's planner and racket rig.
-export const BLADE_EDGE_Z=L+.07, BLADE_MIN_Y=H+.066
+export const BLADE_EDGE_Z=standard.bladeZ, BLADE_MIN_Y=standard.bladeY
 export const rubbers=[
  ['평면 · 올라운드',.78,.86,.88,'균형 잡힌 반발과 회전'],
  ['텐션 · 드라이브',.89,1.03,1.02,'강한 반발과 전진 회전'],
@@ -13,7 +15,7 @@ export const rubbers=[
 ]
 export const blades=[['5겹 합판',1,1],['7겹 합판',1.055,.97],['이너 카본',1.08,1.02],['아우터 카본',1.12,.94],['수비형 우드',.91,1.04]]
 export const kits=[['올라운드',0,[0,1.9,43],[0,1.8,42]],['양면 드라이브',2,[1,2.2,49],[1,2,45]],['점착 루퍼',1,[2,2.1,52],[1,2.1,47]],['전진 속공',3,[3,1.9,44],[1,2,41]],['이질 블록',0,[1,2,44],[5,1.5,40]],['커트 수비',4,[0,1.6,43],[4,.8,38]]]
-export const preset=()=>({drill:0,kit:-1,hand:1,grip:0,xyz:[0,0,0,0,0,0],blade:0,fh:[1,2.0,45],bh:[0,1.8,42],volume:75,effects:85,slot:0,haptic:85,assist:1,level:0,player:0,mode:0,tease:true,serve:1,offset:0,worldSize:100,batSize:100,rebound:100,acceleration:100,arena:0})
+export const preset=()=>({drill:0,kit:-1,hand:1,grip:0,xyz:[0,0,0,0,0,0],blade:0,fh:[1,2.0,45],bh:[0,1.8,42],volume:75,effects:85,slot:0,haptic:85,assist:1,level:0,player:0,mode:0,tease:true,serve:1,...defaults,arena:0})
 export const state=()=>({p:new V(),v:new V(),w:new V()})
 const axis=new V(),up=new V(0,1,0),normal=new V(),slip=new V(),j=new V(),rel=new V(),lever=new V()
 export function fly({p,v,w},dt){
@@ -39,21 +41,22 @@ function impulse({v,w},n,surfaceV,e,mu,grip){
  return -vn
 }
 const still=new V()
-export function table(b){
+export function table(b,{H}=standard){
  b.p.y=H+Math.max(0,H-b.p.y)*.88
  impulse(b,up,still,clamp(.92+.003*b.v.y,.81,.92),.215,.96)
 }
-export function surface(b,oldZ){
+export function surface(b,oldZ,court=standard){
+ const {H,W,L,NET,dz}=court
  const {p,v}=b
- if(Math.abs(p.x)<W+.1525+R && p.y>=.74 && p.y<NET+R && oldZ*Math.sign(v.z)<-R && p.z*Math.sign(v.z)>=-R){
+ if(Math.abs(p.x)<W+.1525+R && p.y>=H-2*R && p.y<NET+R && oldZ*Math.sign(v.z)<-R && p.z*Math.sign(v.z)>=-R){
   if(p.y>NET-.007){v.z*=.71;v.y=Math.max(.48,Math.abs(v.y)*.58);p.y=NET+R}
   else {p.z=-Math.sign(v.z)*(R+.0001);v.z*=-.14;v.x*=.53;v.y*=.45}
   return 'net'
  }
  if(p.y<=H&&v.y<0&&p.y>H-Math.abs(v.y)*STEP-.00001&&Math.abs(p.x)<=W&&Math.abs(p.z)<=L){
-  table(b);return 'table'
+  table(b,court);return 'table'
  }
- if(p.y<R||Math.abs(p.z)>3.2||Math.abs(p.x)>3.5)return 'dead'
+ if(p.y<R||Math.abs(p.z)>3.2+dz||Math.abs(p.x)>3.5)return 'dead'
 }
 export function pose(){return {p:new V(),q:new Quaternion()}}
 export function mixPose(out,a,b,t){
@@ -69,7 +72,7 @@ export function contact(b,old,a,c,dt,s,inflate=0,accel=0){
  if(face*a2.z>thick||face*(a2.z-a1.z)>=-1e-7)return
  const t=clamp((a1.z-face*thick)/(a1.z-a2.z),0,1)
  local.lerpVectors(a1,a2,t)
- const size=clamp((s.batSize??100)*.01,.9,1.2)
+ const size=batScale(s)
  const distance=Math.hypot(local.x/.075,local.y/.081)/size
  if(distance>1+(.010875+inflate)/(.075*size))return
  q.slerpQuaternions(a.q,c.q,t)
@@ -97,7 +100,7 @@ export function contact(b,old,a,c,dt,s,inflate=0,accel=0){
 }
 // Inverse flight using the same drag, lift and spin decay as live play.
 const f=state()
-export function aim(p,x,z,w,speed){
+export function aim(p,x,z,w,speed,{H,NET}=standard){
  let dur=clamp(Math.hypot(z-p.z,x-p.x)/speed,.15,.84),vx,vy,vz
  for(let i=0;i<6;i++){
   let netHeight=5
@@ -117,17 +120,18 @@ export function aim(p,x,z,w,speed){
  }
  return new V(vx,vy,vz)
 }
-export function serveShot(p,sign,x,spin=0,pace=0){
+export function serveShot(p,sign,x,spin=0,pace=0,court=standard){
+ const {H,NET,scale}=court
  const w=new V(sign*(12+pace*28),spin,0)
  const v=new V(),b=state()
  let best=Infinity
  // Search the first bounce distance. The ball still has to clear the net after losing speed.
  for(let m=0;m<=24;m++){
-  const z=-sign*(1.29-m*.032)
-  const fraction=(z-p.z)/(sign*.78-p.z)
-  const vx=(x-p.x)/(sign*.78-p.z)*sign
+  const z=-sign*(1.29-m*.032)*scale
+  const fraction=(z-p.z)/(sign*.78*scale-p.z)
+  const vx=(x-p.x)/(sign*.78*scale-p.z)*sign
   const speed=(5.65+pace*1.35)*Math.hypot(1,vx)
-  const trial=aim(p,p.x+(x-p.x)*fraction-.036*sign*spin/45,z,w,speed)
+  const trial=aim(p,p.x+(x-p.x)*fraction-.036*sign*spin/45,z,w,speed,court)
   b.p.copy(p);b.v.copy(trial);b.w.copy(w)
   let n=0,h=0
   for(let i=0;i<510;i++){
@@ -135,20 +139,21 @@ export function serveShot(p,sign,x,spin=0,pace=0){
    if(z0*b.p.z<=0)h=b.p.y
    if(b.p.y<=H&&b.v.y<0){
     if(++n===2)break
-    table(b)
+    table(b,court)
    }
   }
-  const error=Math.abs(b.p.z*sign-(.68+pace*.34))+Math.abs(b.p.x-x)+Math.max(0,NET+.055-h)*32+(h>NET+.22?.6:0)
+  const error=Math.abs(b.p.z*sign-(.68+pace*.34)*scale)+Math.abs(b.p.x-x)+Math.max(0,NET+.055-h)*32+(h>NET+.22?.6:0)
   if(error<best){best=error;v.copy(trial)}
  }
  return {v,w}
 }
-export function predict(ball,serve,depth=1.44,adaptShort=false){
+export function predict(ball,serve,depth=1.44,adaptShort=false,court=standard){
+ const {dy,dz,bladeZ,bladeY}=court
  const b=state();for(const k of ['p','v','w'])b[k].copy(ball[k])
  let n=serve?-1:0, best=null
  for(let i=1;i<650;i++){
   const z=b.p.z;fly(b,STEP)
-  const e=surface(b,z)
+  const e=surface(b,z,court)
   if(e==='dead')break
   if(e==='table'){
    if((n<0&&b.p.z<0)||(n===0&&b.p.z>0)||n>0)break
@@ -156,13 +161,13 @@ export function predict(ball,serve,depth=1.44,adaptShort=false){
    // A short first bounce calls the defender forward. Keep the blade
    // above the table and leave the original deep interception for drives.
    if(adaptShort&&n===1&&b.p.z>-.62&&Math.abs(b.v.z)<5.1)
-    depth=Math.min(depth,1.09+Math.max(0,-b.p.z-.29)*.75)
+    depth=Math.min(depth,1.09+dz+Math.max(0,-b.p.z-.29)*.75)
   }
   // A low return over the table needs enough clearance for the blade.
   // Keep sampling a deep bounce until the face can meet the rising ball.
-  if(n===1&&b.v.z<0&&b.p.z<-.7&&(b.p.z<=-BLADE_EDGE_Z||b.p.y>=BLADE_MIN_Y)){
-   if(!best||Math.abs(b.p.z+depth)+Math.max(0,.936-b.p.y)*2<best.err)
-    best={p:b.p.clone(),time:i*STEP,err:Math.abs(b.p.z+depth)+Math.max(0,.936-b.p.y)*2}
+  if(n===1&&b.v.z<0&&b.p.z<-.7-dz&&(b.p.z<=-bladeZ||b.p.y>=bladeY)){
+   if(!best||Math.abs(b.p.z+depth)+Math.max(0,.936+dy-b.p.y)*2<best.err)
+    best={p:b.p.clone(),time:i*STEP,err:Math.abs(b.p.z+depth)+Math.max(0,.936+dy-b.p.y)*2}
    if(b.p.z< -depth-.23)break
   }
  }

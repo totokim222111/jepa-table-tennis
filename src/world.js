@@ -3,7 +3,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {landscapes} from './scenery.js'
 import {cats} from './cats.js'
-import {H} from './physics.js'
+import {standard,batScale} from './dimensions.js'
 export function canvas(w,h,fn){
  const c=document.createElement('canvas');c.width=w;c.height=h
  if(fn)fn(c.getContext('2d'),w,h)
@@ -25,7 +25,9 @@ export function plane(parent,m,x,y,z,w,h,rx=0,ry=0){
  const o=mesh(parent,new T.PlaneGeometry(w,h),m,x,y,z)
  o.rotation.set(rx,ry,0);return o
 }
-function merge(from,to){
+function merge(from,to,tableStart=Infinity){
+ const adjustable=[]
+ let index=0
  const mats=new Map(),solid=new T.MeshBasicMaterial({vertexColors:true})
  for(const o of from.children){
   o.updateMatrix()
@@ -38,9 +40,32 @@ function merge(from,to){
    o.material=solid
   }
   if(!mats.has(o.material))mats.set(o.material,[])
+  if(index++>=tableStart)geo.userData.table=true
   mats.get(o.material).push(geo)
  }
- for(const [m,gs] of mats)mesh(to,mergeGeometries(gs),m)
+ for(const [m,gs] of mats){
+  const geometry=mergeGeometries(gs)
+  mesh(to,geometry,m)
+  const first=gs.findIndex(part=>part.userData.table)
+  if(first<0)continue
+  // Table parts are appended last in each material batch. Keep a pristine
+  // copy of just those vertices so resizing never adds draws or accumulates drift.
+  const offset=gs.slice(0,first).reduce((n,g)=>n+g.attributes.position.array.length,0)
+  adjustable.push({geometry,offset,base:geometry.attributes.position.array.slice(offset)})
+ }
+ return ({scale,dy})=>{
+  for(const {geometry,base,offset} of adjustable){
+   const attr=geometry.attributes.position
+   for(let i=0;i<base.length;i+=3){
+    const y=base[i+1],j=offset+i
+    attr.array[j]=base[i]*scale
+    attr.array[j+1]=y+dy*Math.min(1,y/.61)
+    attr.array[j+2]=base[i+2]*scale
+   }
+   attr.needsUpdate=true;geometry.computeBoundingSphere()
+   if(geometry.boundingBox)geometry.computeBoundingBox()
+  }
+ }
 }
 function reflection(renderer){
  const stage=new T.Scene()
@@ -303,6 +328,7 @@ export function world(scene,renderer,flat){
   }
  }
  // Table top, line widths, net and legs share the collision frame.
+ const tableStart=geo.children.length
  const top=canvas(1024,2048,(g,w,h)=>{
   const base=g.createRadialGradient(422,945,205,512,1024,1220)
   base.addColorStop(0,'#0862ad');base.addColorStop(.64,'#084b96');base.addColorStop(1,'#092e70')
@@ -364,7 +390,8 @@ export function world(scene,renderer,flat){
  })
  plane(geo,basic(0xf4fdff,{map:net,transparent:true,side:T.DoubleSide,depthWrite:false}),0,.833,0,1.68,.148)
  box(lamp,0,.906,0,1.685,.013,.008)
- merge(geo,scene)
+ const resizeTable=merge(geo,scene,tableStart)
+ let placed=standard
  const venue=landscapes(scene,original,key,rim,mat,navy)
  const pets=cats(scene,shade)
  const ball=mesh(scene,new T.SphereGeometry(.02,18,12),paint(0xffeee0,.42,0,{emissive:0x695648}))
@@ -399,8 +426,8 @@ export function world(scene,renderer,flat){
   cue.visible=!!(!hidden&&e?.guided&&g.phase!=='review'&&!e.hit&&g.phase!=='done'&&g.rally<=1)
   if(!cue.visible)return
   const down=e.lifted&&g.rally===1&&g.ball.p.z>.16
-  const goalY=down?(g.desktop?.875:.91):e.height
-  const goalZ=down?(g.desktop?1.49:1.4):1.34
+  const goalY=down?(g.desktop?.875:.91)+g.court.dy:e.height
+  const goalZ=(down?(g.desktop?1.49:1.4):1.34)+g.court.dz
   const {p,v}=g.ball
   const aimX=p.x+v.x*Math.max(0,(goalZ-p.z)/Math.max(v.z,.5))
   cue.position.set(down?aimX:.115*g.s.hand,goalY,goalZ)
@@ -413,24 +440,30 @@ export function world(scene,renderer,flat){
  },impact(p,isMine){
   fx.position.copy(p);life=.15;bursts.material.color.setHex(isMine?0xffdb26:0x76e6ff)
  },update(g,dt,panel){
+  const court=g.court??standard,{H,W,L,top}=court
+  if(placed!==court){
+   if(placed.scale!==court.scale||placed.top!==top)resizeTable(court)
+   placed=court
+  }
   ball.position.copy(g.ball.p)
   ball.visible=!panel&&g.phase!=='break'&&!(g.phase==='ready'&&g.manual&&!g.server&&!g.hand.held)
   pets.update(g,dt,panel,ball)
   const {x,y,z}=g.ball.p
-  shadowBall.visible=g.phase!=='break'&&ball.visible&&Math.abs(x)<.766&&Math.abs(z)<1.37&&y>H-.02
-  shadowBall.position.set(x,.762,z);shadowBall.scale.setScalar(1+Math.abs(y-H)*1.65)
+  shadowBall.visible=g.phase!=='break'&&ball.visible&&Math.abs(x)<W&&Math.abs(z)<L&&y>H-.02
+  shadowBall.position.set(x,top+.002,z);shadowBall.scale.setScalar(1+Math.abs(y-H)*1.65)
   const f=panel?null:g.feet
-  const home=panel?-1.82:g.aiZ??-1.93
+  const home=panel?-1.82-court.dz:g.aiZ??-1.93
   contactPatch(0,panel?0:g.aiX,home+.055,.1,1.28,.72)
   for(let k=0;k<2;k++){
    const step=f?.[k],fade=step?1-.62*step.lift/.078:1
    contactPatch(1+k,step?.x??(k?.16:-.16),(step?.z??home)+.036,step?.yaw??0,.28*fade,.46*fade)
   }
   foot.instanceMatrix.needsUpdate=true
-  player.scale.set((g.s.batSize??100)*.01,(g.s.batSize??100)*.01,1)
+  const size=batScale(g.s)
+  player.scale.set(size,size,1)
   player.setSheets(g.s.fh?.[0],g.s.bh?.[0])
   other.setSheets(g.s.player===1?3:1,g.s.player===2?4:0)
-  target.visible=g.arc&&!panel;target.position.copy(g.target||g.ball.p);target.position.y=.763
+  target.visible=g.arc&&!panel;target.position.copy(g.target||g.ball.p);target.position.y=top+.003
   target.scale.setScalar(1+.045*Math.sin(g.clock*5))
   life-=dt;fx.visible=life>0&&!panel;sparks.visible=g.arc;sparks.material.opacity=life/.15;fx.scale.setScalar(.03+(.15-life)*.91);bursts.material.opacity=life/.15
   trail.visible=ball.visible&&g.arc&&g.phase==='play'

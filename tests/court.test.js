@@ -8,18 +8,22 @@ import {looseBall,rollLoose} from '../src/cats.js'
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 const axis=new V(0,1,0)
 test('nonzero tracking origin, yaw, and scale all place the end line directly ahead',()=>{
- for(const size of [90,100,120])for(const yaw of [0,1.28,-2.84]){
-  const rig=new Group(),anchor=new CourtAnchor(rig,{...preset(),worldSize:size})
+ for(const size of [85,100,130])for(const yaw of [0,1.28,-2.84]){
+  const rig=new Group(),anchor=new CourtAnchor(rig,{...preset(),tableSize:size})
   const point=new V(1.31,1.66,-2.31),q=new Quaternion().setFromAxisAngle(axis,yaw)
   anchor.requested=true;anchor.place(point,q,true)
   const viewer=point.clone().applyMatrix4(rig.matrixWorld)
-  near(viewer.x,0);near(viewer.z-L,.42)
+  near(viewer.x,0);near(viewer.z-L*size/100,.42);near(viewer.y,1.66);near(rig.scale.x,1)
   near(new V(0,0,-1).applyQuaternion(q).applyQuaternion(rig.quaternion).z,-1)
   const baseline=rig.matrixWorld.clone()
   point.x+=.3
   for(let i=0;i<120;i++)anchor.place(point,q,false)
   assert.ok(rig.matrixWorld.equals(baseline))
   const before=point.clone().applyMatrix4(rig.matrixWorld)
+  anchor.shiftEndLine(.137)
+  before.z+=.137
+  near(before.distanceTo(anchor.previous),0)
+  near(point.clone().applyMatrix4(rig.matrixWorld).distanceTo(before),0)
   anchor.reset();anchor.place(new V(0,1.61,0),new Quaternion(),false)
   near(before.distanceTo(anchor.previous),0)
  }
@@ -76,8 +80,10 @@ test('sponge bounce, acceleration, pips and hit area are physically separate',()
  assert.ok(testShot(0,{acceleration:140},4).speed>testShot(0,{acceleration:70},4).speed)
  assert.ok(testShot(4,{},3).spin>testShot(3,{},3).spin)
  assert.ok(testShot(3,{},3).spin>testShot(2,{},3).spin)
- assert.equal(testShot(1,{},0,.093).hit,undefined)
- assert.ok(testShot(1,{batSize:120},0,.093).hit)
+ assert.equal(testShot(1,{batSize:100},0,.093).hit,undefined)
+ assert.ok(testShot(1,{},0,.093).hit)
+ assert.equal(testShot(1,{batSize:120},0,.103).hit,undefined)
+ assert.ok(testShot(1,{batSize:125},0,.103).hit)
  const b=state();b.p.y=H+.30
  let apex=0
  for(let i=0;i<200;i++){
