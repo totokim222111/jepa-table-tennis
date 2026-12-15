@@ -33,7 +33,7 @@
     "file": "LICENSES.txt",
     "status": 200,
     "match": true,
-    "size": 29978
+    "size": 30492
   },
   {
     "file": "opening.mp4",
@@ -54,16 +54,16 @@
     "size": 287056
   },
   {
-    "file": "assets/index-C5fGqHok.js",
-    "status": 200,
-    "match": true,
-    "size": 762703
-  },
-  {
     "file": "assets/index-CjOQ5OGQ.css",
     "status": 200,
     "match": true,
     "size": 83932
+  },
+  {
+    "file": "assets/index-D38Zs3fV.js",
+    "status": 200,
+    "match": true,
+    "size": 780602
   },
   {
     "file": "assets/noto-sans-kr-0-wght-normal-zaHw9jyX.woff2",
@@ -874,6 +874,36 @@
     "status": 200,
     "match": true,
     "size": 238672
+  },
+  {
+    "file": "scenic/port0.webp",
+    "status": 200,
+    "match": true,
+    "size": 209880
+  },
+  {
+    "file": "scenic/port1.webp",
+    "status": 200,
+    "match": true,
+    "size": 185706
+  },
+  {
+    "file": "scenic/sky.webp",
+    "status": 200,
+    "match": true,
+    "size": 200380
+  },
+  {
+    "file": "scenic/snow0.webp",
+    "status": 200,
+    "match": true,
+    "size": 202078
+  },
+  {
+    "file": "scenic/snow1.webp",
+    "status": 200,
+    "match": true,
+    "size": 255304
   },
   {
     "file": "voice/chatjip-breath.ogg",

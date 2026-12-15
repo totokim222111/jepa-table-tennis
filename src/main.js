@@ -386,9 +386,11 @@ resize()
 // Keep the first upload of skinning buffers, morph textures and effect shaders outside immersive play.
 const ready=load()
 async function warmTitle(){
- await arena.pets.ready
- const roster=await Promise.all([0,1,2].map(i=>rival.prefetch(i).catch(()=>null)))
- await ready
+ const [roster]=await Promise.all([
+  Promise.all([0,1,2].map(i=>rival.prefetch(i).catch(()=>null))),
+  arena.pets.ready,arena.venue.ready,ready
+ ])
+ arena.venue(s.arena)
  if(started||busy||renderer.xr.isPresenting)return
  if(vr){
   ui.page=memory.vr?'lobby':'starter'

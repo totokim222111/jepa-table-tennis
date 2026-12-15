@@ -1,0 +1,147 @@
+{
+  "index": 2,
+  "report": [
+    {
+      "id": 1,
+      "name": "play",
+      "calls": 49,
+      "tris": 108022,
+      "unlit": 13,
+      "shader": 2,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 86
+    },
+    {
+      "id": 1,
+      "name": "front",
+      "calls": 49,
+      "tris": 108022,
+      "unlit": 13,
+      "shader": 2,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 86
+    },
+    {
+      "id": 1,
+      "name": "side",
+      "calls": 44,
+      "tris": 107870,
+      "unlit": 13,
+      "shader": 2,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 86
+    },
+    {
+      "id": 2,
+      "name": "play",
+      "calls": 49,
+      "tris": 132420,
+      "unlit": 13,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 95
+    },
+    {
+      "id": 2,
+      "name": "front",
+      "calls": 49,
+      "tris": 132420,
+      "unlit": 13,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 95
+    },
+    {
+      "id": 2,
+      "name": "side",
+      "calls": 44,
+      "tris": 132268,
+      "unlit": 13,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 95
+    },
+    {
+      "id": 0,
+      "name": "play",
+      "calls": 46,
+      "tris": 102078,
+      "unlit": 12,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 95
+    },
+    {
+      "id": 0,
+      "name": "front",
+      "calls": 46,
+      "tris": 102078,
+      "unlit": 12,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 95
+    },
+    {
+      "id": 0,
+      "name": "side",
+      "calls": 41,
+      "tris": 101926,
+      "unlit": 12,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 95
+    },
+    {
+      "id": 1,
+      "name": "xr",
+      "frames": 112,
+      "over50": 0,
+      "p95": 31.69999998807907,
+      "calls": 98,
+      "tris": 219880,
+      "avg": 31.246428571375354,
+      "peak": 34.19999998807907
+    },
+    {
+      "id": 2,
+      "name": "xr",
+      "frames": 112,
+      "over50": 0,
+      "p95": 31.69999998807907,
+      "calls": 98,
+      "tris": 268676,
+      "avg": 31.25178571444537,
+      "peak": 31.80000001192093
+    },
+    {
+      "id": 0,
+      "name": "xr",
+      "frames": 112,
+      "over50": 0,
+      "p95": 32.099999994039536,
+      "calls": 90,
+      "tris": 207988,
+      "avg": 31.26160714269749,
+      "peak": 32.79999998211861
+    }
+  ],
+  "errors": []
+}

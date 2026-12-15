@@ -2,6 +2,7 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {landscapes} from './scenery.js'
+import {landscapes as classic} from './classic-scenery.js'
 import {cats} from './cats.js'
 import {standard,batScale} from './dimensions.js'
 export function canvas(w,h,fn){
@@ -25,11 +26,11 @@ export function plane(parent,m,x,y,z,w,h,rx=0,ry=0){
  const o=mesh(parent,new T.PlaneGeometry(w,h),m,x,y,z)
  o.rotation.set(rx,ry,0);return o
 }
-function merge(from,to,tableStart=Infinity){
+function merge(from,to,tableStart=Infinity,hall=null,ranges=[]){
  const adjustable=[]
  let index=0
  const mats=new Map(),solid=new T.MeshBasicMaterial({vertexColors:true})
- for(const o of from.children){
+ for(const o of hall?from.children.concat(hall.children):from.children){
   o.updateMatrix()
   const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry
   geo.applyMatrix4(o.matrix)
@@ -40,18 +41,24 @@ function merge(from,to,tableStart=Infinity){
    o.material=solid
   }
   if(!mats.has(o.material))mats.set(o.material,[])
-  if(index++>=tableStart)geo.userData.table=true
+  if(index>=from.children.length)geo.userData.roof=true
+  else if(index>=tableStart)geo.userData.table=true
+  index++
   mats.get(o.material).push(geo)
  }
  for(const [m,gs] of mats){
   const geometry=mergeGeometries(gs)
-  mesh(to,geometry,m)
+  const batch=mesh(to,geometry,m)
+  // Shared surfaces, adjustable table, then rooftop-only architecture.
+  // Switching courts changes the draw range without splitting materials.
+  const roof=gs.findIndex(part=>part.userData.roof)
+  const end=roof<0?geometry.attributes.position.count:gs.slice(0,roof).reduce((n,g)=>n+g.attributes.position.count,0)
+  if(roof>=0)ranges.push({batch,end})
   const first=gs.findIndex(part=>part.userData.table)
   if(first<0)continue
-  // Table parts are appended last in each material batch. Keep a pristine
-  // copy of just those vertices so resizing never adds draws or accumulates drift.
+  // Keep the roof outside the mutable range when changing the table scale.
   const offset=gs.slice(0,first).reduce((n,g)=>n+g.attributes.position.array.length,0)
-  adjustable.push({geometry,offset,base:geometry.attributes.position.array.slice(offset)})
+  adjustable.push({geometry,offset,base:geometry.attributes.position.array.slice(offset,end*3)})
  }
  return ({scale,dy})=>{
   for(const {geometry,base,offset} of adjustable){
@@ -142,7 +149,8 @@ export function world(scene,renderer,flat){
  scene.add(new T.HemisphereLight(0xfff7ff,0xadabc8,1.69))
  const key=new T.DirectionalLight(0xffeed9,2.17);key.position.set(-4,7,3);scene.add(key)
  const rim=new T.DirectionalLight(0xff9964,1.48);rim.position.set(-5,2,-6);scene.add(rim)
- const geo=new T.Group()
+ const core=new T.Group(),hall=new T.Group(),classicMode=new URLSearchParams(location.search).get('sky')==='old'
+ let geo=core
  const box=(...a)=>block(geo,...a)
  const navy=paint(0x10213a,.37,.28),steel=paint(0xb7c1d7,.3,.91),blue=paint(0x1746a5,.55),amber=basic(0xffc246),lamp=basic(0xfff9db),led=basic(0x68deff)
  const original=new T.Group()
@@ -189,7 +197,8 @@ export function world(scene,renderer,flat){
   }
  })
  grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.repeat.set(4,4)
- plane(geo,paint(0xe6c1ab,.46,.08,{map:grain}),0,0,0,15,15,down)
+ const wood=paint(0xe6c1ab,.46,.08,{map:grain})
+ plane(geo,wood,0,0,0,15,15,down)
  const floor=canvas(1024,1024,(g,w,h)=>{
   g.fillStyle='#234c80';g.fillRect(0,0,w,h)
   const glow=g.createRadialGradient(512,512,60,512,512,670);glow.addColorStop(0,'#247ac5');glow.addColorStop(.61,'#184591');glow.addColorStop(1,'#0a133b')
@@ -217,6 +226,7 @@ export function world(scene,renderer,flat){
   oval.rotation.set(down,yaw,0,'YXZ');oval.scale.set(w,h,1)
   oval.updateMatrix();foot.setMatrixAt(i,oval.matrix)
  }
+ if(!classicMode)geo=hall
  // Open training pavilion with a wraparound glass rail and roof trusses.
  const board=canvas(1024,192,(g,w,h)=>{
   g.fillStyle='#0b2051';g.fillRect(0,0,w,h)
@@ -294,6 +304,7 @@ export function world(scene,renderer,flat){
   box(steel,0,3.934,z,12,.04,.19)
   for(let x of [-3,0,3])box(lamp,x,3.91,z,2.63,.03,.125)
  }
+ geo=core
  // Suspended score housing, side slats and markers use the stadium batches.
  function fixture(mat,x,y,z,w,h,d){
   box(mat,-1.46+x*Math.cos(.28)+z*Math.sin(.28),1.52+y,-1.56-x*Math.sin(.28)+z*Math.cos(.28),w,h,d).rotation.y=.28
@@ -308,6 +319,7 @@ export function world(scene,renderer,flat){
   fixture(steel,0,.283*j,-.028,1.221,.013,.064)
   fixture(navy,.482*j,.742,-.061,.044,.024,.038)
  }
+ if(!classicMode)geo=hall
  for(const side of [-1,1]){
   for(let k=-5;k<=5;k++){
    const x=.925*k
@@ -327,6 +339,7 @@ export function world(scene,renderer,flat){
    }
   }
  }
+ geo=core
  // Table top, line widths, net and legs share the collision frame.
  const tableStart=geo.children.length
  const top=canvas(1024,2048,(g,w,h)=>{
@@ -390,9 +403,21 @@ export function world(scene,renderer,flat){
  })
  plane(geo,basic(0xf4fdff,{map:net,transparent:true,side:T.DoubleSide,depthWrite:false}),0,.833,0,1.68,.148)
  box(lamp,0,.906,0,1.685,.013,.008)
- const resizeTable=merge(geo,scene,tableStart)
+ const ranges=[],resizeTable=merge(geo,scene,tableStart,hall,ranges)
  let placed=standard
- const venue=landscapes(scene,original,key,rim,mat,navy)
+ // Trim the boards to the balcony edge on the two open-air courts.
+ const boards=scene.children.find(o=>o.material===wood)
+ const switchVenue=classicMode?classic(scene,original,key,rim,mat,navy):landscapes(scene,original,key,rim,mat,wood,renderer)
+ const venue=i=>{
+  if(switchVenue.available?.(i)===false)i=0
+  for(const {batch,end} of ranges){
+   batch.visible=i===0||end>0
+   batch.geometry.setDrawRange(0,i===0?Infinity:end)
+  }
+  if(!classicMode)boards.scale.set(i===0?1:.733,1,i===0?1:.733)
+  switchVenue(i)
+ }
+ venue.tick=switchVenue.tick;venue.ready=switchVenue.ready
  const pets=cats(scene,shade)
  const ball=mesh(scene,new T.SphereGeometry(.02,18,12),paint(0xffeee0,.42,0,{emissive:0x695648}))
  mesh(ball,new T.SphereGeometry(.0214,14,10),basic(0x923818,{side:T.BackSide}))
@@ -440,6 +465,7 @@ export function world(scene,renderer,flat){
  },impact(p,isMine){
   fx.position.copy(p);life=.15;bursts.material.color.setHex(isMine?0xffdb26:0x76e6ff)
  },update(g,dt,panel){
+  venue.tick?.(dt)
   const court=g.court??standard,{H,W,L,top}=court
   if(placed!==court){
    if(placed.scale!==court.scale||placed.top!==top)resizeTable(court)

@@ -1,0 +1,138 @@
+{
+  "index": 0,
+  "report": [
+    {
+      "id": 1,
+      "name": "play",
+      "calls": 44,
+      "tris": 91607,
+      "unlit": 13,
+      "shader": 2,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 82
+    },
+    {
+      "id": 1,
+      "name": "front",
+      "calls": 44,
+      "tris": 91607,
+      "unlit": 13,
+      "shader": 2,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 82
+    },
+    {
+      "id": 1,
+      "name": "side",
+      "calls": 37,
+      "tris": 88891,
+      "unlit": 13,
+      "shader": 2,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 82
+    },
+    {
+      "id": 2,
+      "name": "play",
+      "calls": 44,
+      "tris": 116005,
+      "unlit": 13,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 91
+    },
+    {
+      "id": 2,
+      "name": "front",
+      "calls": 44,
+      "tris": 116005,
+      "unlit": 13,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 91
+    },
+    {
+      "id": 2,
+      "name": "side",
+      "calls": 37,
+      "tris": 113289,
+      "unlit": 13,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 91
+    },
+    {
+      "id": 0,
+      "name": "play",
+      "calls": 41,
+      "tris": 85663,
+      "unlit": 12,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 91
+    },
+    {
+      "id": 0,
+      "name": "front",
+      "calls": 41,
+      "tris": 85663,
+      "unlit": 12,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 91
+    },
+    {
+      "id": 0,
+      "name": "side",
+      "calls": 34,
+      "tris": 82947,
+      "unlit": 12,
+      "shader": 1,
+      "env": 10,
+      "normal": 0,
+      "ao": 0,
+      "mapsMB": 91
+    },
+    {
+      "id": 1,
+      "name": "xr",
+      "calls": 88,
+      "tris": 187050,
+      "avg": 31.24285714328289,
+      "peak": 39.599999994039536
+    },
+    {
+      "id": 2,
+      "name": "xr",
+      "calls": 88,
+      "tris": 235846,
+      "avg": 32.00238095223904,
+      "peak": 62.400000005960464
+    },
+    {
+      "id": 0,
+      "name": "xr",
+      "calls": 82,
+      "tris": 175162,
+      "avg": 31.25,
+      "peak": 32.400000005960464
+    }
+  ],
+  "errors": []
+}

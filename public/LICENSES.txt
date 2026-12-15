@@ -571,6 +571,15 @@ Court cats | Quaternius, Cat (2023) & Cat (2022), CC0 1.0
 https://poly.pizza/m/qKICY6xla2
 https://poly.pizza/m/2f54vbV0In
 https://creativecommons.org/publicdomain/zero/1.0/
+Alpine mountain panorama | scenic/snow0.webp
+Elevation tiles © Mapzen, OpenStreetMap, and others. Zermatt area, Switzerland.
+Europe terrain data produced using Copernicus data and information funded by the
+European Union - EU-DEM layers. Global SRTM and GMTED2010 from the USGS.
+The panorama adds procedural rock detail, lighting, snow and altered foreground elevations.
+https://registry.opendata.aws/terrain-tiles/
+https://www.mapzen.com/rights/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
 Opening motion | three MM Video shots, Korean Drama 3 dubbing and an original WebGL end title.
 Earth coastlines | Natural Earth, world-atlas 2.0.2
 https://github.com/topojson/world-atlas
