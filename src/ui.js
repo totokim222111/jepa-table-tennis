@@ -243,11 +243,16 @@ export class Panels{
     button(508,574,446,71,this.askErase?'이 기록 지우기':'기록 삭제',go('eraseSlot'))
    }
    footer('돌아가기',back);primary(k?'플레이어 '+k+' 사용':'이번 경기만 사용',go('setSlot'))
+  }else if(p==='pause'&&this.interrupted){
+   label(game.score.join('   :   '),500,255,105,yellow,'center',true)
+   label('VR에서 나와 경기를 멈췄어요.',500,410,38,white,'center')
+   label(this.returnError||'같은 탭에서 VR로 돌아가면 이어서 할 수 있어요.',500,506,30,mint,'center')
+   footer('경기 종료',go('endMatch'));primary('VR 메뉴로 복귀',go('resume'))
   }else if(p==='pause'){
    label(game.score.join('     :     '),500,220,97,yellow,'center',true)
    for(const [i,n] of ['라켓 맞춤','라켓 공방','환경 설정','탁구대 정렬'].entries())button(46+i%2*464,342+Math.floor(i/2)*103,444,86,n,go(['fit','gear','settings','center'][i]))
    if(this.bench)this.bench.forEach((line,i)=>label(line,500,576+i*43,25,muted,'center'))
-   else label(this.xr?'B / Y 로 재개  ·  추적이 끊기면 다시 연결하세요.':'마우스나 터치로 이동  ·  클릭으로 스윙',500,602,29,muted,'center')
+   else label(this.xr?'왼쪽 메뉴  ·  Y / B 로 일시 정지와 재개':'마우스나 터치로 이동  ·  클릭으로 스윙',500,602,29,muted,'center')
    footer('대전 선택으로',go('lobby'));primary('계속하기',go('resume'))
   }else if(p==='result'){
    label(game.tutorial?'첫 세트 완료':game.score[0]>game.score[1]?'승리!':'패배',500,192,68,yellow,'center',true)

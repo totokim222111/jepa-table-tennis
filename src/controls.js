@@ -33,6 +33,14 @@ export function mousePose(pose,hand,swing,exercise){
  pose.p.y+=swing*.05
  pose.q.setFromEuler(e.set(.09-.13*swing-.52*Math.min(1,lift*4),-.16*pose.p.x,.6*hand))
 }
+// Touch v3 / Touch Plus expose the left menu at 7 when the runtime
+// permits it. Index 6 is thumb rest and 7 on Touch Pro is stylus pressure.
+export function leftMenu(source){
+ if(source?.handedness!=='left'||!source.gamepad?.buttons?.[7]?.pressed)return false
+ const profiles=source.profiles
+ return !!profiles&&!profiles.includes('meta-quest-touch-pro')&&
+  (profiles.includes('oculus-touch-v3')||profiles.includes('meta-quest-touch-plus'))
+}
 export class Input{
  constructor(renderer,rig,camera,s,ui,act){
   Object.assign(this,{renderer,rig,camera,s,ui,act})
@@ -40,7 +48,7 @@ export class Input{
   this.hands=[];this.current=pose();this.raw=pose();this.frozen=pose()
   this.ray=new T.Raycaster();this.ndc=new T.Vector2(0,-.32)
   this.mousePlane=new T.Plane(new T.Vector3(0,0,1),-1.49)
-  this.swing=1;this.key=false;this.tracking=false
+  this.swing=1;this.key=false;this.menuKey=false;this.tracking=false
   for(let i=0;i<2;i++){
    const pointer=renderer.xr.getController(i),grip=renderer.xr.getControllerGrip(i)
    rig.add(pointer,grip)
@@ -132,7 +140,7 @@ export class Input{
   const main=this.s.hand>0?'right':'left'
   this.main=this.hands.find(h=>h.source?.handedness===main)
   this.free=this.hands.find(h=>h.source&&h!==this.main&&h.grip.visible)
-  let hot=-1,pressed=false
+  let hot=-1,pressed=false,menu=false
   u.panel.updateMatrixWorld(true)
   for(const h of this.hands){
    const {pointer,grip,beam,dot,source}=h
@@ -140,6 +148,7 @@ export class Input{
    if(!source)continue
    if(grip.visible){grip.getWorldPosition(h.pose.p);grip.getWorldQuaternion(h.pose.q)}
    pressed||=!!source.gamepad?.buttons?.[5]?.pressed
+   menu||=leftMenu(source)
    if(u.page&&pointer.visible&&h!==this.hold){
     this.ray.setFromXRController(pointer)
     const hit=this.ray.intersectObject(u.panel)[0]
@@ -151,8 +160,11 @@ export class Input{
     beam.visible=true;dot.visible=!!hit
    }
   }
-  if(pressed&&!this.key)this.act(u.page?'back':'pause')
-  this.key=pressed
+  if(menu&&!this.menuKey){
+   if(!u.page)this.act('pause')
+   else if(u.page==='pause')this.act('resume')
+  }else if(pressed&&!this.key)this.act(u.page?'back':'pause')
+  this.key=pressed;this.menuKey=menu
   if(u.page&&u.hover(hot))this.buzz(.1,10,this.hands.find(h=>h.index===hot))
   this.tracking=!!this.main?.grip.visible
   if(this.tracking){

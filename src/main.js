@@ -281,7 +281,13 @@ function act(a){
    else{started=false;title.hidden=false;show('');pause.hidden=true}
    break
   case 'pause':paused=true;sound.muteVoice();show(a);break
-  case 'resume':paused=false;lost=0;show('');break
+  case 'resume':
+   if(ui.interrupted){launch();return}
+   paused=false;lost=0;show('');break
+  case 'endMatch':
+   if(!ui.interrupted||busy)return
+   ui.interrupted=false;paused=false;game.phase='idle';show('')
+   title.hidden=false;pause.hidden=true;return
   default:show(a)
  }
 }
@@ -315,27 +321,44 @@ function flatStart(playMovie=false){
 let busy=false,waitingForXR=false
 async function launch(){
  if(busy||started||waitingForXR)return
+ const returning=ui.interrupted
  busy=true;sound.open();sound.sound('tick');sound.load(s.player)
+ if(returning){ui.returnError='';ui.draw()}
  if(ui.error)load()
  try{
   if(vr||navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr')){
    const session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor','high-refresh-rate']})
    ui.xr=true;camera.position.set(0,0,0);camera.quaternion.identity();rig.position.set(0,0,game.court.L+.42+s.offset*.01)
    session.addEventListener('end',()=>{
+    // The Quest runtime may reserve Menu and end immersive mode without
+    // sending a button event. Keep the match frozen in this tab.
+    const interrupted=!!(started&&!intro&&(paused||!ui.page)&&game.phase!=='idle'&&game.phase!=='done')
     anchor.detach();rig.scale.setScalar(1);input.haptics.stop();intro?.close(true)
-    started=false;ui.xr=false;title.hidden=false;game.phase='idle';paused=false
-    rig.position.set(0,0,0);rig.rotation.set(0,0,0);show('');pause.hidden=true;sound.muteVoice()
+    started=false;ui.xr=false;ui.interrupted=paused=interrupted
+    if(!interrupted)game.phase='idle'
+    title.hidden=interrupted;rig.position.set(0,0,0);rig.rotation.set(0,0,0)
+    show(interrupted?'pause':'');pause.hidden=true;sound.muteVoice()
    })
-   session.addEventListener('visibilitychange',()=>{if(session.visibilityState!=='visible'&&!ui.page)act('pause')})
+   session.addEventListener('visibilitychange',()=>{
+    input.menuKey=true
+    if(session.visibilityState!=='visible'&&!ui.page)act('pause')
+   })
    await renderer.xr.setSession(session)
    if(session.supportedFrameRates?.includes(72))session.updateTargetFrameRate(72).catch(()=>{})
    renderer.xr.setFoveation(.55)
-   anchor.bind(renderer.xr.getReferenceSpace());ui.first=!memory.vr;opening()
+   anchor.bind(renderer.xr.getReferenceSpace())
+   if(returning){
+    started=true;title.hidden=true;ui.interrupted=false
+    input.menuKey=input.key=true
+    lost=prevTime=0;show('pause')
+   }else{ui.first=!memory.vr;opening()}
   }else{
+   if(returning)throw Error('XR unavailable')
    if(!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})
    flatStart(true)
   }
  }catch(err){
+  if(returning){ui.xr=false;ui.returnError='VR 연결을 확인하고 다시 시도해 주세요.';ui.draw();busy=false;return}
   msg.textContent='VR 연결을 확인한 다음 다시 눌러 주세요.   ·   화면으로 시작'
   msg.onclick=()=>{msg.textContent='';flatStart(true)};ui.xr=false;console.warn(err.name)
  }
