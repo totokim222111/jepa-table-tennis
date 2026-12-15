@@ -33,7 +33,7 @@
     "file": "LICENSES.txt",
     "status": 200,
     "match": true,
-    "size": 29805
+    "size": 29978
   },
   {
     "file": "opening.mp4",
@@ -54,16 +54,16 @@
     "size": 287056
   },
   {
+    "file": "assets/index-aJ-XMqHo.js",
+    "status": 200,
+    "match": true,
+    "size": 754034
+  },
+  {
     "file": "assets/index-CjOQ5OGQ.css",
     "status": 200,
     "match": true,
     "size": 83932
-  },
-  {
-    "file": "assets/index-Da62Gbww.js",
-    "status": 200,
-    "match": true,
-    "size": 722378
   },
   {
     "file": "assets/noto-sans-kr-0-wght-normal-zaHw9jyX.woff2",
@@ -864,6 +864,18 @@
     "size": 1879412
   },
   {
+    "file": "models/mochi.glb",
+    "status": 200,
+    "match": true,
+    "size": 111948
+  },
+  {
+    "file": "models/tabby.glb",
+    "status": 200,
+    "match": true,
+    "size": 238672
+  },
+  {
     "file": "voice/chatjip-breath.ogg",
     "status": 200,
     "match": true,
@@ -922,6 +934,168 @@
     "status": 200,
     "match": true,
     "size": 16237
+  },
+  {
+    "file": "voice/chatjip-say01230.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9447
+  },
+  {
+    "file": "voice/chatjip-say01232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12299
+  },
+  {
+    "file": "voice/chatjip-say01234.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10388
+  },
+  {
+    "file": "voice/chatjip-say01235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13736
+  },
+  {
+    "file": "voice/chatjip-say01236.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13981
+  },
+  {
+    "file": "voice/chatjip-say01237.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13361
+  },
+  {
+    "file": "voice/chatjip-say11230.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9336
+  },
+  {
+    "file": "voice/chatjip-say11231.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9728
+  },
+  {
+    "file": "voice/chatjip-say11232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9798
+  },
+  {
+    "file": "voice/chatjip-say11233.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11625
+  },
+  {
+    "file": "voice/chatjip-say11235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 15227
+  },
+  {
+    "file": "voice/chatjip-say11236.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11445
+  },
+  {
+    "file": "voice/chatjip-say21230.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12117
+  },
+  {
+    "file": "voice/chatjip-say21233.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12679
+  },
+  {
+    "file": "voice/chatjip-say21234.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11298
+  },
+  {
+    "file": "voice/chatjip-say21235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11818
+  },
+  {
+    "file": "voice/chatjip-say21237.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11959
+  },
+  {
+    "file": "voice/chatjip-say31232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10926
+  },
+  {
+    "file": "voice/chatjip-say31235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12790
+  },
+  {
+    "file": "voice/chatjip-say31236.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10017
+  },
+  {
+    "file": "voice/chatjip-say31237.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9299
+  },
+  {
+    "file": "voice/chatjip-say41230.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10717
+  },
+  {
+    "file": "voice/chatjip-say41231.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9767
+  },
+  {
+    "file": "voice/chatjip-say41233.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12276
+  },
+  {
+    "file": "voice/chatjip-say41235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13101
+  },
+  {
+    "file": "voice/chatjip-say41236.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13282
+  },
+  {
+    "file": "voice/chatjip-say41237.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13981
   },
   {
     "file": "voice/chatjip-serve.ogg",
@@ -987,7 +1161,7 @@
     "file": "voice/chatjip.json",
     "status": 200,
     "match": true,
-    "size": 648
+    "size": 1506
   },
   {
     "file": "voice/claude-breath.ogg",
@@ -1036,6 +1210,138 @@
     "status": 200,
     "match": true,
     "size": 16351
+  },
+  {
+    "file": "voice/claude-say04960.ogg",
+    "status": 200,
+    "match": true,
+    "size": 8862
+  },
+  {
+    "file": "voice/claude-say04962.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13492
+  },
+  {
+    "file": "voice/claude-say04963.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12276
+  },
+  {
+    "file": "voice/claude-say04964.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10634
+  },
+  {
+    "file": "voice/claude-say14960.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9456
+  },
+  {
+    "file": "voice/claude-say14962.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10317
+  },
+  {
+    "file": "voice/claude-say14964.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11206
+  },
+  {
+    "file": "voice/claude-say34960.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11427
+  },
+  {
+    "file": "voice/claude-say34962.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10394
+  },
+  {
+    "file": "voice/claude-say44962.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13554
+  },
+  {
+    "file": "voice/claude-say44964.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12638
+  },
+  {
+    "file": "voice/claude-say44966.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12659
+  },
+  {
+    "file": "voice/claude-say53720.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11870
+  },
+  {
+    "file": "voice/claude-say53721.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13616
+  },
+  {
+    "file": "voice/claude-say53724.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12072
+  },
+  {
+    "file": "voice/claude-say58251.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10900
+  },
+  {
+    "file": "voice/claude-say58252.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10576
+  },
+  {
+    "file": "voice/claude-say58255.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10250
+  },
+  {
+    "file": "voice/claude-say68253.ogg",
+    "status": 200,
+    "match": true,
+    "size": 19323
+  },
+  {
+    "file": "voice/claude-say68255.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10160
+  },
+  {
+    "file": "voice/claude-say74961.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12780
+  },
+  {
+    "file": "voice/claude-say74964.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9466
   },
   {
     "file": "voice/claude-short.ogg",
@@ -1089,7 +1395,7 @@
     "file": "voice/claude.json",
     "status": 200,
     "match": true,
-    "size": 576
+    "size": 1310
   },
   {
     "file": "voice/gemhwang-breath.ogg",
@@ -1158,6 +1464,150 @@
     "size": 12148
   },
   {
+    "file": "voice/gemhwang-say01231.ogg",
+    "status": 200,
+    "match": true,
+    "size": 15247
+  },
+  {
+    "file": "voice/gemhwang-say01232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11100
+  },
+  {
+    "file": "voice/gemhwang-say11230.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12274
+  },
+  {
+    "file": "voice/gemhwang-say11231.ogg",
+    "status": 200,
+    "match": true,
+    "size": 9923
+  },
+  {
+    "file": "voice/gemhwang-say11232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11768
+  },
+  {
+    "file": "voice/gemhwang-say11233.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10480
+  },
+  {
+    "file": "voice/gemhwang-say11234.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10850
+  },
+  {
+    "file": "voice/gemhwang-say11235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13655
+  },
+  {
+    "file": "voice/gemhwang-say11236.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11650
+  },
+  {
+    "file": "voice/gemhwang-say21234.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13687
+  },
+  {
+    "file": "voice/gemhwang-say21235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13094
+  },
+  {
+    "file": "voice/gemhwang-say31230.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10306
+  },
+  {
+    "file": "voice/gemhwang-say31231.ogg",
+    "status": 200,
+    "match": true,
+    "size": 14063
+  },
+  {
+    "file": "voice/gemhwang-say31232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10942
+  },
+  {
+    "file": "voice/gemhwang-say31233.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12161
+  },
+  {
+    "file": "voice/gemhwang-say31235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 12949
+  },
+  {
+    "file": "voice/gemhwang-say31236.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10254
+  },
+  {
+    "file": "voice/gemhwang-say31237.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10262
+  },
+  {
+    "file": "voice/gemhwang-say41231.ogg",
+    "status": 200,
+    "match": true,
+    "size": 10272
+  },
+  {
+    "file": "voice/gemhwang-say41232.ogg",
+    "status": 200,
+    "match": true,
+    "size": 11927
+  },
+  {
+    "file": "voice/gemhwang-say41233.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13016
+  },
+  {
+    "file": "voice/gemhwang-say41234.ogg",
+    "status": 200,
+    "match": true,
+    "size": 14044
+  },
+  {
+    "file": "voice/gemhwang-say41235.ogg",
+    "status": 200,
+    "match": true,
+    "size": 17462
+  },
+  {
+    "file": "voice/gemhwang-say41237.ogg",
+    "status": 200,
+    "match": true,
+    "size": 13509
+  },
+  {
     "file": "voice/gemhwang-serve.ogg",
     "status": 200,
     "match": true,
@@ -1221,6 +1671,6 @@
     "file": "voice/gemhwang.json",
     "status": 200,
     "match": true,
-    "size": 715
+    "size": 1499
   }
 ]

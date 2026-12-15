@@ -13,7 +13,7 @@ function shoe(side,s,z){
 }
 export function resetAthlete(g){
  const s=styles[g.s.player]
- g.aiX=g.server?.101:0;g.aiZ=g.server?-1.94:-s.home
+ g.aiX=g.server?(g.s.player===2?.533:.101):0;g.aiZ=g.server?-1.94:-s.home
  g.moving=g.vz=g.ax=g.az=g.brake=g.land=g.split=0
  g.feet=[shoe(-1,s,g.aiZ),shoe(1,s,g.aiZ)]
  for(const f of g.feet)f.x+=g.aiX
@@ -37,18 +37,28 @@ function advance(f,h,g){
  f.lift=f.height*Math.sin(Math.PI*f.phase)**1.3
  if(f.phase===1){g.land=Math.max(g.land,f.height*15);f.lift=0}
 }
+function stride(z,skill){
+ if(z>=0)return z
+ // A loaded leg travels a visible distance even at introductory speed.
+ const weight=clamp(-z/.026,0,1)*(1-skill)**2
+ return Math.max(-.37,z*(1.52+1.2*(1-skill))-.047*weight)
+}
 export function moveAthlete(g,h){
  const s=styles[g.s.player],p=g.plan,elapsed=g.clock-(g.stroke?.at??-10)
  const serve=g.server&&(g.phase==='ready'||g.phase==='aiToss')
  const react=p&&g.clock>=p.go,hold=(p&&!react)||elapsed<s.hold+.105
  const prep=!p&&g.side===1&&g.phase==='play'&&g.reader?.fresh(g.clock)
- const tx=serve?.101:react?p.x:p?.read?p.lead:hold?g.aiX:prep?g.reader.step:0
- const tz=serve?-1.94:react?p.z:p?.read?-s.home+p.push:hold?g.aiZ:prep?-s.home+g.reader.push:-s.home
+ // Motion gain affects the planted foot only, never the model outputs.
+ if(prep&&g.reader.push<-.006&&g.reader.confidence>0)g.loadedAt=g.clock
+ const tx=serve?(g.s.player===2?.533:.101):react?p.x:p?.read?p.lead:hold?g.aiX:prep?g.reader.step:0
+ const tz=serve?-1.94:react?p.z:p?.read?-s.home+stride(p.push,g.skill):hold?g.aiZ:prep?-s.home+stride(g.reader.push,g.skill):-s.home
  const dx=tx-g.aiX,dz=tz-g.aiZ,d=g.skill
  const accel=(12+9*d)*s.accel,speed=(1.94+1.66*d)*s.pace*(react?1:.73)
  const vx=g.moving,vz=g.vz
- g.moving=approach(vx,dx,speed,accel,h)
- g.vz=approach(vz,dz,speed*.79,accel*.83,h)
+ g.moving=approach(vx,dx,speed,accel*(p?.wrongSide&&react&&g.clock<p.go+.065?.48:1),h)
+ const planted=p?.plantTime&&react?clamp(1-(g.clock-p.go)/p.plantTime,0,1):0
+ const drive=dz>0?1-.91*planted:1
+ g.vz=approach(vz,dz,speed*.79,accel*.83*drive,h)
  g.aiX+=(vx+g.moving)*.5*h;g.aiZ+=(vz+g.vz)*.5*h
  g.ax=lerp(g.ax,(g.moving-vx)/h,h*29)
  g.az=lerp(g.az,(g.vz-vz)/h,h*29)

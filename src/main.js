@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {CourtAnchor} from './anchor.js'
 import {lesson} from './lesson.js'
 import {Intro} from './intro.js'
 import {connect,stats as readerStats} from './worker-client.js'
@@ -12,15 +13,24 @@ import {Mixer} from './sound.js'
 const query=new URLSearchParams(location.search),qa=import.meta.env.DEV||query.has('review')
 const $=x=>document.getElementById(x)
 const title=$('title'),start=$('start'),msg=$('message'),pause=$('pause'),status=$('status')
-const memory={s:preset(),skill:.31,record:0}
+const memory={s:preset(),skill:.12,record:0,courtVersion:2}
 try{
  const old=JSON.parse(localStorage.getItem('shift-2'))
- if(old){const settings=Object.assign(preset(),old.s);Object.assign(memory,old,{s:settings,skill:old.skill??.31,record:old.record||0})}
+ if(old){
+  const settings=Object.assign(preset(),old.s)
+  Object.assign(memory,old,{s:settings,skill:old.skill??.12,record:old.record||0})
+  if(old.courtVersion!==2){
+   settings.offset=0;settings.serve=1
+   memory.skill=Math.min(.12,memory.skill);memory.courtVersion=2
+   memory.vr=memory.desktop=false
+  }
+ }
 }catch{}
 const s=memory.s
 function save(){try{localStorage.setItem('shift-2',JSON.stringify(memory))}catch{}}
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(53,1,.035,90),rig=new T.Group()
 rig.add(camera);scene.add(rig)
+const anchor=new CourtAnchor(rig,s)
 const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'})
 renderer.domElement.id='game';document.body.append(renderer.domElement)
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
@@ -31,6 +41,7 @@ const sound=new Mixer(s),arena=world(scene,renderer,query.get('look')==='flat')
 const sideline=new T.PerspectiveCamera(36,1,.05,90)
 sideline.position.set(3.34,1.19,-.98)
 sideline.lookAt(0,.70,-1.76)
+arena.venue(s.arena)
 const game=new Match(s,emit),rival=new Rival(scene,arena.other,renderer,camera)
 const bench=query.get('bench')
 try{
@@ -38,7 +49,7 @@ try{
 }catch{game.reader.engine='off'}
 const ui=new Panels(scene,s,game,act),input=new Input(renderer,rig,camera,s,ui,act)
 ui.skill=memory.skill;ui.record=memory.record
-let bonus='',until=0,started=false,request=0,vr=false,waiting='',prevTime=0,t=0,pendingCenter=0,paused=false
+let bonus='',until=0,started=false,request=0,vr=false,waiting='',prevTime=0,t=0,paused=false
 let activeMax=0,activeSum=0,activeN=0,peakDraw=0,peakTri=0
 let intro=null
 let previous=pose(),lost=0,freeze=false,frames=0,lastPose=false,maxFrame=0
@@ -58,7 +69,7 @@ function resize(){
 }
 function aspect(){return camera.aspect}
 function show(p){
- if(p)input.haptics.stop()
+ if(p){input.haptics.stop();game.cancelBall()}
  if(input.hold){input.hold=null;ui.held=false}
  if(p!=='grab')ui.notice='';if(p!=='lobby')waiting=''
  if(p==='pause'&&bench){
@@ -85,6 +96,10 @@ function emit(type,d){
   if(!game.tutorial&&!s.level)memory.skill=game.skill
   ui.skill=memory.skill
   ui.record=memory.record=Math.max(memory.record,game.bonus);save();show('result');return
+ }
+ if(type==='point')arena.pets.point(game)
+ if(type==='point'&&!game.tutorial&&!game.practice&&!s.level){
+  memory.skill=ui.skill=game.skill;save()
  }
  if(type==='hit'){
   arena.impact(d.p,!d.side)
@@ -123,6 +138,18 @@ game.reader.onStorage=data=>{
 function act(a){
  if(intro){if(a==='swing'||a==='pause')intro.skip();return}
  switch(a){
+  case 'resetLevel':
+   memory.skill=ui.skill=.12
+   if(paused&&!s.level&&!game.exercise&&!game.tutorial)game.skill=.12
+   ui.draw();return
+  case 'court':
+   ui.courtFrom=ui.page
+   ui.beforeCourt={worldSize:s.worldSize,offset:s.offset}
+   show(a);return
+  case 'applyCourt':
+   if(s.worldSize!==ui.beforeCourt?.worldSize||s.offset!==ui.beforeCourt?.offset)act('center')
+   show(ui.courtFrom||'lobby');return
+  case 'venue':arena.venue(s.arena);return
   case 'profile':ui.slot=s.slot;show('profile');act('inspectSlot');return
   case 'inspectSlot':
    ui.askErase=false
@@ -139,16 +166,22 @@ function act(a){
    s.slot=ui.slot
    if(paused&&!game.exercise&&!game.tutorial){game.reader.clear();game.reader.worker?.postMessage({reset:true,slot:s.slot})}
    save();show('settings');return
-  case 'save':save();return
+  case 'save':{
+   if(ui.page==='court'&&ui.beforeCourt){
+    const {worldSize,offset}=s
+    Object.assign(s,ui.beforeCourt);save();Object.assign(s,{worldSize,offset})
+   }else save()
+   return
+  }
   case 'swap':{
    memory['grip'+(-s.hand)]={xyz:[...s.xyz],grip:s.grip}
    const old=memory['grip'+s.hand];s.xyz=old?.xyz||[0,0,0,0,0,0];s.grip=old?.grip||0;break
   }
   case 'resetGrip':s.xyz=[0,0,0,0,0,0];ui.notice='';break
   case 'resetGear':{const p=preset();s.kit=-1;s.fh=p.fh;s.bh=p.bh;s.blade=0;break}
-  case 'center':if(ui.xr)pendingCenter=2;else resize();break
+  case 'center':if(ui.xr){if(ui.page)anchor.requested=true}else resize();break
   case 'tick':sound.sound('tick');break
-  case 'load':waiting='';load();break
+  case 'load':waiting='';sound.muteVoice();load();break
   case 'lobby':if(ui.page==='anticipate'||ui.page==='compare')memory.anticipation=true;if(ui.xr)memory.vr=true;ui.first=false;waiting='';paused=false;game.phase='idle';sound.muteVoice();show(a);break
   case 'anticipate':
    ui.stage=0;ui.samples=[];paused=false;show(a);return
@@ -160,15 +193,16 @@ function act(a){
    if(ui.loading){waiting=a;show('lobby');waiting=a;return}
    if(ui.xr)memory.vr=true
    ui.first=false;paused=false;bonus='';lost=0;activeMax=activeSum=activeN=peakDraw=peakTri=0
-   game.desktop=!ui.xr
-   const eye=ui.xr?renderer.xr.getCamera().getWorldPosition(new T.Vector3()).y:1.57
+   game.desktop=!ui.xr;game.xr=ui.xr
+   const eye=ui.xr&&anchor.valid?anchor.previous.y:1.57
    game.start(a==='lesson',memory.skill,a==='tryRead'?lesson(ui.stage,eye):null)
    show('');save();break
   case 'swing':
-   if(!ui.page){game.trigger(input.free?.pose.p)}
+   if(!ui.page)game.trigger()
    break
   case 'back':
-   if(ui.page==='profile')show('settings')
+   if(ui.page==='court'){Object.assign(s,ui.beforeCourt);show(ui.courtFrom||'lobby')}
+   else if(ui.page==='profile')show('settings')
    else if(ui.page==='grab')show('fit')
    else if(ui.page==='pause')act('resume')
    else if(ui.page==='compare')act('nextRead')
@@ -185,7 +219,7 @@ function act(a){
  }
 }
 function entrance(){
- if(ui.first)show('fit')
+ if(ui.first)show('starter')
  else if(!memory.anticipation)act('anticipate')
  else show('lobby')
 }
@@ -219,9 +253,9 @@ async function launch(){
  try{
   if(vr||navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr')){
    const session=await navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor'],optionalFeatures:['bounded-floor','high-refresh-rate']})
-   ui.xr=true;camera.position.set(0,0,0);camera.quaternion.identity();rig.position.set(0,0,2.035+s.offset*.01)
+   ui.xr=true;camera.position.set(0,0,0);camera.quaternion.identity();rig.position.set(0,0,1.79+s.offset*.01)
    session.addEventListener('end',()=>{
-    input.haptics.stop();intro?.close(true)
+    anchor.detach();rig.scale.setScalar(1);input.haptics.stop();intro?.close(true)
     started=false;ui.xr=false;title.hidden=false;game.phase='idle';paused=false
     rig.position.set(0,0,0);rig.rotation.set(0,0,0);show('');pause.hidden=true;sound.muteVoice()
    })
@@ -229,7 +263,7 @@ async function launch(){
    await renderer.xr.setSession(session)
    if(session.supportedFrameRates?.includes(72))session.updateTargetFrameRate(72).catch(()=>{})
    renderer.xr.setFoveation(.55)
-   ui.first=!memory.vr;pendingCenter=3;opening()
+   anchor.bind(renderer.xr.getReferenceSpace());ui.first=!memory.vr;opening()
   }else{
    if(!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})
    flatStart(true)
@@ -262,11 +296,12 @@ resize()
 // Keep the first upload of skinning buffers, morph textures and effect shaders outside immersive play.
 const ready=load()
 async function warmTitle(){
+ await arena.pets.ready
  const roster=await Promise.all([0,1,2].map(i=>rival.prefetch(i).catch(()=>null)))
  await ready
  if(started||busy||renderer.xr.isPresenting)return
  if(vr){
-  ui.page=memory.vr?'lobby':'fit'
+  ui.page=memory.vr?'lobby':'starter'
   ui.draw(false);renderer.initTexture(ui.tex)
   ui.page='';ui.buttons=[]
  }
@@ -281,25 +316,28 @@ async function warmTitle(){
   renderer.setScissorTest(false)
   for(const o of extra)o.removeFromParent()
   for(const o of changed)o.visible=false
+  arena.venue(s.arena)
  }
 }
 warmTitle().catch(e=>console.warn(e.message)).finally(()=>{
  prepared=true;waitingForXR=false;start.disabled=false;start.querySelector('span').textContent='PRESS START'
 })
-addEventListener('pagehide',event=>{if(!event.persisted){input.haptics.stop();intro?.close(true);game.reader.worker?.terminate();rival.dispose()}})
+addEventListener('pagehide',event=>{if(!event.persisted){anchor.detach();rig.scale.setScalar(1);input.haptics.stop();intro?.close(true);game.reader.worker?.terminate();rival.dispose()}})
 const fontReady=Promise.all([document.fonts.load('400 48px "Black Han Sans"','라켓 맞춤 게임 설정 승리 지피 123'),document.fonts.load('800 32px "Noto Sans KR Variable"','라켓 맞춤 게임 설정 승리 지피 123')])
 document.fonts.addEventListener('loadingdone',()=>{ui.draw(false);ui.prev=ui.lastStatus=null})
-function frame(ms){
+function frame(ms,xrFrame){
+ if(ui.xr)anchor.sample(xrFrame,!!ui.page)
  const raw=prevTime?ms-prevTime:13.89;prevTime=ms
  if(intro){intro.render();return}
  if(!started&&frames>2&&rival.loaded===s.player&&arena.other.visible)return
  if(freeze)return
  const dt=clamp(raw*.001,.0001,.042)
  t+=dt
- if(ui.xr&&pendingCenter&&--pendingCenter===0)input.recenter()
+
  if(started){
   input.update(dt)
   if(ui.xr&&!ui.page&&!input.tracking){
+   game.cancelBall()
    lastPose=false;lost+=dt;if(lost>.31)act('pause')
   }else if(!ui.page){
    lost=0
@@ -307,6 +345,7 @@ function frame(ms){
     game.reader.clear()
     previous.p.copy(input.current.p);previous.q.copy(input.current.q);lastPose=true
    }
+   if(ui.xr&&game.hand.held&&(!input.free||raw>70))game.cancelBall()
    game.update(dt,previous,input.current,!ui.xr,input.free?.pose.p)
    previous.p.copy(input.current.p);previous.q.copy(input.current.q)
   }
@@ -342,7 +381,7 @@ function frame(ms){
 }
 renderer.setAnimationLoop(frame)
 if(qa){
- window.__qaHook={get intro(){return intro},game,ui,input,act,arena,rival,scene,camera,renderer,
+ window.__qaHook={get intro(){return intro},game,ui,input,act,arena,rival,scene,camera,renderer,anchor,rig,
   async screen(page,index=0){
    await fontReady;if(!started)flatStart()
    s.player=index;await load();show(page)
@@ -366,6 +405,7 @@ if(qa){
     p.z-=Math.min(phase,0)*4.5
    }
    arena.player.position.set(.265,1.01,1.49)
+   arena.other.visible=!!rival.root
    rival.animate(game,1.983,.016,0,false)
    ui.hud('','');arena.update(game,0,false);renderer.render(scene,camera)
   },

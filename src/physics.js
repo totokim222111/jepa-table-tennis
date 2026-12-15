@@ -6,14 +6,14 @@ export const BLADE_EDGE_Z=L+.07, BLADE_MIN_Y=H+.066
 export const rubbers=[
  ['평면 · 올라운드',.78,.86,.88,'균형 잡힌 반발과 회전'],
  ['텐션 · 드라이브',.89,1.03,1.02,'강한 반발과 전진 회전'],
- ['점착 · 루프',.71,1.24,1.12,'얇은 마찰과 강한 회전'],
- ['숏핌플 · 속공',.83,.62,.67,'낮고 빠른 블록'],
- ['롱핌플 · 변화',.61,.23,.27,'상대 회전을 살리는 수비'],
+ ['점착 · 루프',.71,1.24,1.12,'끈끈한 표면 · 얇게 긁을 때 강한 회전'],
+ ['숏핌플 · 속공',.83,.62,.67,'짧은 돌기 · 상대 회전을 덜 타고 빠른 블록'],
+ ['롱핌플 · 변화',.61,.23,.27,'긴 돌기 · 상대 회전을 남겨 변화 큰 커트'],
  ['안티 · 수비',.49,.12,.12,'회전을 덜 타는 짧은 리턴']
 ]
 export const blades=[['5겹 합판',1,1],['7겹 합판',1.055,.97],['이너 카본',1.08,1.02],['아우터 카본',1.12,.94],['수비형 우드',.91,1.04]]
 export const kits=[['올라운드',0,[0,1.9,43],[0,1.8,42]],['양면 드라이브',2,[1,2.2,49],[1,2,45]],['점착 루퍼',1,[2,2.1,52],[1,2.1,47]],['전진 속공',3,[3,1.9,44],[1,2,41]],['이질 블록',0,[1,2,44],[5,1.5,40]],['커트 수비',4,[0,1.6,43],[4,.8,38]]]
-export const preset=()=>({drill:0,kit:-1,hand:1,grip:0,xyz:[0,0,0,0,0,0],blade:0,fh:[1,2.0,45],bh:[0,1.8,42],volume:75,effects:85,slot:0,haptic:85,assist:1,level:0,player:0,mode:0,tease:true,serve:0,offset:0})
+export const preset=()=>({drill:0,kit:-1,hand:1,grip:0,xyz:[0,0,0,0,0,0],blade:0,fh:[1,2.0,45],bh:[0,1.8,42],volume:75,effects:85,slot:0,haptic:85,assist:1,level:0,player:0,mode:0,tease:true,serve:1,offset:0,worldSize:100,batSize:100,rebound:100,acceleration:100,arena:0})
 export const state=()=>({p:new V(),v:new V(),w:new V()})
 const axis=new V(),up=new V(0,1,0),normal=new V(),slip=new V(),j=new V(),rel=new V(),lever=new V()
 export function fly({p,v,w},dt){
@@ -61,7 +61,7 @@ export function mixPose(out,a,b,t){
  return out
 }
 const a1=new V(),a2=new V(),q=new Quaternion(),pv=new V(),local=new V(),arm=new V()
-export function contact(b,old,a,c,dt,s,inflate=0){
+export function contact(b,old,a,c,dt,s,inflate=0,accel=0){
  // Sweep in the blade's moving coordinate frame. The local +Z side is black.
  a1.copy(old).sub(a.p).applyQuaternion(q.copy(a.q).invert())
  a2.copy(b.p).sub(c.p).applyQuaternion(q.copy(c.q).invert())
@@ -69,22 +69,30 @@ export function contact(b,old,a,c,dt,s,inflate=0){
  if(face*a2.z>thick||face*(a2.z-a1.z)>=-1e-7)return
  const t=clamp((a1.z-face*thick)/(a1.z-a2.z),0,1)
  local.lerpVectors(a1,a2,t)
- const distance=Math.hypot(local.x/.075,local.y/.081)
- if(distance>1.145+inflate/.075)return
+ const size=clamp((s.batSize??100)*.01,.9,1.2)
+ const distance=Math.hypot(local.x/.075,local.y/.081)/size
+ if(distance>1+(.010875+inflate)/(.075*size))return
  q.slerpQuaternions(a.q,c.q,t)
  normal.set(0,0,face).applyQuaternion(q)
  lever.set(local.x,local.y,0)
  arm.copy(lever).applyQuaternion(a.q).add(a.p)
  pv.copy(lever).applyQuaternion(c.q).add(c.p).sub(arm).multiplyScalar(1/dt).clampLength(0,21)
  const side=face<0?'fh':'bh', [r,mm,hard]=s[side], [,bounce,fric,spin]=rubbers[r], [,speed,dwell]=blades[s.blade]
+ // Only the transfer at moving contact is adjusted. A stationary block
+ // is unchanged by swing gain. Faster strokes engage the sponge progressively.
+ const swing=pv.length(),coupling=clamp(swing/6,0,1)*(.64+.36*clamp(accel/42,0,1))
+ pv.multiplyScalar(1+((s.acceleration??100)*.01-1)*coupling)
+ const impact=Math.abs(rel.copy(b.v).sub(pv).dot(normal))
+ const flex=clamp((impact-5)/10,0,1)
+ const compress=mm>0?clamp((mm-1.8)*.12+(hard-45)*.003,-.15,.1):-.12
  const edge=distance>1, sweet=clamp(1-distance*distance*.42,.48,1)
- const restitution=clamp((bounce+(mm-1.9)*.062+(mm?hard-45:0)*.0018)*speed*(.7+.3*sweet)*(edge?.72:1),.33,.99)
- const power=impulse(b,normal,pv,restitution,fric*(1-(mm?hard-45:0)*.006),spin*dwell*(1+.075*(mm-1.9)))
+ const restitution=clamp((bounce+(mm-1.9)*.062+(mm?hard-45:0)*.0018)*speed*(.7+.3*sweet)*(edge?.72:1)*(s.rebound??100)*.01*(1+compress*flex),.22,.995)
+ const power=impulse(b,normal,pv,restitution,fric*(1-(mm?hard-45:0)*.006),spin*dwell*(1+.075*(mm-1.9))*(r===4?1-.36*flex:1))
  if(!power)return
  b.p.lerpVectors(old,b.p,t).addScaledVector(normal,thick-Math.abs(local.z)+.001)
  b.v.clampLength(0,25)
  return {edge,sweet,side,power,speed:b.v.length(),rpm:b.w.length()*30/Math.PI,
-  radius:distance,slip:slip.length(),swing:pv.length(),lift:pv.y,rawSpeed:b.v.length(),
+  radius:distance,acceleration:accel,slip:slip.length(),swing:pv.length(),lift:pv.y,rawSpeed:b.v.length(),
   rubber:r,sponge:mm,hardness:hard,blade:s.blade}
 }
 // Inverse flight using the same drag, lift and spin decay as live play.

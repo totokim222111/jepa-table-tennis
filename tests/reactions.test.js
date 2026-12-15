@@ -6,7 +6,7 @@ import {cast} from '../src/game.js'
 
 test('the three rivals can admit a wrong step and recognise a familiar drop',()=>{
  for(const [i,{id}] of cast.entries()){
-  const mix=new Mixer({player:i,volume:75}),pool={}
+  const mix=new Mixer({player:i,volume:75},(()=>{let n=0;return ()=>n++%2?0:.75})()),pool={}
   const lines=JSON.parse(fs.readFileSync('public/voice/'+id+'.json','utf8'))
   for(const [k,text] of Object.entries(lines)){
    const bytes=fs.readFileSync('public/voice/'+id+'-'+k+'.ogg')
@@ -33,7 +33,7 @@ test('the three rivals can admit a wrong step and recognise a familiar drop',()=
   if(lines.lose2)assert.notEqual(mix.sub,old)
   mix.ctx.currentTime+=3
   mix.voice('exhale')
-  assert.ok(mix.sub.includes('후')||mix.sub.includes('하아'))
+  assert.ok(mix.sub.includes('후')||mix.sub.includes('하아')||mix.sub.includes('하,'))
   mix.ctx.currentTime+=3
   mix.voice('blocked')
   assert.ok(mix.sub.includes('막'))

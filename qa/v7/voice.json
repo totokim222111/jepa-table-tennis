@@ -1,0 +1,732 @@
+[
+  {
+    "role": "chatjip",
+    "key": "say01230",
+    "subtitle": "아차!",
+    "transcript": "아차,",
+    "start": 0.0,
+    "seconds": 0.6717460317460318,
+    "hz": 255.46,
+    "sha256": "c84bef06f7bd3f45cc304d81ce28407c61a0c763694c8b18496e9a02c35e13c3"
+  },
+  {
+    "role": "chatjip",
+    "key": "say01232",
+    "subtitle": "반대였어.",
+    "transcript": "반대였어,",
+    "start": 1.8550113378684807,
+    "seconds": 1.0208843537414967,
+    "hz": 231.89,
+    "sha256": "72ec8510d0a343d56a8a546e1be4849c0a19a611fb0420219655f23f924fa499"
+  },
+  {
+    "role": "chatjip",
+    "key": "say01234",
+    "subtitle": "잠깐만.",
+    "transcript": "잠깐만,",
+    "start": 4.085498866213152,
+    "seconds": 0.8529931972789115,
+    "hz": 230.78,
+    "sha256": "24f03313f9f176c340be8abf4b3e2a02a46f9138519470c2c18a64ee9fb96734"
+  },
+  {
+    "role": "chatjip",
+    "key": "say01235",
+    "subtitle": "놓칠 뻔했어.",
+    "transcript": "놓칠 뻔했어,",
+    "start": 5.037868480725623,
+    "seconds": 1.1528344671201813,
+    "hz": 252.97,
+    "sha256": "195a436432a3d1a3c0af87a5b168f8292c7bf16b5cb9eea35865abcb93ce3aac"
+  },
+  {
+    "role": "chatjip",
+    "key": "say01236",
+    "subtitle": "아슬아슬했어.",
+    "transcript": "아슬아슬했어,",
+    "start": 6.319195011337869,
+    "seconds": 1.168798185941043,
+    "hz": 270.02,
+    "sha256": "2e88f5ad8240ceced6f6d2887cab115a80397f355b9ef55de4187552b1880263"
+  },
+  {
+    "role": "chatjip",
+    "key": "say01237",
+    "subtitle": "좋은 수였어.",
+    "transcript": "좋은 수였어.",
+    "start": 7.580113378684808,
+    "seconds": 1.1458049886621315,
+    "hz": 268.4,
+    "sha256": "8d43727575d7cb7cb6658fa6e75c993c019ef42e68066b31e623ca31392f8035"
+  },
+  {
+    "role": "chatjip",
+    "key": "say11230",
+    "subtitle": "갈게.",
+    "transcript": "갈게.",
+    "start": 0.0,
+    "seconds": 0.6350113378684807,
+    "hz": 269.23,
+    "sha256": "eea185afeed7080004f704ea3b2354c9142c2712e88dc94d5c0e64285e2b7e7f"
+  },
+  {
+    "role": "chatjip",
+    "key": "say11231",
+    "subtitle": "받아 봐.",
+    "transcript": "받아봐.",
+    "start": 0.648968253968254,
+    "seconds": 0.6810204081632653,
+    "hz": 229.2,
+    "sha256": "21de08271e0ec446fe7138b0973fdf6bfb3505dc67634554438552511a2fd85c"
+  },
+  {
+    "role": "chatjip",
+    "key": "say11232",
+    "subtitle": "하나 더.",
+    "transcript": "하나 더.",
+    "start": 1.3338548752834467,
+    "seconds": 0.7111337868480726,
+    "hz": 236.12,
+    "sha256": "366b6234d07aed6f314c905eb9807c6d4e4018e9afcb6e009c2fcd5fe4fb2a6b"
+  },
+  {
+    "role": "chatjip",
+    "key": "say11233",
+    "subtitle": "집중하자.",
+    "transcript": "집중하자.",
+    "start": 2.0589002267573697,
+    "seconds": 0.8860997732426303,
+    "hz": 229.29,
+    "sha256": "c6871b46351892176dfe9bd2186b03a3239685597bb9dc729e202e0ebcbbace9"
+  },
+  {
+    "role": "chatjip",
+    "key": "say11235",
+    "subtitle": "이번엔 다를 거야.",
+    "transcript": "이번엔 다를 거야.",
+    "start": 3.786541950113379,
+    "seconds": 1.2784807256235828,
+    "hz": 224.88,
+    "sha256": "832efc24cda46b84458e4aba09e1262aa9e289dc9f0c5fbca03bee1400a36987"
+  },
+  {
+    "role": "chatjip",
+    "key": "say11236",
+    "subtitle": "준비됐지?",
+    "transcript": "준비됐지?",
+    "start": 5.081167800453515,
+    "seconds": 0.9038095238095238,
+    "hz": 250.62,
+    "sha256": "739100294c5fa5d237ca53db4de096fafc6d0bba7b434f26894fdb8ca7a7ac8e"
+  },
+  {
+    "role": "chatjip",
+    "key": "say21230",
+    "subtitle": "잘 쳤어.",
+    "transcript": "잘 쳤어,",
+    "start": 0.0,
+    "seconds": 0.9643083900226758,
+    "hz": 227.36,
+    "sha256": "50525b4493b2ca654c52b653dfcfe467e8158b0300dd56272b44cc57687a8f5b"
+  },
+  {
+    "role": "chatjip",
+    "key": "say21233",
+    "subtitle": "그렇게 나오네.",
+    "transcript": "그렇게 나오네,",
+    "start": 3.168503401360544,
+    "seconds": 1.0608163265306123,
+    "hz": 230.07,
+    "sha256": "e8609a0c4c8d8ccb1be43ed3000baaabba76487b236a5a05dd697dc31ea75850"
+  },
+  {
+    "role": "chatjip",
+    "key": "say21234",
+    "subtitle": "제대로네.",
+    "transcript": "제대로네,",
+    "start": 4.317766439909297,
+    "seconds": 0.8827210884353741,
+    "hz": 234.11,
+    "sha256": "4001da4d0848c36f032b5182547800349df48842f196cce24f070b022e053e23"
+  },
+  {
+    "role": "chatjip",
+    "key": "say21235",
+    "subtitle": "그거 좋다.",
+    "transcript": "그거 좋다,",
+    "start": 5.292120181405896,
+    "seconds": 0.972562358276644,
+    "hz": 244.31,
+    "sha256": "ac4fbf3015de902f04061c54b36379b52cf8cd3b4f2639027f2e07f01441cddf"
+  },
+  {
+    "role": "chatjip",
+    "key": "say21237",
+    "subtitle": "그건 인정.",
+    "transcript": "그건 인정.",
+    "start": 7.3565759637188215,
+    "seconds": 0.9956009070294785,
+    "hz": 218.11,
+    "sha256": "4d374ae3fc09dfd70e7701871e54f01cd18ac477f04b13358e65d593362da9b7"
+  },
+  {
+    "role": "chatjip",
+    "key": "say31232",
+    "subtitle": "거기구나.",
+    "transcript": "거기구나.",
+    "start": 2.012437641723356,
+    "seconds": 0.8325850340136054,
+    "hz": 239.05,
+    "sha256": "7d7430a780e002ad6f33780c604b12b7a7aa448008d278b8f76cdce6fca9d83c"
+  },
+  {
+    "role": "chatjip",
+    "key": "say31235",
+    "subtitle": "이번엔 성공.",
+    "transcript": "이번엔 성공.",
+    "start": 4.5709410430839,
+    "seconds": 1.109047619047619,
+    "hz": 274.58,
+    "sha256": "5875ab4ed39bcadd9b00688fa89de5c555554a4e920c609c91a5a6c05523bf53"
+  },
+  {
+    "role": "chatjip",
+    "key": "say31236",
+    "subtitle": "그렇지.",
+    "transcript": "그렇지.",
+    "start": 5.704240362811791,
+    "seconds": 0.7607482993197279,
+    "hz": 238.01,
+    "sha256": "05433f65628dcc0a1cb3d88dc4ddb76fea7247f6317fc554312249a76ccc3805"
+  },
+  {
+    "role": "chatjip",
+    "key": "say31237",
+    "subtitle": "보인다.",
+    "transcript": "보인다.",
+    "start": 6.501734693877551,
+    "seconds": 0.6964625850340136,
+    "hz": 234.58,
+    "sha256": "f8e0c89532b8756713fb3db34071078ee99adca21afcd2e96066ed350ab4d003"
+  },
+  {
+    "role": "chatjip",
+    "key": "say41230",
+    "subtitle": "재밌네.",
+    "transcript": "재밌네",
+    "start": 0.0,
+    "seconds": 0.8249886621315192,
+    "hz": 262.99,
+    "sha256": "230d9168274083a203ca00b145826c04c431da1aed3536cbffcd4a8f2a9be373"
+  },
+  {
+    "role": "chatjip",
+    "key": "say41231",
+    "subtitle": "좋은데?",
+    "transcript": "좋은데",
+    "start": 0.8384240362811792,
+    "seconds": 0.7515873015873016,
+    "hz": 260.03,
+    "sha256": "6891c58ee8d309cb9eb385271b93f8c620f50e7b3f28d1de87763ba4fbf1de44"
+  },
+  {
+    "role": "chatjip",
+    "key": "say41233",
+    "subtitle": "긴장되네.",
+    "transcript": "긴장되네",
+    "start": 2.6880612244897963,
+    "seconds": 1.0069387755102042,
+    "hz": 235.97,
+    "sha256": "6405229a3f47570972b72928c15b133014a7539376796f1066a121ccb1d55603"
+  },
+  {
+    "role": "chatjip",
+    "key": "say41235",
+    "subtitle": "좋은 상대네.",
+    "transcript": "좋은 상대네",
+    "start": 5.016768707482994,
+    "seconds": 1.143219954648526,
+    "hz": 259.9,
+    "sha256": "642bf19489eb35e6f311e8b12ab679d569e92e7b9690ad08f384dba4a6418405"
+  },
+  {
+    "role": "chatjip",
+    "key": "say41236",
+    "subtitle": "이 느낌 좋아.",
+    "transcript": "이 느낌 좋아",
+    "start": 6.184580498866214,
+    "seconds": 1.1254195011337869,
+    "hz": 225.81,
+    "sha256": "4121da3930b5934c867408cb929e6cc08036716ac05009d5987cadf6cdd9246f"
+  },
+  {
+    "role": "chatjip",
+    "key": "say41237",
+    "subtitle": "기대 이상이야.",
+    "transcript": "기대 이상이야.",
+    "start": 7.34639455782313,
+    "seconds": 1.1984353741496598,
+    "hz": 236.1,
+    "sha256": "d85e7d47a955358f66dc7854c3b9fb0dd36c20cacc67f0986dd69406245b807c"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say01231",
+    "subtitle": "나 속았잖아!",
+    "transcript": "나 속았잖아!",
+    "start": 0.9070068027210885,
+    "seconds": 1.2760090702947846,
+    "hz": 340.94,
+    "sha256": "c5c4944d899e5cbaa28526870c0027c5036c1d6d7f61b65c646c126904c30d7e"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say01232",
+    "subtitle": "거기라고?",
+    "transcript": "거기라고?",
+    "start": 2.4661904761904765,
+    "seconds": 0.8690022675736961,
+    "hz": 358.93,
+    "sha256": "3cb8b49dd257b9e2622d3998ae6075df66b3422b1e2749c70fcc045d04abe8e7"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11230",
+    "subtitle": "간다 간다!",
+    "transcript": "간다 간다",
+    "start": 0.06439909297052154,
+    "seconds": 0.968798185941043,
+    "hz": 321.75,
+    "sha256": "9abf9447211de45802bc6b67eb0932cfa9b70f46fc78e07c94fe6aa04bb47b48"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11231",
+    "subtitle": "받아 봐!",
+    "transcript": "받아봐",
+    "start": 1.3058503401360546,
+    "seconds": 0.7073015873015873,
+    "hz": 325.39,
+    "sha256": "354d7fb422257ee36de51238075fc2d5a8c0801ef11fc245102bdfba32b9b436"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11232",
+    "subtitle": "한 번만 더!",
+    "transcript": "한 번만 더",
+    "start": 2.296371882086168,
+    "seconds": 0.9311111111111111,
+    "hz": 295.44,
+    "sha256": "7cc05ccb7a2bc6a29f859d9fa135410d8569d4763fe692da1b5b945efb5ce0cd"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11233",
+    "subtitle": "집중해!",
+    "transcript": "집중해",
+    "start": 3.434920634920635,
+    "seconds": 0.767891156462585,
+    "hz": 378.65,
+    "sha256": "6e2388e554d265af7bb12880f49e99a2dc1dd5269eb8aabfcefba033e72e5710"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11234",
+    "subtitle": "다시 가자!",
+    "transcript": "다시 가자",
+    "start": 4.420260770975057,
+    "seconds": 0.8298185941043084,
+    "hz": 363.96,
+    "sha256": "b83df862258dcca658303c05fd03a3514796f0e12881077f6c93f4ce3dff0634"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11235",
+    "subtitle": "이번엔 다를걸?",
+    "transcript": "이번엔 다를걸",
+    "start": 5.492811791383221,
+    "seconds": 1.1332879818594104,
+    "hz": 288.55,
+    "sha256": "78ae416bd489e1a4cfb3c644626622170c944dd19e38c9e041feb3e1b78aeaea"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say11236",
+    "subtitle": "준비됐지?",
+    "transcript": "준비됐지",
+    "start": 6.853083900226757,
+    "seconds": 0.9028798185941043,
+    "hz": 295.75,
+    "sha256": "63f098ca5bd69cd4b24b9f8e4ae534f4689e0e9a989f2ee59120746f5c9ac74e"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say21234",
+    "subtitle": "장난 아닌데?",
+    "transcript": "장난 아닌데?",
+    "start": 7.264603174603175,
+    "seconds": 1.1169614512471655,
+    "hz": 278.83,
+    "sha256": "03f2119031879b9a9fe4ea64b41862b4177e3a31683d9973fa71e8fb246a8e8b"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say21235",
+    "subtitle": "그거 좋다!",
+    "transcript": "그거 좋다,",
+    "start": 8.775487528344671,
+    "seconds": 1.0846031746031746,
+    "hz": 307.51,
+    "sha256": "cca280d8b9aece1d0e62f3d72509303845cb8832fb2bda1716d4beca938f2bd1"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31230",
+    "subtitle": "잡았다!",
+    "transcript": "잡았다!",
+    "start": 0.0,
+    "seconds": 0.7647845804988662,
+    "hz": 346.05,
+    "sha256": "b52a08d636dae96477c8ca3be16c6d50c7eb59b47264f8adc6d21602da04d156"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31231",
+    "subtitle": "그럴 줄 알았지!",
+    "transcript": "그럴 줄 알았지!",
+    "start": 1.0508956916099774,
+    "seconds": 1.164875283446712,
+    "hz": 322.37,
+    "sha256": "3a602c24bd3767aa0dfbcbde65ce340d90df80f8d5d18c192c301cc0481b220f"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31232",
+    "subtitle": "거기구나!",
+    "transcript": "거기구나!",
+    "start": 2.440714285714286,
+    "seconds": 0.8054875283446712,
+    "hz": 333.09,
+    "sha256": "942ca02a3a8d47fef689cb19001a1d56971fc80f4594ef060720eaa17bd7fc19"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31233",
+    "subtitle": "신난다!",
+    "transcript": "신난다!",
+    "start": 3.4702267573696144,
+    "seconds": 0.9491383219954649,
+    "hz": 280.75,
+    "sha256": "2145abbdfe57511632816ad915fb6d03211235d3151a284f26920746b39cb512"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31235",
+    "subtitle": "이번엔 성공!",
+    "transcript": "이번엔 성공!",
+    "start": 5.741156462585034,
+    "seconds": 1.042312925170068,
+    "hz": 288.09,
+    "sha256": "86a263503d64c516ced9d499b63d605551345a0b3cb84c917e1dad18847106c6"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31236",
+    "subtitle": "그렇지!",
+    "transcript": "그렇지!",
+    "start": 6.981349206349207,
+    "seconds": 0.7775283446712018,
+    "hz": 311.79,
+    "sha256": "0f723af13ee7f3016be8d8454242b5237ec25ed0bb14e85b5c6dd1c0bad21316"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say31237",
+    "subtitle": "다 보여!",
+    "transcript": "다 보여!",
+    "start": 7.949353741496599,
+    "seconds": 0.7707936507936508,
+    "hz": 366.52,
+    "sha256": "6a2f40da49c316f12ac6493e5cf06e2105e40dd56df13d9d4f864321fd80fbee"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say41231",
+    "subtitle": "좋은데?",
+    "transcript": "좋은데,",
+    "start": 1.0881065759637187,
+    "seconds": 0.7648526077097506,
+    "hz": 332.61,
+    "sha256": "b0fa425afb1cc5dcb154e28e9f72360b05dfa3cc8cdcc90bf8ea209ed6b27a20"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say41232",
+    "subtitle": "신나는데?",
+    "transcript": "신나는데,",
+    "start": 2.012437641723356,
+    "seconds": 0.9089795918367347,
+    "hz": 314.03,
+    "sha256": "acdbd60efaaabda9b683bdc97084039cab0bf42442d73c977eac01b2700cad48"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say41233",
+    "subtitle": "나 좀 떨려!",
+    "transcript": "나 좀 떨려,",
+    "start": 3.103151927437642,
+    "seconds": 1.0556916099773244,
+    "hz": 285.39,
+    "sha256": "0dcd212d58c5a8d59a26e58f5f54acc79e9a89970f8da91338377521d0ed0dc8"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say41234",
+    "subtitle": "만만치 않네!",
+    "transcript": "만만치 않네,",
+    "start": 4.32391156462585,
+    "seconds": 1.1982312925170069,
+    "hz": 326.36,
+    "sha256": "ffdf020da67c21cd0d0831bacd41ade60c2aac29cc684da52a2825c4a2892bfe"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say41235",
+    "subtitle": "상대 제대로 만났다!",
+    "transcript": "상대 제대로 만났다,",
+    "start": 5.616712018140589,
+    "seconds": 1.544013605442177,
+    "hz": 318.91,
+    "sha256": "690304ee2c8deca352d377e87e0498b50af3aa9da72878af9f0651ae7c4e9588"
+  },
+  {
+    "role": "gemhwang",
+    "key": "say41237",
+    "subtitle": "기대 이상인데?",
+    "transcript": "기대 이상인데?",
+    "start": 8.609637188208616,
+    "seconds": 1.1411791383219954,
+    "hz": 318.88,
+    "sha256": "8b63a78eff9293862418ec0200677d20318a796838e89844205573bd0771d86d"
+  },
+  {
+    "role": "claude",
+    "key": "say04960",
+    "subtitle": "아차.",
+    "transcript": "아차,",
+    "start": 0.21058956916099772,
+    "seconds": 0.6053968253968254,
+    "hz": 196.42,
+    "sha256": "fdbf2358e10aac94ac5553ebcbd2126476366f84d7a81cf0bc358c121cc442ea"
+  },
+  {
+    "role": "claude",
+    "key": "say04962",
+    "subtitle": "반대쪽이었네요.",
+    "transcript": "반대쪽이었네요,",
+    "start": 3.210827664399093,
+    "seconds": 1.2245804988662132,
+    "hz": 194.75,
+    "sha256": "52a3a3f595bf7878a74ec6fb1e20dd70b594b91a39ac6e07c0fd6d26476d742c"
+  },
+  {
+    "role": "claude",
+    "key": "say04963",
+    "subtitle": "그쪽이군요.",
+    "transcript": "그쪽이군요,",
+    "start": 5.023185941043084,
+    "seconds": 1.0149433106575965,
+    "hz": 192.76,
+    "sha256": "e8d7b13b926c3826301dfbac2126bc32ec32d0d6396795b6e38a28e4faecbd00"
+  },
+  {
+    "role": "claude",
+    "key": "say04964",
+    "subtitle": "잠시만요.",
+    "transcript": "잠시만요,",
+    "start": 6.693650793650794,
+    "seconds": 0.8990476190476191,
+    "hz": 200.77,
+    "sha256": "c1bde712e4ad3e305890d8095b7cacbb9da8f62987ffaf79f4bfbd4e7408e44e"
+  },
+  {
+    "role": "claude",
+    "key": "say14960",
+    "subtitle": "갑니다.",
+    "transcript": "갑니다,",
+    "start": 0.21074829931972788,
+    "seconds": 0.7214739229024943,
+    "hz": 197.95,
+    "sha256": "5f2f59709bb090d74a76034d4e0fd1107de29d53c293e98fa8ba940cdd6f5357"
+  },
+  {
+    "role": "claude",
+    "key": "say14962",
+    "subtitle": "하나 더요.",
+    "transcript": "하나 더요,",
+    "start": 3.2334013605442173,
+    "seconds": 0.8141950113378685,
+    "hz": 182.18,
+    "sha256": "d14e0488045f1b0b2a53ac483b46b578b5ce9e78b5c02d57286a038df3b965d3"
+  },
+  {
+    "role": "claude",
+    "key": "say14964",
+    "subtitle": "다시 가죠.",
+    "transcript": "다시 가죠,",
+    "start": 6.378990929705215,
+    "seconds": 0.871655328798186,
+    "hz": 192.4,
+    "sha256": "e6c3f376748d7789e037485915c882b04c8c63ed0c3b9277889d960ab693b3d6"
+  },
+  {
+    "role": "claude",
+    "key": "say34960",
+    "subtitle": "잡았습니다.",
+    "transcript": "잡았습니다.",
+    "start": 0.09913832199546485,
+    "seconds": 0.9535600907029479,
+    "hz": 199.11,
+    "sha256": "d4785a8c334fbc62f5b047128fa793fb32d8a9c4dc5a246ed18fc7e722953236"
+  },
+  {
+    "role": "claude",
+    "key": "say34962",
+    "subtitle": "거기군요.",
+    "transcript": "거기군요.",
+    "start": 3.47984126984127,
+    "seconds": 0.8510204081632653,
+    "hz": 195.3,
+    "sha256": "8cbbb3e78f0aaaa771bb178e7bf45cbdb9af3ac5b969925bacd372f55c3c83ef"
+  },
+  {
+    "role": "claude",
+    "key": "say44962",
+    "subtitle": "나쁘지 않네요.",
+    "transcript": "나쁘지 않네요.",
+    "start": 3.3156122448979595,
+    "seconds": 1.2088662131519274,
+    "hz": 182.17,
+    "sha256": "4806534ac94693d3b8620196547b26a3d68fb7f5311751c9793dca00e517154c"
+  },
+  {
+    "role": "claude",
+    "key": "say44964",
+    "subtitle": "쉽지 않네요.",
+    "transcript": "쉽지 않네요.",
+    "start": 6.968469387755102,
+    "seconds": 1.1376190476190475,
+    "hz": 184.02,
+    "sha256": "277aadb56ecc1dfdf930cc3adf1de2f37c065f07daa9dbf0eca29c61faba57df"
+  },
+  {
+    "role": "claude",
+    "key": "say44966",
+    "subtitle": "감이 좋네요.",
+    "transcript": "감이 좋네요.",
+    "start": 10.72953514739229,
+    "seconds": 1.1338548752834468,
+    "hz": 198.46,
+    "sha256": "d90c468bb726ec1c6909e1881b34b285f8dc46942c5206993de891d81a5a23f4"
+  },
+  {
+    "role": "claude",
+    "key": "say53720",
+    "subtitle": "제법이군요.",
+    "transcript": "제법이군요.",
+    "start": 0.0,
+    "seconds": 1.0249433106575965,
+    "hz": 192.34,
+    "sha256": "05e45423efe6adb4c8d1ca2948753503013348e31c8678aef68cbabe1144cc19"
+  },
+  {
+    "role": "claude",
+    "key": "say53721",
+    "subtitle": "제가 속았군요.",
+    "transcript": "제가 속았군요.",
+    "start": 1.693718820861678,
+    "seconds": 1.1841043083900227,
+    "hz": 199.2,
+    "sha256": "91ddb320afd167ed156b8436b0cf08edadda5f13e75faf2f7610c698d66fe2f5"
+  },
+  {
+    "role": "claude",
+    "key": "say53724",
+    "subtitle": "잘 치시네요.",
+    "transcript": "잘 치시네요.",
+    "start": 6.706145124716553,
+    "seconds": 1.012857142857143,
+    "hz": 186.26,
+    "sha256": "6314acc13acca3ec0aa6384393bf2996e87f2fa8f93a62dd5a93d2b671070bb3"
+  },
+  {
+    "role": "claude",
+    "key": "say58251",
+    "subtitle": "아깝네요.",
+    "transcript": "아깝네요.",
+    "start": 2.066938775510204,
+    "seconds": 0.9063718820861678,
+    "hz": 185.21,
+    "sha256": "949139722982a1f2f9cbb25884567b3e3d98e0870a985126df3429d4e365452d"
+  },
+  {
+    "role": "claude",
+    "key": "say58252",
+    "subtitle": "좋습니다.",
+    "transcript": "좋습니다.",
+    "start": 3.559308390022676,
+    "seconds": 0.857687074829932,
+    "hz": 197.31,
+    "sha256": "cd2c934efeab5bdacf479d3e45c4624886a36bac4d9a0f62e83fb7859430d7f6"
+  },
+  {
+    "role": "claude",
+    "key": "say58255",
+    "subtitle": "어렵네요.",
+    "transcript": "어렵네요.",
+    "start": 8.266077097505669,
+    "seconds": 0.8502947845804989,
+    "hz": 186.52,
+    "sha256": "2b024fe609efd62749b272d81588b47d3df668c65611cb50ed65b111c4d9d3c7"
+  },
+  {
+    "role": "claude",
+    "key": "say68253",
+    "subtitle": "잘 부탁드립니다.",
+    "transcript": "잘 부탁드립니다",
+    "start": 3.1950000000000003,
+    "seconds": 1.9170748299319729,
+    "hz": 198.98,
+    "sha256": "aae40f59e45d1b56aa9a6ad408921a8dcc194414d8581224ea273e401b12cd75"
+  },
+  {
+    "role": "claude",
+    "key": "say68255",
+    "subtitle": "받으세요.",
+    "transcript": "받으세요",
+    "start": 6.849047619047619,
+    "seconds": 0.7932426303854875,
+    "hz": 199.07,
+    "sha256": "d6766de011574908847bbc4da7873398c971efef0e54b1b3c60bf452d4042815"
+  },
+  {
+    "role": "claude",
+    "key": "say74961",
+    "subtitle": "잘 부탁합니다.",
+    "transcript": "잘 부탁합니다.",
+    "start": 1.401655328798186,
+    "seconds": 1.099750566893424,
+    "hz": 197.98,
+    "sha256": "b52d2f7ae6ae1693c4a7c089490960179e37d0241b5b48584842e139b3bbbcfa"
+  },
+  {
+    "role": "claude",
+    "key": "say74964",
+    "subtitle": "가 보죠.",
+    "transcript": "가보죠.",
+    "start": 6.110351473922902,
+    "seconds": 0.6882312925170068,
+    "hz": 190.0,
+    "sha256": "56b2beb235bebccd6460ff0554825966a9e2e1e7542aa72c9dd897d265cdb19b"
+  }
+]

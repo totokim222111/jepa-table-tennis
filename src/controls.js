@@ -7,7 +7,7 @@ const rad=Math.PI/180,baseQ=new T.Quaternion()
 export function mapping(s,hand,blade,capture=false){
  const m=s.hand,n=s.grip
  baseQ.setFromEuler(e.set([-.24,.22,.37,0][n],m*[.02,-.12,-.18,0][n],m*[.28,-.53,-.72,0][n],'XYZ'))
- const offset=[.124,.099,.091,.132][n]
+ const offset=[.124,.099,.091,.132][n]*((s.batSize??100)*.01)
  const a=s.xyz
  if(capture){
   inv.copy(hand.q).invert()
@@ -91,10 +91,16 @@ export class Input{
     this.hold=h;this.frozen.p.copy(this.current.p);this.frozen.q.copy(this.current.q)
     u.held=true;u.draw(false);this.buzz(.28)
    }
-  }else this.act('swing')
+  }else if(h===this.free&&u.g.manual&&u.g.phase==='ready'&&!u.g.server){
+   if(u.g.grabBall(h.pose.p))this.buzz(.16,22,h)
+  }else if(u.g.phase!=='ready'||!u.g.manual)this.act('swing')
  }
  release(h){
   h.down=false
+  if(!this.ui.page&&h===this.free&&this.ui.g.hand.held){
+   if(h.grip.visible)this.ui.g.releaseBall()
+   else this.ui.g.cancelBall()
+  }
   if(this.hold!==h)return
   const u=this.ui;this.hold=null;u.held=false
   if(u.page!=='grab')return
@@ -102,18 +108,7 @@ export class Input{
   u.notice=ok?'손과 라켓을 맞췄습니다.':'이동 거리가 너무 큽니다. 가까이에서 다시 맞추세요.'
   this.buzz(ok?.45:.15,45);this.act('save');u.draw(false)
  }
- recenter(){
-  if(!this.ui.xr)return
-  const cam=this.renderer.xr.getCamera()
-  cam.getWorldDirection(v)
-  const angle=Math.atan2(v.x,-v.z)
-  const pivot=cam.getWorldPosition(new T.Vector3())
-  const old=this.rig.position.clone().sub(pivot)
-  this.rig.rotation.y+=angle
-  this.rig.position.copy(old.applyAxisAngle(new T.Vector3(0,1,0),angle))
-  this.rig.position.y=0;this.rig.position.z+=2.035+this.s.offset*.01
-  this.rig.updateMatrixWorld(true)
- }
+
  update(dt){
   const u=this.ui,pose=this.current
   if(!u.xr){

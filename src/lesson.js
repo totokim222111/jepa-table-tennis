@@ -78,7 +78,7 @@ export function advanceReplay(g,dt){
  return g.time<(e.to-e.from)/e.rate+.48
 }
 export function fooled(h){
- return !!(h?.ready&&h.high&&h.z<-.03&&h.push<-.02&&h.bounce<.55&&h.turned)
+ return !!(h?.ready&&h.high&&h.z<-.03&&h.push<-.009&&h.bounce<.55&&h.turned)
 }
 export function coaching(g){
  const e=g.exercise,h=e.hit

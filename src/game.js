@@ -1,5 +1,6 @@
 import {Vector3 as V} from 'three'
 import {waitForLift,recordFootwork,beginReplay,advanceReplay,coaching} from './lesson.js'
+import {FreeHand} from './toss.js'
 import {variation,varyReturn} from './tactics.js'
 import {impactProfile} from './feedback.js'
 import {StrokeReader} from './anticipation.js'
@@ -8,7 +9,7 @@ import {styles,moveAthlete,resetAthlete,ease} from './athlete.js'
 export const cast=[
  {id:'chatjip',name:'지피',style:'올라운드 드라이브형',note:'양핸드 회전과 코스 전환',color:'#94dbff'},
  {id:'gemhwang',name:'젬',style:'전진속공형',note:'이른 타점과 짧은 스윙',color:'#ffd24b'},
- {id:'claude',name:'클로드',style:'커트 주전형',note:'후진 스텝과 깊은 하회전',color:'#ffadd0'}
+ {id:'claude',name:'클로드',style:'왼손 커트 주전형',note:'깊은 커트와 역회전 변화',color:'#ffadd0'}
 ]
 export const modes=['아케이드','정통 단식','연습 랠리']
 export const levels=['맞춤','입문','동호인','선수','마스터']
@@ -20,14 +21,14 @@ export function server(score){
 export function won(score){return Math.max(...score)>=11&&Math.abs(score[0]-score[1])>=2}
 export class Match{
  constructor(s,emit,rand=Math.random){
-  this.reader=new StrokeReader()
+  this.reader=new StrokeReader();this.hand=new FreeHand()
   this.s=s;this.rand=rand;this.emit=emit;this.ball=state();this.phase='idle';this.clock=0;this.aiX=0;this.moving=0
   this.score=[0,0];this.lastHit={};this.fx=0;this.tip='';this.combo=0;this.readyTime=0
  }
  start(tutorial=false,skill=.31,exercise=null){
   this.exercise=exercise
   this.reader.start(tutorial||exercise?0:this.s.slot)
-  this.nextWhoosh=0;this.nextRead=0;this.nextBreath=0;this.nextChange=0;this.previousChange=null
+  this.previousSpeed=0;this.nextWhoosh=0;this.nextRead=0;this.nextBreath=0;this.nextChange=0;this.previousChange=null
   this.tutorial=tutorial;this.arc=!tutorial&&this.s.mode===0;this.practice=!tutorial&&this.s.mode===2
   this.skill=tutorial?.13:[skill,.1,.43,.72,.95][this.s.level]
   if(exercise){this.practice=true;this.arc=false;this.skill=.95}
@@ -39,7 +40,7 @@ export class Match{
   this.reader.clear()
   this.server=this.practice?1:server(this.score)
   this.set('ready');this.rally=0;this.plan=null;this.stroke=null;this.winner=null;this.reason='';this.tease=false
-  this.ball.p.set(.317,1.025,-1.565);this.ball.v.setScalar(0);this.ball.w.setScalar(0)
+  this.loadedAt=-Infinity;this.hand.clear();this.ball.p.set(.317,1.025,-1.565);this.ball.v.setScalar(0);this.ball.w.setScalar(0)
   this.side=this.server;this.bounces=0;this.net=false;this.serve=true;this.tip='';this.combo=0
   if(!this.feet||this.tries===0)resetAthlete(this)
   if(this.server&&this.rand()<.31&&this.score[0]+this.score[1]>0)this.emit('talk','serve')
@@ -47,12 +48,35 @@ export class Match{
  set(phase){this.phase=phase;this.time=0}
  get help(){return this.tutorial||this.s.assist===2}
  get helper(){return this.help?1:this.s.assist===1?.4:0}
- get autoServe(){return this.desktop||this.tutorial||this.s.serve===0}
+ get manual(){return !!this.xr&&this.s.serve===1}
+ get autoServe(){return !this.manual}
+ cancelBall(){
+  if(!this.hand.held)return
+  this.hand.clear();this.tip=''
+ }
+ grabBall(point){
+  if(!this.manual||this.phase!=='ready'||this.server||!point)return false
+  this.hand.clear();this.hand.held=true;this.hand.push(point,0)
+  this.ball.p.copy(point);this.ball.p.y+=.055
+  this.tip=''
+  return true
+ }
+ releaseBall(){
+  if(!this.hand.held||this.phase!=='ready'||this.server)return
+  const {p,v,w}=this.ball
+  v.copy(this.hand.velocity);this.hand.clear()
+  if(p.z<1.37||p.y<H||v.y<1.8||Math.hypot(v.x,v.z)>v.y*.54){
+   this.tip=p.z<1.37||p.y<H?'끝선 뒤, 상판 위에서 다시 쥐세요':'빈손으로 다시 쥐고 위로 16cm 이상 던지세요'
+   v.setScalar(0);return
+  }
+  this.tip='';this.launch=this.apex=p.y;w.setScalar(0);this.set('toss')
+  this.emit('toss',{p,side:0})
+ }
  get info(){
   if(this.tip)return this.tip
   if(this.exercise?.guided)return coaching(this)
   if(this.exercise)return ['1 / 3   가볍게 정면으로 밀어 보세요','2 / 3   높이 들었다가 힘을 빼고 톡','3 / 3   마지막에 라켓 면을 틀어 보세요'][this.exercise.stage]
-  if(this.phase==='ready'&&!this.server)return this.autoServe?'내 서브  ·  트리거로 토스':'빈손을 끝선 뒤로  ·  트리거로 토스'
+  if(this.phase==='ready'&&!this.server)return this.autoServe?'내 서브  ·  트리거로 토스':this.hand.held?'끝선 뒤에서 위로 던지며 놓으세요':(this.s.hand>0?'왼손':'오른손')+' 트리거를 눌러 공을 쥐세요'
   if(this.phase==='toss')return '공이 내려올 때 앞으로 스윙'
   if(this.tutorial){
    const n=this.score[0]+this.score[1]
@@ -61,16 +85,13 @@ export class Match{
   if(this.phase==='ready')return this.practice?'리시브 연습':this.arc?'노란 표적을 노려 보세요':'상대 서브'
   return ''
  }
- trigger(hand){
+ trigger(){
   if(this.phase==='review'){this.completeExercise();return}
   if(this.phase==='break'&&this.time>.46){this.round();return}
   if(this.phase!=='ready'||this.server)return
-  if(!this.autoServe&&(!hand||hand.z<1.415||hand.y<.82)){
-   this.tip='빈손을 탁구대보다 높이, 끝선 뒤로';return
-  }
+  if(this.manual)return
   const p=this.ball.p
-  if(hand&&!this.autoServe)p.copy(hand)
-  else p.set(.17*this.s.hand,1.00,1.63)
+  p.set(-.17*this.s.hand,1,1.63)
   this.tip='';this.launch=p.y;this.ball.v.set(0,2.38,0);this.set('toss')
   this.emit('toss',{p:this.ball.p,side:0})
  }
@@ -78,26 +99,33 @@ export class Match{
   const s=styles[this.s.player]
   const t=predict(this.ball,this.serve,s.depth,!this.serve)
   if(!t)return
-  const {p,time}=t,d=this.skill,back=p.x>this.aiX-.114
+  const handed=this.s.player===2?-1:1
+  const {p,time}=t,d=this.skill,back=(p.x-this.aiX)*handed>-.114
   const defend=this.s.player===2&&p.y<1.37
   const kind=defend?'cut':p.y>1.17&&(this.rand()<.5+d*.45||this.s.player===1)?'smash':back?'back':'drive'
-  const x=clamp(p.x+(back?-s.back:s.fore),-1.1,1.1)
+  const x=clamp(p.x+handed*(back?-s.back:s.fore),-1.1,1.1)
   const z=clamp(p.z-(back?.482:.429),-2.69,-1.67)
   // The first step is locked from pre-contact data. A wrong read
   // keeps its momentum until the same visual reaction delay has passed.
   const read=this.serve?0:this.reader.lock(this.clock)
-  const wait=Math.min((.062+.164*(1-d))*s.delay*(1-.23*read*d),time*.42)
+  const easeIn=this.s.level===0?clamp((.42-d)/.38,0,1):0
+  const wait=Math.min((.062+.164*(1-d)+.054*easeIn)*s.delay*(1-.23*read*d),time*.46)
   const reach=(time-wait)*(1.75+1.94*d)*s.pace+.09
   const difficult=clamp((this.ball.v.length()-5)*.019+Math.abs(p.x)*.12+this.ball.w.length()*.00033,0,.55)
-  const miss=Math.abs(x-this.aiX)>reach||p.y>1.85||p.z>-.84||this.rand()<(this.practice?.01:(.08+difficult)*Math.pow(1-d,1.3))
+  const miss=Math.abs(x-this.aiX)>reach||p.y>1.85||p.z>-.84||this.rand()<(this.practice?.01:(.08+difficult+.15*easeIn)*Math.pow(1-d,1.3))
   this.plan={p,x,z,kind,back,read,approach:this.aiZ+s.home,lead:read?this.reader.step:0,push:read?this.reader.push:0,
    key:this.reader.fresh(this.clock)?this.reader.key:undefined,depth:this.reader.rawDepth,trust:read?this.reader.trust:0,
    observed:!this.serve&&this.reader.fresh(this.clock),generation:this.reader.generation,profile:this.reader.profile,until:this.reader.last,start:this.clock,at:this.clock+time,go:this.clock+wait,miss}
-  // The recovery pose follows a measured retreat and a real change of target.
-  // This does not add any reaction delay or scoring bonus to the drill.
-  if(read&&this.reader.push<-.02&&this.plan.approach<-.03&&z-this.aiZ>.09){
-   this.plan.check=clamp((-this.plan.approach-.015)/.11,.3,1)
+  // Footwork commits to the model's previous step. A player who already
+  // moved forward or did not read the windup has no backward load to shed.
+  const retreat=-this.plan.approach
+  const loaded=(read&&this.reader.push<-.009)||this.clock-this.loadedAt<.155
+  if(loaded&&retreat>.025&&z-this.aiZ>.09){
+   this.plan.check=clamp((retreat-.01)/.14,.5,1)
+   this.plan.plantTime=.055+.067*this.plan.check
   }
+  if(read&&Math.abs(this.aiX)>.035&&this.aiX*p.x<-.004&&this.reader.step*this.aiX>0)
+   this.plan.wrongSide=Math.sign(this.aiX)*clamp(Math.abs(this.aiX)/.135,.35,1)
   const change=variation(this,this.plan,this.ball.p.z)
   if(change){
    this.plan.variation=change
@@ -111,21 +139,30 @@ export class Match{
   const change=serving?undefined:this.plan.variation
   this.stroke={at:this.clock,p:p.clone(),kind:type,variation:change,back:serving||this.plan?.back,strain}
   this.plan=null
-  const spread=(this.tutorial?.27:.41+d*.26),side=this.rand()<.5?-1:1
+  const softStart=this.s.level===0&&!this.exercise?clamp((.45-d)/.41,0,1):0
+  const spread=(this.tutorial?.23:.41+d*.26-.17*softStart),side=this.rand()<.5?-1:1
   let x=spread*side*(.15+.85*this.rand())
   if(this.practice&&this.s.drill){
    const dir=[0,1,-1,(this.tries+this.rally)%2===0?1:-1,0][this.s.drill]
    x=dir*this.s.hand*(.285+d*.125)
   }
   if(serving){
+   if(softStart&&!this.practice)x=clamp(x,-.25,.25)
    const shot=this.exercise?serveShot(p,1,.06,0,.2):serveShot(p,1,x,(this.rand()-.5)*d*85,d)
    v.copy(shot.v);w.copy(shot.w)
   }else{
    const smash=type==='smash',cut=type==='cut'
-   const spin=(1-.45*strain)*(cut?-1:1)*(40+d*230)*[1.12,.78,1.36][i]
+   const spin=(1-.45*strain)*(cut?-1:1)*(40+d*230)*[1.12,.78,1.36][i]*(1-.42*softStart)
    w.set(spin,(this.rand()-.5)*(i===2?240:93)*(.18+d),0)
+   if(cut&&d>.5){
+    // The left-hander alternates a loaded deep chop with a flatter float.
+    const heavy=(this.returns+this.tries)%3!==1
+    w.x*=heavy?1.14:.43
+    w.y+=d*(this.stroke.back?-58:72)
+    x=clamp(x+(this.stroke.back?-.075:.075)*d,-.67,.67)
+   }
    x*=1-.52*strain
-   const speed=(1-.28*strain)*(3.45+d*3.35)*(i===1?1.22:1)*(smash?1.51:cut?.83:1)
+   const speed=(1-.28*strain)*(3.45+d*3.35-.4*softStart)*(i===1?1.22:1)*(smash?1.51:cut?.83:1)
    if(change){
     varyReturn(this.ball,change,x,d,i,strain,this.rand())
     this.previousChange=change
@@ -170,6 +207,7 @@ export class Match{
  }
  playerStrike(hit,desktop,serve){
   const {p,v,w}=this.ball
+  if(serve&&this.manual&&this.apex-this.launch<.16){this.end(1,'토스 높이 부족');return}
   if(serve&&(p.z<1.37||p.y<H||this.beforeFall)){this.feedback(0,true,hit);this.end(1,'서브 위치 위반');return}
   if(!serve&&this.bounces<(this.serve?2:1)){this.feedback(0,false,hit);this.end(1,'바운드 전 타격');return}
   if(serve&&(desktop||this.autoServe)){
@@ -210,8 +248,9 @@ export class Match{
    if(!this.practice)this.score[who]++
    this.tease=who===1&&this.s.tease&&!this.tutorial&&!this.practice&&this.rand()<.16
    if(!this.practice&&!this.tutorial&&!this.s.level){
-    const change=(who===0?.04:-.038)+Math.min(.022,this.rally*.002)+.014*(this.returns/Math.max(1,this.receives)-.55)
-    this.skill=clamp(this.skill+change,.04,.96)
+    const deficit=this.score[1]-this.score[0]
+    const change=who===0?.022+Math.min(.018,this.rally*.0016):-.051-Math.min(.036,Math.max(0,deficit)*.009)
+    this.skill=clamp(this.skill+change,.035,.96)
    }
    this.tries++
    if(!this.practice||this.tries%4===0)this.emit('talk',this.tease?'taunt':this.rally>=8?'breath':who===1?'win':this.lastHit.speed>9?'wow':'lose')
@@ -267,11 +306,18 @@ export class Match{
    if(!advanceReplay(this,dt))this.completeExercise()
    return
   }
+  if(this.hand.held){
+   if(!hand||!this.hand.push(hand,dt))this.cancelBall()
+   else{this.ball.p.copy(hand);this.ball.p.y+=.055}
+  }
   if(this.exercise?.guided&&waitForLift(this,dt,c))return
   const count=Math.ceil(dt/STEP),h=dt/count,b=this.ball
+  const bladeSpeed=dt>.003?a.p.distanceTo(c.p)/dt:0
+  const acceleration=dt>.003?clamp((bladeSpeed-this.previousSpeed)/dt,-130,130):0
+  this.previousSpeed=bladeSpeed
   // Controller speed is measured once per real frame. A miss has air noise only.
   if((this.phase==='play'||this.phase==='toss')&&this.clock>=this.nextWhoosh&&dt>.003){
-   const speed=a.p.distanceTo(c.p)/dt
+   const speed=bladeSpeed
    if(speed>2.65&&speed<21&&c.p.z<a.p.z+.006){
     this.nextWhoosh=this.clock+.235
     this.emit('swing',{p:c.p,speed})
@@ -291,8 +337,7 @@ export class Match{
     if(this.server&&this.time>=1.17-1e-7){
      this.set('aiToss');b.v.set(0,2.38,0);this.emit('toss',{p:b.p,side:1})
     }else if(!this.server){
-     if(!this.autoServe&&hand)b.p.copy(hand)
-     else b.p.set(.17*this.s.hand,1,1.63)
+     if(!this.hand.held)b.p.set(-.17*this.s.hand,1,1.63)
     }
    }else{
     old.copy(b.p);fly(b,h)
@@ -300,10 +345,14 @@ export class Match{
      if(this.time>=.465-1e-7)this.aiStrike(true)
     }else{
      const tossing=this.phase==='toss'
+     if(tossing&&this.manual)this.apex=Math.max(this.apex,b.p.y)
      this.beforeFall=tossing&&b.v.y>=0
+     if(tossing&&this.manual&&b.v.y<0&&this.apex-this.launch<.16){
+      b.v.setScalar(0);this.set('ready');this.tip='토스가 낮아요  ·  16cm 이상 다시 던지세요';return
+     }
      const validBall=this.side===1||tossing
      const canHit=validBall&&b.p.z>.04&&(!tossing||b.v.y<0)
-     const hit=canHit&&contact(b,old,prev,now,h,this.s,this.helper*.018)
+     const hit=canHit&&contact(b,old,prev,now,h,this.s,this.helper*.018,acceleration)
      if(hit&&!tossing&&this.bounces<(this.serve?2:1)&&b.p.z>1.37){this.feedback(0,false,hit);this.end(0,'아웃')}
      else if(hit)this.playerStrike(hit,desktop,tossing)
      else if(tossing&&this.autoServe&&this.time>.47){

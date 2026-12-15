@@ -89,6 +89,31 @@ function shakehand(B){
  align(B.R_Thumb3,null,new V(-.01,-.061,.014))
  return wrist
 }
+// Solve the authored rig in its original frame, then reflect the entire
+// kinetic chain. Both grips, contact points and planted feet must agree.
+function leftFrame(){
+ const frame={feet:[{},{}],ball:{p:v(),v:v(),w:v()}}
+ const plan={p:v()},stroke={p:v()}
+ function reflectShot(dst,src){
+  if(!src)return null
+  dst.at=src.at;dst.go=src.go;dst.read=src.read;dst.back=src.back
+  dst.kind=src.kind;dst.variation=src.variation;dst.miss=src.miss
+  dst.check=src.check;dst.strain=src.strain;dst.wrongSide=-(src.wrongSide||0)
+  if(src.p){dst.p.copy(src.p);dst.p.x*=-1}
+  return dst
+ }
+ return g=>{
+  for(const k of ['s','phase','server','time','clock','tease','winner','aiZ','vz','az','brake','land','split'])frame[k]=g[k]
+  frame.aiX=-g.aiX;frame.moving=-g.moving;frame.ax=-g.ax
+  for(let i=0;i<2;i++){
+   const f=g.feet?.[1-i],a=frame.feet[i]
+   if(f){Object.assign(a,f);a.x=-f.x;a.yaw=-f.yaw;a.side=-f.side}
+  }
+  frame.plan=reflectShot(plan,g.plan);frame.stroke=reflectShot(stroke,g.stroke)
+  for(const k of ['p','v','w'])if(g.ball[k]){frame.ball[k].copy(g.ball[k]);frame.ball[k].x*=-1}
+  return frame
+ }
+}
 export class Rival{
  constructor(scene,racket,renderer,camera){
   Object.assign(this,{scene,racket,renderer,camera,ticket:0,loaded:-1})
@@ -161,6 +186,8 @@ export class Rival{
     if(o.morphTargetDictionary)morph.push(o)
    }
   })
+  root.scale.x=Math.abs(root.scale.x)
+  const scaleX=root.scale.x,mirror=index===2?leftFrame():null
   root.position.set(0,0,0);root.updateMatrixWorld(true)
   const legs=[chain(B,'R',true),chain(B,'L',true)],arms=[chain(B,'R'),chain(B,'L')]
   const ankleY=pos(B.R_Foot,a).y+[.046,.012,.004][index]
@@ -189,6 +216,7 @@ export class Rival{
   const fingerCurl=curl.map(o=>o.name.includes('Index')?.47:o.name.includes('Little')?.84:.68)
   let sway=0,lag=0,carryX=0,carryZ=0,prevTime=-1
   this.animate=(g,t,dt,voice,menu)=>{
+   if(mirror){root.scale.x=scaleX;g=mirror(g)}
    const posX=menu?0:g.aiX,run=menu?0:g.moving
    const serving=!menu&&g.server&&(g.phase==='ready'||g.phase==='aiToss')
    const toss=g.phase==='aiToss'
@@ -220,14 +248,19 @@ export class Rival{
    const tease=g.tease&&!menu&&g.time<1.74?smooth(g.time/.22)*(1-smooth((g.time-1.29)/.45))*(.5-.5*Math.cos(g.time*10.55)):0
    const celebrate=!menu&&g.phase==='break'&&g.winner===1&&!g.tease?Math.sin(Math.PI*clamp(g.time/1.46,0,1)):0
    const live=!menu&&g.feet
-   const recoil=g.plan?.check?g.plan.check*Math.sin(Math.PI*clamp((g.clock-g.plan.go+.037)/.212,0,1))**2:0
+   // Brake at the hips, catch the weight and release before the ball arrives.
+   const age=g.plan?g.clock-g.plan.go:0
+   const wrong=g.plan?.wrongSide||0
+   const shock=Math.max(g.plan?.check||0,Math.abs(wrong)*.76)*(1-hitWeight)
+   const recoil=shock*smooth((age+.026)/.082)*(1-smooth((age-.087)/.153))
+   const chase=shock*smooth((age-.076)/.107)*(1-smooth((age-.2)/.132))
    const split=live?g.split:0,brake=live?g.brake:0,ax=live?g.ax:0,az=live?g.az:0
    const breath=Math.sin(t*3.6+index)
    const beat=menu||serving||g.phase!=='play'?0:.5+.5*Math.sin(t*(quick?20:15))
    const load=live?g.feet[1].load-.5:0
    const weight=(back?-1:1)*(after*(quick?.035:.077)-prep*(soft?.083:high?.084:quick?.035:.066))
    const crouch=(menu?.045:[.127,.149,.167][index])+.008*breath+tease*.091+prep*(high?.027:.053)+
-       .032*brake+.009*(live?g.land:0)+beat*.011-.021*split-.032*after-.024*celebrate+.013*impact+.031*recoil
+       .032*brake+.009*(live?g.land:0)+beat*.011-.021*split-.032*after-.024*celebrate+.013*impact+.067*recoil+.024*chase
    const turnPower=(back?.55:1)*(soft?1.15:burst?.92:quick?.74:high?1.19:1)
    const coil=(back?-1:1)*turnPower
    // Positive yaw carries the right shoulder forward. The hip leads the chest.
@@ -240,9 +273,9 @@ export class Rival{
    const hips=bh?-.073+.093*lead+.043*drive+ref*trace[6]*.6:coil*(-.34*prep+.34*after+.15*uncoil)*(1-.32*ref)-.073+ref*trace[6]*1.8
    const strikeTurn=(back?.324:-.168)*hitWeight*(1-.66*after)
    const chest=bh?.12*lead+(quick?.185:cut?.247:.227)*drive+ref*trace[7]*.62:coil*(-.51*prep+.49*after-.045*impact)*(1-.43*ref)+strikeTurn+ref*trace[7]*2.53
-   const lean=clamp(-run*.044-ax*.004+weight*.56-ref*trace[9]*1.46,-.235,.235)
+   const lean=clamp(-wrong*recoil*.22-run*.044-ax*.004+weight*.56-ref*trace[9]*1.46,-.235,.235)
    const baseZ=menu?-1.82:(g.aiZ??-s.home)
-   root.position.set(posX+weight+.006*load,-crouch,baseZ+.037*after-.04*prep-.022*recoil)
+   root.position.set(posX+weight+.006*load+wrong*.045*recoil,-crouch,baseZ+.037*after-.04*prep-.060*recoil+.035*chase)
    // During the return step the trailing shoe is still carrying weight.
    // Transfer some motion to the following step before the rear knee locks.
    let cx=0,cz=0
@@ -271,8 +304,8 @@ export class Rival{
    for(const o of hair){o.rotateZ(.013*breath+sway);o.rotateX(lag)}
    root.updateMatrixWorld(true)
    rotate(B.C_Hips,0,hips,lean*.25)
-   rotate(B.C_Spine,menu?.04:.226-.113*recoil+.122*prep+.09*tease+.003*az+ref*trace[8]*1.58,chest*.45,lean*.55)
-   rotate(B.C_Chest,.035-.073*recoil+.016*breath-(soft?.124*mask:high?.168:0)*motion,chest*.55,lean*.2+after*.07)
+   rotate(B.C_Spine,menu?.04:.226-.215*recoil+.13*chase+.122*prep+.09*tease+.003*az+ref*trace[8]*1.58,chest*.45,lean*.55)
+   rotate(B.C_Chest,.035-.128*recoil+.068*chase+.016*breath-(soft?.124*mask:high?.168:0)*motion,chest*.55,lean*.2+after*.07)
    const upperTurn=lead*.071+drive*.049
    if(upperTurn)rotate(B.C_UpperChest,.034*lead,upperTurn,0)
    // The shoulder blade glides around the rib cage as the clavicle turns.
@@ -289,9 +322,12 @@ export class Rival{
     const thrown=toss?smooth(g.time/.26):0
     start.lerp(tmp.set(posX-.15,1.08+.021*breath,baseZ+.405),1-thrown)
    }
+   start.y+=.162*recoil-.092*chase
+   start.z+=-.091*recoil+.11*chase
+   start.x-=.084*recoil
    tip.copy(start)
    if(motion>0){
-    goal.copy(shot?.p||tmp.set(.317,1.038,-1.565))
+    goal.copy(shot?.p||tmp.set(mirror?-.317:.317,1.038,-1.565))
     if(shot?.miss)goal.x+=back?-.21:.21
     // Stroke length follows the player and the incoming ball.
     const size=soft?(back?.83:1.05):burst?(quick?.73:.87):service?.65:quick?.6:high?1.12:1
@@ -342,7 +378,7 @@ export class Rival{
    if(hitWeight>0&&!shot?.miss){
     // Anticipate the reach during the backswing so low balls do not pull
     // the pelvis forward in a single frame.
-    const center=shot?.p||tmp.set(.317,1.038,-1.565)
+    const center=shot?.p||tmp.set(mirror?-.317:.317,1.038,-1.565)
     const heading=clamp(-center.x*.34,-.21,.21)+(back?-.156:.186)
     blade.setFromEuler(e.set(slope,heading,(back?-1:1)*roll,'YXZ'))
     if(back)blade.multiply(face)
@@ -420,12 +456,12 @@ export class Rival{
    // Follow through with a tucked counterarm. The toss and the recovery
    // use one continuous path and a single signed roll for the open palm.
    const sideReach=back?.072*motion:-.076*prep
-   off.set(root.position.x+.208+sideReach-.078*after+trace[3]*ref,
-    1.08+.095*recoil+.012*breath+celebrate*.21+.053*prep+.033*after-tease*.084+trace[4]*ref*1.76,
+   off.set(root.position.x+.208+.129*recoil+sideReach-.078*after+trace[3]*ref,
+    1.08+.184*recoil+.012*breath+celebrate*.21+.053*prep+.033*after-tease*.084+trace[4]*ref*1.76,
     root.position.z+.32+.011*breath+.043*prep-.034*after-(back?.09*motion:0)+trace[5]*ref)
    if(serving){
     const tossY=toss?1.025+.074*Math.sin(Math.min(g.time/.233,1)*Math.PI):g.ball.p.y
-    handHold.set(.317,tossY-.036,-1.624)
+    handHold.set(mirror?-.317:.317,tossY-.036,-1.624)
     off.lerp(handHold,1-handRelease)
    }
    if(menu)off.set(posX+.205,1.016+.018*breath,baseZ+.145)
@@ -441,7 +477,12 @@ export class Rival{
    freeWrist.copy(freeSpin).multiply(leftPalm)
    B.L_Hand.quaternion.copy(B.L_Hand.parent.getWorldQuaternion(wrist).invert()).multiply(freeWrist)
    B.L_Hand.updateMatrixWorld(true)
-   // The face's independent eye and lip channels were updated above.
+   if(mirror){
+    root.position.x*=-1;root.scale.x=-scaleX
+    this.racket.position.x*=-1
+    this.racket.quaternion.y*=-1;this.racket.quaternion.z*=-1
+    root.updateMatrixWorld(true)
+   }
   }
  }
 }

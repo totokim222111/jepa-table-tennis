@@ -567,6 +567,10 @@ Net uses cloth foley. UI scoring cues are synthesized.
 One Paw Ahead | ACID310 score and local YuE2-3B remake.
 The local model identifies the weights as CC BY-NC 4.0.
 https://creativecommons.org/licenses/by-nc/4.0/
+Court cats | Quaternius, Cat (2023) & Cat (2022), CC0 1.0
+https://poly.pizza/m/qKICY6xla2
+https://poly.pizza/m/2f54vbV0In
+https://creativecommons.org/publicdomain/zero/1.0/
 Opening motion | three MM Video shots, Korean Drama 3 dubbing and an original WebGL end title.
 Earth coastlines | Natural Earth, world-atlas 2.0.2
 https://github.com/topojson/world-atlas

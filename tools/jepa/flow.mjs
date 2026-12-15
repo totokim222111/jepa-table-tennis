@@ -6,6 +6,7 @@ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Fi
 const entry=process.argv[2]||'http://127.0.0.1:5237/'
 const fixture=!!process.env.TEST_MOVIE,fixed=!!process.env.FIXED_STEP
 const errors=[],report=[]
+fs.mkdirSync('qa/v7',{recursive:true})
 try{
  for(const xr of [false,true]){
   const p=await browser.newPage({viewport:{width:960,height:540}})
@@ -31,10 +32,10 @@ try{
    if(fixture)await p.click('#opening button')
    else await p.evaluate(()=>{const v=__qaHook.intro.video;v.currentTime=v.duration-.62})
   }
-  await page('fit')
+  await page('starter');await click('라켓 맞추기  ▶');await page('fit')
   assert.ok(await p.evaluate(()=>!__qaHook.intro&&!document.querySelector('video')))
   await click('다음  ▶');await page('anticipate')
-  if(!xr)await p.locator('#menu').screenshot({path:'qa/v5/anticipate.png'})
+  if(!xr)await p.locator('#menu').screenshot({path:'qa/v7/anticipate.png'})
   if(fixed)await p.evaluate(()=>__qaHook.freeze(true))
   await click('첫발 체험 시작')
   await p.evaluate(()=>{
@@ -53,7 +54,7 @@ try{
   for(let i=0;i<3;i++){
    if(i===1&&!fixed){
     await p.waitForFunction(()=>__qaHook.game.phase==='review'||__qaHook.ui.page==='compare')
-    if(!xr)await p.screenshot({path:'qa/v5/review.png'})
+    if(!xr)await p.screenshot({path:'qa/v7/review.png'})
    }
    if(fixed)await p.evaluate(async()=>{
     const {game,input}=__qaHook,a={p:input.current.p.clone(),q:input.current.q.clone()}
@@ -74,7 +75,7 @@ try{
    if(i===1&&fixed)assert.ok(res.hit?.high&&res.hit.lowZ<-.03&&res.hit.turned&&res.hit.forwardMs>0)
    assert.ok(res.stats.completed>0&&res.hit?.ready)
    data.exercises.push(res)
-   if(!xr&&i===2)await p.locator('#menu').screenshot({path:'qa/v5/compare.png'})
+   if(!xr&&i===2)await p.locator('#menu').screenshot({path:'qa/v7/compare.png'})
    await click(i===2?'대전 선택으로':'다음 동작  ▶')
   }
   if(fixed)await p.evaluate(()=>__qaHook.freeze(false))
@@ -87,5 +88,5 @@ try{
  assert.deepEqual(errors,[])
 }finally{
  await browser.close()
- fs.writeFileSync('qa/v5/'+(fixture?'fixture':fixed?'steps':'flow')+'.json',JSON.stringify({report,errors},null,2))
+ fs.writeFileSync('qa/v7/'+(fixture?'fixture':fixed?'steps':'flow')+'.json',JSON.stringify({report,errors},null,2))
 }

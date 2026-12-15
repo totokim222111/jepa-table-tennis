@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {landscapes} from './scenery.js'
+import {cats} from './cats.js'
 import {H} from './physics.js'
 export function canvas(w,h,fn){
  const c=document.createElement('canvas');c.width=w;c.height=h
@@ -118,6 +120,8 @@ export function world(scene,renderer,flat){
  const geo=new T.Group()
  const box=(...a)=>block(geo,...a)
  const navy=paint(0x10213a,.37,.28),steel=paint(0xb7c1d7,.3,.91),blue=paint(0x1746a5,.55),amber=basic(0xffc246),lamp=basic(0xfff9db),led=basic(0x68deff)
+ const original=new T.Group()
+ scene.add(original)
  scene.background=new T.Color(0x8baee2)
  if(!flat){
  const sky=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:`
@@ -135,7 +139,7 @@ export function world(scene,renderer,flat){
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`})
- mesh(scene,new T.SphereGeometry(68,48,18),sky)
+ mesh(original,new T.SphereGeometry(68,48,18),sky)
  for(let i=0;i<2;i++){
   const map=new T.TextureLoader().load('/bay'+i+'.webp');map.colorSpace=T.SRGBColorSpace
   const r=i?26:45
@@ -147,7 +151,7 @@ export function world(scene,renderer,flat){
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.147,.222),haze);
    `)
   }
-  mesh(scene,new T.CylinderGeometry(r,r,r*.52,128,1,true),city,0,i?.58:.53,0)
+  mesh(original,new T.CylinderGeometry(r,r,r*.52,128,1,true),city,0,i?.58:.53,0)
  }
  }
  const grain=canvas(1024,1024,(g,w,h)=>{
@@ -176,7 +180,8 @@ export function world(scene,renderer,flat){
   g.translate(512,512);g.rotate(Math.PI);g.fillText('JEPA TABLE TENNIS',0,-360,905)
   for(let i=0;i<29000;i++){g.fillStyle='#e5fbff14';g.fillRect(rand()*1024-512,rand()*1024-512,1.6,1.6)}
  })
- plane(geo,paint(0xffffff,.68,0,{map:floor}),0,.004,0,5.7,8.6,down)
+ const mat=paint(0xffffff,.68,0,{map:floor})
+ plane(geo,mat,0,.004,0,5.7,8.6,down)
  const shadow=canvas(128,128,g=>{let c=g.createRadialGradient(64,64,1,64,64,64);c.addColorStop(0,'#000621ec');c.addColorStop(.52,'#0008257a');c.addColorStop(1,'#00031000');g.fillStyle=c;g.fillRect(0,0,128,128)})
  const shade=basic(0xffffff,{map:shadow,transparent:true,depthWrite:false,opacity:.77})
  plane(geo,shade,0,.007,0,3.65,5,down)
@@ -360,6 +365,8 @@ export function world(scene,renderer,flat){
  plane(geo,basic(0xf4fdff,{map:net,transparent:true,side:T.DoubleSide,depthWrite:false}),0,.833,0,1.68,.148)
  box(lamp,0,.906,0,1.685,.013,.008)
  merge(geo,scene)
+ const venue=landscapes(scene,original,key,rim,mat,navy)
+ const pets=cats(scene,shade)
  const ball=mesh(scene,new T.SphereGeometry(.02,18,12),paint(0xffeee0,.42,0,{emissive:0x695648}))
  mesh(ball,new T.SphereGeometry(.0214,14,10),basic(0x923818,{side:T.BackSide}))
  const shadowBall=plane(scene,shade,0,.762,0,.06,.06,down)
@@ -387,7 +394,7 @@ export function world(scene,renderer,flat){
   verts.push(Math.cos(a)*r*.48,Math.sin(a)*r*.48,0,Math.cos(a)*r,Math.sin(a)*r,.08)
  }
  sparkGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3));fx.add(sparks)
- return {player,other,ball,foot,coach(g,hidden){
+ return {player,other,ball,foot,pets,venue,coach(g,hidden){
   const e=g.exercise
   cue.visible=!!(!hidden&&e?.guided&&g.phase!=='review'&&!e.hit&&g.phase!=='done'&&g.rally<=1)
   if(!cue.visible)return
@@ -406,9 +413,11 @@ export function world(scene,renderer,flat){
  },impact(p,isMine){
   fx.position.copy(p);life=.15;bursts.material.color.setHex(isMine?0xffdb26:0x76e6ff)
  },update(g,dt,panel){
-  ball.position.copy(g.ball.p);ball.visible=!panel&&g.phase!=='break'
+  ball.position.copy(g.ball.p)
+  ball.visible=!panel&&g.phase!=='break'&&!(g.phase==='ready'&&g.manual&&!g.server&&!g.hand.held)
+  pets.update(g,dt,panel,ball)
   const {x,y,z}=g.ball.p
-  shadowBall.visible=ball.visible&&Math.abs(x)<.766&&Math.abs(z)<1.37&&y>H-.02
+  shadowBall.visible=g.phase!=='break'&&ball.visible&&Math.abs(x)<.766&&Math.abs(z)<1.37&&y>H-.02
   shadowBall.position.set(x,.762,z);shadowBall.scale.setScalar(1+Math.abs(y-H)*1.65)
   const f=panel?null:g.feet
   const home=panel?-1.82:g.aiZ??-1.93
@@ -418,6 +427,7 @@ export function world(scene,renderer,flat){
    contactPatch(1+k,step?.x??(k?.16:-.16),(step?.z??home)+.036,step?.yaw??0,.28*fade,.46*fade)
   }
   foot.instanceMatrix.needsUpdate=true
+  player.scale.set((g.s.batSize??100)*.01,(g.s.batSize??100)*.01,1)
   player.setSheets(g.s.fh?.[0],g.s.bh?.[0])
   other.setSheets(g.s.player===1?3:1,g.s.player===2?4:0)
   target.visible=g.arc&&!panel;target.position.copy(g.target||g.ball.p);target.position.y=.763

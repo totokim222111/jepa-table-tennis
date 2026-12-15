@@ -1,9 +1,10 @@
+import {Dialogue,options} from './dialogue.js'
 import {speechTrack,readSpeech} from './speech.js'
 import {cast} from './game.js'
 import {clamp} from './physics.js'
 import slices from './foley.json' with {type:'json'}
 export class Mixer{
- constructor(settings){this.s=settings;this.voices=new Map();this.lastLine=new Map();this.lastSample={};this.sub='';this.ends=0;this.face={level:0,tone:new Float32Array(5)}}
+ constructor(settings,random=Math.random){this.s=settings;this.voices=new Map();this.dialogue=new Dialogue(random);this.lastSample={};this.sub='';this.ends=0;this.face={level:0,tone:new Float32Array(5)}}
  prepare(){
   if(!this.ctx){
    this.ctx=new AudioContext({latencyHint:'interactive'})
@@ -24,8 +25,9 @@ export class Mixer{
   if(!this.ctx||this.voices.has(id))return
   const clips={};this.voices.set(id,clips)
   fetch('/voice/'+id+'.json').then(r=>r.json()).then(async meta=>{
-   // Bound simultaneous decodes on the headset, prioritising the opening line.
-   const queue=Object.entries(meta).sort(([a],[b])=>Number(b==='start')-Number(a==='start'))
+   // Decode the opening pool first, with three requests in flight at most.
+   const openers=new Set(options(id,'start',meta))
+   const queue=Object.entries(meta).sort(([a],[b])=>Number(openers.has(b))-Number(openers.has(a)))
    const next=async()=>{
     while(queue.length){
      const [k,text]=queue.shift()
@@ -46,23 +48,9 @@ export class Mixer{
   if(!ctx||!this.s.volume)return
   if(ctx.currentTime<this.ends+.19&&key!=='match'&&key!=='start')return
   const id=cast[this.s.player].id
-  const category=k=>{
-   if(k===(id==='claude'?'wow4':'wow2'))return 'blocked'
-   if(id==='gemhwang'&&k==='breath2')return 'rescue'
-   return k.replace(/\d+$/,'')
-  }
-  const candidates=tag=>Object.keys(pool).filter(k=>category(k)===tag)
-  let tag=key,options=candidates(tag)
-  if(!options.length){
-   tag=({smash:'effort',wow:'lose',rally:'effort',win:'effort',fooled:'short',read:'short',exhale:'breath',rescue:'exhale',blocked:'wow'})[key]
-   options=candidates(tag)
-  }
-  if(!options.length)return
-  const group=id+'/'+tag,prev=this.lastLine.get(group)
-  if(options.length>1)options=options.filter(k=>k!==prev?.k)
-  else if(prev?.k===options[0]&&ctx.currentTime-prev.time<7&&key!=='match'&&key!=='start')return
-  const k=options[Math.floor(Math.random()*options.length)],clip=pool[k]
-  this.lastLine.set(group,{k,time:ctx.currentTime})
+  const k=this.dialogue.pick(id,key,pool)
+  if(!k)return
+  const clip=pool[k]
   this.muteVoice()
   const source=ctx.createBufferSource(),gain=ctx.createGain()
   this.source=source;source.buffer=clip.buf;gain.gain.value=this.s.volume*(key==='exhale'?.008:.011)

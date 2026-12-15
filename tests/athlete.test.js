@@ -4,6 +4,30 @@ import {styles,moveAthlete,resetAthlete} from '../src/athlete.js'
 import {incoming} from '../tools/drills.js'
 import {pose,STEP} from '../src/physics.js'
 
+test('a backward read loads a longer stride and delays the first forward step without editing the read',()=>{
+ for(let player=0;player<3;player++){
+  const reader=Object.freeze({fresh:()=>true,confidence:.8,push:-.1,step:0})
+  const g={s:{player},clock:0,skill:.95,server:0,side:1,phase:'play',reader}
+  resetAthlete(g)
+  for(let n=0;n<160;n++){
+   g.clock+=STEP;moveAthlete(g,STEP)
+   assert.ok(g.feet.some(f=>f.phase===1))
+  }
+  const home=styles[player].home
+  assert.ok(g.aiZ < -home-.145)
+  const launch=plantTime=>{
+   const s={...g,feet:g.feet.map(f=>({...f})),plan:{start:g.clock,go:g.clock,x:0,z:-home+.2,plantTime}}
+   for(let n=1;n<=100;n++){
+    s.clock+=STEP;moveAthlete(s,STEP)
+    if(s.vz>.18&&s.aiZ>g.aiZ+.003)return n
+   }
+   assert.fail('did not push forward')
+  }
+  assert.ok(launch(.11)-launch(0)>=7)
+  assert.equal(reader.push,-.1)
+ }
+})
+
 test('same ball, three contact depths and recoveries',()=>{
  for(const x of [-.56,.075,.38]){
   const feed=styles.map((s,i)=>incoming(i,x,5.4))
@@ -15,7 +39,7 @@ test('same ball, three contact depths and recoveries',()=>{
    const p=pose();p.p.x=4
    for(let j=0;j<130&&!g.stroke;j++)g.update(1/72,p,p,false)
    assert.ok(g.stroke&&!g.stroke.miss)
-   assert.equal(g.stroke.back,x>0)
+   assert.equal(g.stroke.back,g.s.player===2?x<.114:x>0)
    assert.equal(g.ball.w.x<0,g.s.player===2)
   }
  }
