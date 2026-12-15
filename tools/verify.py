@@ -10,7 +10,7 @@ def verify(p):
  return {'file':p.relative_to('dist').as_posix(),'status':response.status_code,'match':response.content==data,'size':len(data)}
 with ThreadPoolExecutor(6) as pool:
  checks=list(pool.map(verify,files))
-Path('qa/published.json').write_text(json.dumps(checks,indent=2))
+Path('qa/published.json').write_text(json.dumps(checks,indent=2),encoding='utf-8',newline='\n')
 bad=[r for r in checks if r['status']!=200 or not r['match']]
 print(len(files),'assets checked',len(bad),'errors',bad[:5])
 if bad:sys.exit(1)

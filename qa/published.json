@@ -21,7 +21,7 @@
     "file": "index.html",
     "status": 200,
     "match": true,
-    "size": 892
+    "size": 871
   },
   {
     "file": "jepa.webp",
@@ -33,7 +33,7 @@
     "file": "LICENSES.txt",
     "status": 200,
     "match": true,
-    "size": 29384
+    "size": 29038
   },
   {
     "file": "opening.mp4",
@@ -987,7 +987,7 @@
     "file": "voice/chatjip.json",
     "status": 200,
     "match": true,
-    "size": 670
+    "size": 648
   },
   {
     "file": "voice/claude-breath.ogg",
@@ -1089,7 +1089,7 @@
     "file": "voice/claude.json",
     "status": 200,
     "match": true,
-    "size": 594
+    "size": 576
   },
   {
     "file": "voice/gemhwang-breath.ogg",
@@ -1221,6 +1221,6 @@
     "file": "voice/gemhwang.json",
     "status": 200,
     "match": true,
-    "size": 738
+    "size": 715
   }
 ]
