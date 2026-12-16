@@ -1,9 +1,12 @@
 import {PlayerStore} from './player-store.js'
 import {StrokeMemory} from './stroke-memory.js'
 import {StrokeJEPA} from './stroke-model.js'
+import {BodyJEPA} from './body-model.js'
+import {WIDTH} from './body-observation.js'
+import {FRAMES} from './observations.js'
 import modelURL from './stroke-jepa.onnx?url'
 
-const model=new StrokeJEPA(),memory=new StrokeMemory()
+const model=new StrokeJEPA(),motionModel=new BodyJEPA(),memory=new StrokeMemory()
 let run=frames=>model.infer(frames),engine='JS'
 
 // Only the explicit ONNX benchmark downloads the additional WASM runtime.
@@ -29,7 +32,8 @@ async function init(onnx){
   }catch(e){console.warn('ONNX unavailable, using JS',e.message);engine='JS fallback'}
  }
  const test=new Float32Array(54)
- for(let i=0;i<32;i++)await run(test)
+ const body=new Float32Array(WIDTH*FRAMES)
+ for(let i=0;i<32;i++){await run(test);motionModel.infer(body)}
  postMessage({ready:true,engine})
 }
 
@@ -79,7 +83,8 @@ async function handle(data){
  const key=data.profile*8+(x>0?1:0)+(eta<.46?2:0)+(depth>.72?4:0)
  const stat=profiles.bias.get(key)
  const bias=stat?Math.max(-.09,Math.min(.09,stat.bias*Math.min(1,stat.n/6))):0
- postMessage({...adapted,rawDepth:depth,key,bias:bias*(1-adapted.trust),cost:performance.now()-t})
+ const extra=data.motion?motionModel.infer(data.motion):null
+ postMessage({...adapted,...extra,rawDepth:depth,key,bias:bias*(1-adapted.trust),cost:performance.now()-t})
 }
 // A reload, change of profile or erase must never race an earlier write.
 let queue=Promise.resolve()

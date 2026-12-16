@@ -1,0 +1,152 @@
+[
+  {
+    "key": "base",
+    "player": 2,
+    "shots": 4521,
+    "active": 0,
+    "wrong": 542,
+    "right": 2485,
+    "noStep": 1494,
+    "absCm": 4.13564736563091
+  },
+  {
+    "key": "racket",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 379,
+    "right": 2457,
+    "noStep": 1685,
+    "absCm": 3.849965796241886
+  },
+  {
+    "key": "noFree",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 383,
+    "right": 2448,
+    "noStep": 1690,
+    "absCm": 3.8254418335637363
+  },
+  {
+    "key": "supervised",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 397,
+    "right": 2454,
+    "noStep": 1670,
+    "absCm": 3.833755328921383
+  },
+  {
+    "key": "full",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 400,
+    "right": 2466,
+    "noStep": 1655,
+    "absCm": 3.839109248375113
+  },
+  {
+    "key": "base",
+    "player": 0,
+    "shots": 4521,
+    "active": 0,
+    "wrong": 428,
+    "right": 2019,
+    "noStep": 2074,
+    "absCm": 3.0517949327850222
+  },
+  {
+    "key": "racket",
+    "player": 0,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 259,
+    "right": 1931,
+    "noStep": 2331,
+    "absCm": 2.7387413714652946
+  },
+  {
+    "key": "noFree",
+    "player": 0,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 248,
+    "right": 1926,
+    "noStep": 2347,
+    "absCm": 2.715473874435833
+  },
+  {
+    "key": "supervised",
+    "player": 0,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 260,
+    "right": 1915,
+    "noStep": 2346,
+    "absCm": 2.7196377524440143
+  },
+  {
+    "key": "full",
+    "player": 0,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 257,
+    "right": 1920,
+    "noStep": 2344,
+    "absCm": 2.721333736373269
+  },
+  {
+    "key": "base",
+    "player": 1,
+    "shots": 4521,
+    "active": 0,
+    "wrong": 201,
+    "right": 975,
+    "noStep": 3345,
+    "absCm": 1.8884579549461895
+  },
+  {
+    "key": "racket",
+    "player": 1,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 100,
+    "right": 842,
+    "noStep": 3579,
+    "absCm": 1.6705207748488804
+  },
+  {
+    "key": "noFree",
+    "player": 1,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 83,
+    "right": 831,
+    "noStep": 3607,
+    "absCm": 1.6539392324307016
+  },
+  {
+    "key": "supervised",
+    "player": 1,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 94,
+    "right": 828,
+    "noStep": 3599,
+    "absCm": 1.6581353126069505
+  },
+  {
+    "key": "full",
+    "player": 1,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 91,
+    "right": 815,
+    "noStep": 3615,
+    "absCm": 1.652251269469204
+  }
+]

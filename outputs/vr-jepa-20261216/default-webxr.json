@@ -1,0 +1,49 @@
+{
+  "small": false,
+  "rows": [
+    {
+      "engine": "JS",
+      "bodyReads": 7,
+      "completed": 7,
+      "stale": 0,
+      "skipped": 0,
+      "p95ms": 0.4,
+      "roundTrip95ms": 4.7,
+      "frame95ms": 18,
+      "over2": 0,
+      "frameCount": 40,
+      "slowFrames": 0,
+      "limit": 36,
+      "learned": 0,
+      "hand": 1,
+      "attempts": 7,
+      "hits": 1,
+      "phase": "play",
+      "free": true,
+      "tracking": true,
+      "eyes": 2
+    },
+    {
+      "engine": "JS",
+      "bodyReads": 7,
+      "completed": 7,
+      "stale": 0,
+      "skipped": 0,
+      "p95ms": 0.2,
+      "roundTrip95ms": 6.1,
+      "frame95ms": 19.1,
+      "over2": 0,
+      "frameCount": 41,
+      "slowFrames": 0,
+      "limit": 36,
+      "learned": 0,
+      "hand": -1,
+      "attempts": 7,
+      "hits": 1,
+      "phase": "play",
+      "free": true,
+      "tracking": true,
+      "eyes": 2
+    }
+  ]
+}

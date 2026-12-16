@@ -41,7 +41,7 @@ export function stats(reader){
   const a=values.slice(0,Math.min(n,values.length)).sort()
   return +a[Math.ceil(a.length*.95)-1].toFixed(3)
  }
- return {engine:reader.engine,completed:reader.completed,stale:reader.stale,skipped:reader.skipped,
+ return {engine:reader.engine,bodyReads:reader.bodyReads,completed:reader.completed,stale:reader.stale,skipped:reader.skipped,
   p95ms:percentile(reader.costs,reader.completed),roundTrip95ms:percentile(reader.delays,reader.completed),
   frame95ms:percentile(reader.frames,reader.frameCount),over2:reader.over2,frameCount:reader.frameCount,
   slowFrames:reader.slowFrames,limit:reader.rateLimit,learned:reader.learned}

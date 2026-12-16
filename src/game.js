@@ -305,7 +305,7 @@ export class Match{
   }
   this.bounces++
  }
- update(dt,a,c,desktop,hand,click=false){
+ update(dt,a,c,desktop,hand,click=false,trackers=null){
   if(this.phase==='idle'||this.phase==='done')return
   if(this.phase==='review'){
    if(!advanceReplay(this,dt))this.completeExercise()
@@ -392,7 +392,8 @@ export class Match{
    const {dy,dz}=this.court
    observedBat.p.set(c.p.x,c.p.y-dy,c.p.z-dz);observedBat.q.copy(c.q)
    observedBall.set(b.p.x,b.p.y-dy,b.p.z-dz)
-   this.reader.sample(this.clock,observedBat,observedBall,this.skill,this.s.player,(desktop?6:this.s.assist*2)+(this.s.hand===1?1:0))
+   this.reader.sample(this.clock,observedBat,observedBall,this.skill,this.s.player,(desktop?6:this.s.assist*2)+(this.s.hand===1?1:0),
+    desktop?null:trackers,this.court,this.s.hand)
   }
  }
 }

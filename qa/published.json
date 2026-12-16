@@ -54,16 +54,16 @@
     "size": 287056
   },
   {
+    "file": "assets/index-C7dGeEfU.js",
+    "status": 200,
+    "match": true,
+    "size": 782705
+  },
+  {
     "file": "assets/index-CjOQ5OGQ.css",
     "status": 200,
     "match": true,
     "size": 83932
-  },
-  {
-    "file": "assets/index-D38Zs3fV.js",
-    "status": 200,
-    "match": true,
-    "size": 780602
   },
   {
     "file": "assets/noto-sans-kr-0-wght-normal-zaHw9jyX.woff2",
@@ -840,10 +840,10 @@
     "size": 39854
   },
   {
-    "file": "assets/stroke-worker-CWF-ZlX0.js",
+    "file": "assets/stroke-worker-DjTIXKn6.js",
     "status": 200,
     "match": true,
-    "size": 57918
+    "size": 167489
   },
   {
     "file": "models/chatjip.glb",

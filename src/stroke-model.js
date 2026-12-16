@@ -3,12 +3,12 @@ const FEATURES=9,FRAMES=6
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x))
 
 // Row-major float32, stored once with the app. The EMA teacher stays offline.
-function floats(encoded){
+export function floats(encoded){
  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
  return new Float32Array(bytes.buffer)
 }
 const layers=weights.layers.map(({n,w,b})=>({n,w:floats(w),b:floats(b)}))
-function linear(layer,x,out,relu){
+export function linear(layer,x,out,relu){
  const {w,b,n}=layer
  for(let i=0,k=0;i<n;i++){
   let y=b[i]
@@ -16,7 +16,7 @@ function linear(layer,x,out,relu){
   out[i]=relu?Math.max(0,y):y
  }
 }
-function normalize(v){
+export function normalize(v){
  let mean=0,variance=0
  for(let i=0;i<v.length;i++)mean+=v[i]
  mean/=v.length

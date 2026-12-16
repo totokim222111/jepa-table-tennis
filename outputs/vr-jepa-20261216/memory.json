@@ -1,0 +1,494 @@
+{
+  "js": [
+    {
+      "name": "initial",
+      "slot": 1,
+      "loaded": 0,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -9.960547674497944,
+          "trust": 0,
+          "kmh": 17.698654581810235,
+          "count": 1,
+          "returnSpeed": 22.46133316092953
+        },
+        {
+          "type": "soft",
+          "cm": -5.443939009538523,
+          "trust": 0.1304811809794488,
+          "kmh": 17.698654581810235,
+          "count": 2,
+          "returnSpeed": 20.67723957686117
+        },
+        {
+          "type": "soft",
+          "cm": 13.94592507041379,
+          "trust": 0.3656800262060537,
+          "kmh": 17.698654581810235,
+          "count": 3,
+          "returnSpeed": 20.88072946841087
+        },
+        {
+          "type": "soft",
+          "cm": 19.095633282687132,
+          "trust": 0.5642460160468826,
+          "kmh": 17.698654581810235,
+          "count": 4,
+          "returnSpeed": 23.453694627066024
+        },
+        {
+          "type": "soft",
+          "cm": 21.679767022284622,
+          "trust": 0.6969569378864493,
+          "kmh": 17.698654581810235,
+          "count": 5,
+          "returnSpeed": 21.039663472179964
+        }
+      ],
+      "stats": {
+        "engine": "JS",
+        "bodyReads": 28,
+        "completed": 35,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.2,
+        "roundTrip95ms": 0.4,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 5
+      }
+    },
+    {
+      "name": "restored",
+      "slot": 1,
+      "loaded": 5,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": 21.785490370829976,
+          "trust": 0.7780983305077834,
+          "kmh": 17.698654581810235,
+          "count": 6,
+          "returnSpeed": 23.52885508497751
+        }
+      ],
+      "stats": {
+        "engine": "JS",
+        "bodyReads": 6,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.9,
+        "roundTrip95ms": 9.3,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    },
+    {
+      "name": "switch",
+      "slot": 1,
+      "loaded": 6,
+      "rows": [
+        {
+          "type": "fast",
+          "cm": 21.842193259381617,
+          "trust": 0,
+          "kmh": 32.550628905943974,
+          "count": 7,
+          "returnSpeed": 25.031833678445125
+        },
+        {
+          "type": "fast",
+          "cm": 6.255574185994606,
+          "trust": 0.11758976236943496,
+          "kmh": 32.550628905943974,
+          "count": 8,
+          "returnSpeed": 25.064108421236728
+        },
+        {
+          "type": "fast",
+          "cm": 5.161934936180934,
+          "trust": 0.33915792017693785,
+          "kmh": 32.550628905943974,
+          "count": 9,
+          "returnSpeed": 25.051780282818484
+        },
+        {
+          "type": "fast",
+          "cm": 7.1812334049813575,
+          "trust": 0.5312164428483783,
+          "kmh": 32.550628905943974,
+          "count": 10,
+          "returnSpeed": 24.944851763978058
+        },
+        {
+          "type": "soft",
+          "cm": 3.299584192387117,
+          "trust": 0.3164613422858971,
+          "kmh": 17.698654581810235,
+          "count": 11,
+          "returnSpeed": 20.82134047722979
+        }
+      ],
+      "stats": {
+        "engine": "JS",
+        "bodyReads": 25,
+        "completed": 35,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.2,
+        "roundTrip95ms": 7,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 5
+      }
+    },
+    {
+      "name": "separate",
+      "slot": 2,
+      "loaded": 0,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -9.960547674497944,
+          "trust": 0,
+          "kmh": 17.698654581810235,
+          "count": 1,
+          "returnSpeed": 22.46133316092953
+        }
+      ],
+      "stats": {
+        "engine": "JS",
+        "bodyReads": 4,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.5,
+        "roundTrip95ms": 8.2,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    },
+    {
+      "name": "deleted",
+      "slot": 1,
+      "loaded": 0,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -9.960547674497944,
+          "trust": 0,
+          "kmh": 17.698654581810235,
+          "count": 1,
+          "returnSpeed": 22.46133316092953
+        }
+      ],
+      "stats": {
+        "engine": "JS",
+        "bodyReads": 4,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.6,
+        "roundTrip95ms": 17,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    },
+    {
+      "name": "preserved",
+      "slot": 2,
+      "loaded": 1,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -5.443939009538523,
+          "trust": 0.1304811809794488,
+          "kmh": 17.698654581810235,
+          "count": 2,
+          "returnSpeed": 23.045639079827495
+        }
+      ],
+      "stats": {
+        "engine": "JS",
+        "bodyReads": 6,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.7,
+        "roundTrip95ms": 13.8,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    }
+  ],
+  "onnx": [
+    {
+      "name": "initial",
+      "slot": 1,
+      "loaded": 0,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -9.960547674497944,
+          "trust": 0,
+          "kmh": 17.698654581810235,
+          "count": 1,
+          "returnSpeed": 22.461333153619844
+        },
+        {
+          "type": "soft",
+          "cm": -5.443932066361334,
+          "trust": 0.1304811809794488,
+          "kmh": 17.698654581810235,
+          "count": 2,
+          "returnSpeed": 20.677239744373633
+        },
+        {
+          "type": "soft",
+          "cm": 13.945918562227533,
+          "trust": 0.3656800262060537,
+          "kmh": 17.698654581810235,
+          "count": 3,
+          "returnSpeed": 20.880729342622324
+        },
+        {
+          "type": "soft",
+          "cm": 19.09563173912785,
+          "trust": 0.5642460160468826,
+          "kmh": 17.698654581810235,
+          "count": 4,
+          "returnSpeed": 23.453694584409007
+        },
+        {
+          "type": "soft",
+          "cm": 21.679767022284622,
+          "trust": 0.6969569378864493,
+          "kmh": 17.698654581810235,
+          "count": 5,
+          "returnSpeed": 21.03966347230306
+        }
+      ],
+      "stats": {
+        "engine": "ONNX",
+        "bodyReads": 28,
+        "completed": 35,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.8,
+        "roundTrip95ms": 1.6,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 5
+      }
+    },
+    {
+      "name": "restored",
+      "slot": 1,
+      "loaded": 5,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": 21.785490370829976,
+          "trust": 0.7780983305077834,
+          "kmh": 17.698654581810235,
+          "count": 6,
+          "returnSpeed": 23.52885508497751
+        }
+      ],
+      "stats": {
+        "engine": "ONNX",
+        "bodyReads": 6,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.7,
+        "roundTrip95ms": 7.4,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    },
+    {
+      "name": "switch",
+      "slot": 1,
+      "loaded": 6,
+      "rows": [
+        {
+          "type": "fast",
+          "cm": 21.842193259381617,
+          "trust": 0,
+          "kmh": 32.550628905943974,
+          "count": 7,
+          "returnSpeed": 25.031833678445125
+        },
+        {
+          "type": "fast",
+          "cm": 6.255573263554348,
+          "trust": 0.11758979820755824,
+          "kmh": 32.550628905943974,
+          "count": 8,
+          "returnSpeed": 25.064108474581865
+        },
+        {
+          "type": "fast",
+          "cm": 5.161924321879852,
+          "trust": 0.33915800306228594,
+          "kmh": 32.550628905943974,
+          "count": 9,
+          "returnSpeed": 25.051782144323546
+        },
+        {
+          "type": "fast",
+          "cm": 7.1812365190207395,
+          "trust": 0.531216551281434,
+          "kmh": 32.550628905943974,
+          "count": 10,
+          "returnSpeed": 24.944851931406752
+        },
+        {
+          "type": "soft",
+          "cm": 3.299588651138796,
+          "trust": 0.3164614252044838,
+          "kmh": 17.698654581810235,
+          "count": 11,
+          "returnSpeed": 20.821340565180222
+        }
+      ],
+      "stats": {
+        "engine": "ONNX",
+        "bodyReads": 25,
+        "completed": 35,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.7,
+        "roundTrip95ms": 0.8,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 5
+      }
+    },
+    {
+      "name": "separate",
+      "slot": 2,
+      "loaded": 0,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -9.960547674497944,
+          "trust": 0,
+          "kmh": 17.698654581810235,
+          "count": 1,
+          "returnSpeed": 22.461333153619844
+        }
+      ],
+      "stats": {
+        "engine": "ONNX",
+        "bodyReads": 4,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.7,
+        "roundTrip95ms": 26.1,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    },
+    {
+      "name": "deleted",
+      "slot": 1,
+      "loaded": 0,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -9.960547674497944,
+          "trust": 0,
+          "kmh": 17.698654581810235,
+          "count": 1,
+          "returnSpeed": 22.461333153619844
+        }
+      ],
+      "stats": {
+        "engine": "ONNX",
+        "bodyReads": 4,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 1.2,
+        "roundTrip95ms": 6.9,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    },
+    {
+      "name": "preserved",
+      "slot": 2,
+      "loaded": 1,
+      "rows": [
+        {
+          "type": "soft",
+          "cm": -5.443932066361334,
+          "trust": 0.1304811809794488,
+          "kmh": 17.698654581810235,
+          "count": 2,
+          "returnSpeed": 23.045639299986
+        }
+      ],
+      "stats": {
+        "engine": "ONNX",
+        "bodyReads": 6,
+        "completed": 7,
+        "stale": 0,
+        "skipped": 0,
+        "p95ms": 0.9,
+        "roundTrip95ms": 1.1,
+        "frame95ms": 0,
+        "over2": 0,
+        "frameCount": 0,
+        "slowFrames": 0,
+        "limit": 36,
+        "learned": 1
+      }
+    }
+  ]
+}

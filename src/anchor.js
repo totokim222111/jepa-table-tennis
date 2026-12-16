@@ -7,6 +7,7 @@ export class CourtAnchor{
  constructor(rig,settings){
   this.rig=rig;this.s=settings;this.previous=new Vector3();this.raw=new Vector3()
   this.front=new Vector3();this.q=new Quaternion()
+  this.head={p:this.previous,q:new Quaternion()};this.tracked=false
   this.reset=()=>{if(this.valid)this.rebase=true}
  }
  bind(space){
@@ -16,7 +17,7 @@ export class CourtAnchor{
  }
  detach(){
   this.space?.removeEventListener('reset',this.reset)
-  this.space=null;this.valid=this.rebase=this.requested=false
+  this.tracked=false;this.space=null;this.valid=this.rebase=this.requested=false
  }
  // Keep the player at their chosen end-line distance. Apply synchronously
  // so even a resume before the next XR frame cannot defer a realignment.
@@ -27,6 +28,7 @@ export class CourtAnchor{
   this.rig.updateMatrixWorld(true)
  }
  sample(frame,menu){
+  this.tracked=false
   if(!this.space||!frame)return
   const t=frame.getViewerPose(this.space)?.transform
   if(!t)return
@@ -52,5 +54,6 @@ export class CourtAnchor{
   }
   rig.updateMatrixWorld(true)
   this.previous.copy(p).applyMatrix4(rig.matrixWorld);this.yaw=yaw;this.valid=true
+  this.head.q.copy(rig.quaternion).multiply(this.q);this.tracked=true
  }
 }

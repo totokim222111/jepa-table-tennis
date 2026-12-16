@@ -1,0 +1,58 @@
+[
+  {
+    "key": "full",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 388,
+    "right": 2441,
+    "noStep": 1692,
+    "absCm": 3.8152855847292684,
+    "freeze": "free",
+    "meanChangeCm": 0.11999322799876203,
+    "p95ChangeCm": 0.46752538632581775,
+    "over1cm": 82
+  },
+  {
+    "key": "full",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 376,
+    "right": 2429,
+    "noStep": 1716,
+    "absCm": 3.8014524207496834,
+    "freeze": "position",
+    "meanChangeCm": 0.1178896360066556,
+    "p95ChangeCm": 0.5139295878459738,
+    "over1cm": 77
+  },
+  {
+    "key": "full",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 404,
+    "right": 2466,
+    "noStep": 1651,
+    "absCm": 3.8370545283450723,
+    "freeze": "rotation",
+    "meanChangeCm": 0.09243667781347056,
+    "p95ChangeCm": 0.31067698560751644,
+    "over1cm": 67
+  },
+  {
+    "key": "full",
+    "player": 2,
+    "shots": 4521,
+    "active": 4521,
+    "wrong": 397,
+    "right": 2461,
+    "noStep": 1663,
+    "absCm": 3.856316267769861,
+    "freeze": "head",
+    "meanChangeCm": 0.13235817909101422,
+    "p95ChangeCm": 0.4787236583204013,
+    "over1cm": 106
+  }
+]

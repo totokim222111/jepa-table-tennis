@@ -57,6 +57,7 @@ ui.skill=memory.skill;ui.record=memory.record
 let bonus='',until=0,started=false,request=0,vr=false,waiting='',prevTime=0,t=0,paused=false
 let activeMax=0,activeSum=0,activeN=0,peakDraw=0,peakTri=0
 let intro=null
+const trackers={head:anchor.head,grip:null,free:null}
 let previous=pose(),lost=0,freeze=false,frames=0,lastPose=false,maxFrame=0
 const timing=[],dtList=[]
 function resize(){
@@ -438,7 +439,9 @@ function frame(ms,xrFrame){
     previous.p.copy(input.current.p);previous.q.copy(input.current.q);lastPose=true
    }
    if(ui.xr&&game.hand.held&&(!input.free||raw>70))game.cancelBall()
-   game.update(dt,previous,input.current,!ui.xr,input.free?.pose.p)
+   const tracked=ui.xr&&anchor.tracked&&input.tracking&&input.free?.grip.visible
+   if(tracked){trackers.grip=input.main.pose;trackers.free=input.free.pose}
+   game.update(dt,previous,input.current,!ui.xr,input.free?.pose.p,false,tracked?trackers:null)
    previous.p.copy(input.current.p);previous.q.copy(input.current.q)
   }
   arena.player.position.copy(input.current.p);arena.player.quaternion.copy(input.current.q)
